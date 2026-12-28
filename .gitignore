@@ -30,3 +30,9 @@ work/
 /pipeline/baseline/layers/
 /pipeline/baseline/renders/
 /pipeline/baseline/cuts/
+# Trial 18R source images, sampled layers and private desktop viewer
+/private/
+/trial18/private/
+/trial18/out/
+/Formwright-18R*.html
+/Formwright-18R*.zip
