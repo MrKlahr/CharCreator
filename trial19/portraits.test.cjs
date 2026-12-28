@@ -35,3 +35,28 @@ test('every measured head is included or explicitly falls back to full source',(
     else covers(f,Math.max(0,m.head[0]),Math.max(0,m.head[1]),Math.min(m.w,m.head[2]),Math.min(m.h,Math.max(m.chin,m.head[3])))
   }
 })
+
+const read=require('./adjustments.cjs')
+const row={key:'01',sha256:'a'.repeat(64),w:710,h:895,crop:{x:335,y:250,side:403}}
+const one={key:row.key,sha256:row.sha256,x:335-710*77/200,y:250+895*9/200,side:403*100/113}
+const file={version:1,group:'original',visualApproval:false,frames:[one]}
+test('recover exact slider ticks after a JSON round trip, including the limits',()=>{
+  const edited=read([row],JSON.parse(JSON.stringify(file)),new Map())
+  assert.deepEqual(edited.get('01'),{x:-77,y:9,zoom:113})
+  assert.deepEqual(read([row],file,edited),edited)
+  for(const zoom of [60,280]){
+    const f={...one,x:335-355,y:250+447.5,side:403*100/zoom}
+    assert.deepEqual(read([row],{...file,frames:[f]},new Map()).get('01'),{x:-100,y:100,zoom})
+  }
+})
+test('never overwrite conflicting work or apply a partially valid file',()=>{
+  const other={...row,key:'02'}
+  const existing=new Map([['02',{x:0,y:0,zoom:100}]])
+  for(const bad of [{group:'fresh'},{visualApproval:true},{version:2},{frames:[]},
+    ...[null,one,{...one,key:'02'},{...one,key:'99'},{...one,key:'02',sha256:'unknown'},
+      ...[{x:'335'},{side:null},{side:0},{y:Infinity},{x:335.25},{side:1}].map(p=>({...one,key:'02',...p}))
+    ].map(next=>({frames:[one,next]}))]){
+    assert.throws(()=>read([row,other],{...file,...bad},existing))
+    assert.deepEqual([...existing],[['02',{x:0,y:0,zoom:100}]])
+  }
+})

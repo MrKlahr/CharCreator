@@ -34,7 +34,9 @@ button.primary{background:var(--gold);color:var(--ink);font-weight:600}
 </style></head>
 <body>
 <header><div><small>Formwright · Original group</small><h1>Portrait workshop</h1></div><div class="tools"><button id="prev" aria-label="Previous character">←</button><span id="counter"></span><button id="next" aria-label="Next character">→</button></div></header>
-<nav aria-label="Find characters"><input type="search" id="query" aria-label="Name" placeholder="Find a character"><select id="filter" aria-label="Prior decision"><option value="">All decisions</option><option>Body held</option><option>Cut held</option><option>Review</option><option>No flag</option></select><button id="list">Browse characters ↓</button><button id="export" disabled>Save adjustments</button></nav>
+<nav aria-label="Find characters"><input type="search" id="query" aria-label="Name" placeholder="Find a character"><select id="filter" aria-label="Prior decision"><option value="">All decisions</option><option>Body held</option><option>Cut held</option><option>Review</option><option>No flag</option></select><button id="list">Browse characters ↓</button><button id="restore">Load adjustments</button><button id="export" disabled>Save adjustments</button></nav>
+<input hidden id="file" type="file" accept=".json,application/json" aria-label="Adjustment file">
+<p id="status" role="status"></p>
 <main id="viewer">
 <figure><figcaption>Neutral source</figcaption><img id="source" alt=""></figure>
 <figure><figcaption>Portrait framing</figcaption><canvas width="600" height="600" id="crop" role="img" aria-label="Portrait preview"></canvas></figure>
@@ -47,6 +49,7 @@ button.primary{background:var(--gold);color:var(--ink);font-weight:600}
 <div id="rail" aria-label="Character list"></div>
 <p>Private source study. Framing uses the original artwork and the previous measurements. The labels show Trial 16 decisions. No body or cut has been approved here. Save adjustments to keep the changed frames as a JSON review file before you close this page.</p>
 <script>
+/*ADJUSTMENTS*/
 const rows=/*ROWS*/[]
 const $=id=>document.getElementById(id)
 const edits=new Map()
@@ -99,6 +102,29 @@ $('source').onload=draw
 $('query').oninput=$('filter').onchange=filter
 $('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1)
 $('list').onclick=()=>$('rail').querySelector('[aria-current=true]')?.focus()
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+ const file=$('file').files[0]
+ if(!file)return
+ $('file').value=''
+ let data
+ try{
+  if(file.size>65536)throw Error()
+  data=JSON.parse(await file.text())
+ }catch{
+  $('status').textContent='Choose a workshop JSON file up to 64 KB.'
+  return
+ }
+ let loaded
+ try{loaded=readAdjustments(rows,data,edits)}
+ catch(error){$('status').textContent=error.message;return}
+ for(const [key,edit] of loaded)edits.set(key,edit)
+ $('query').value=$('filter').value=''
+ $('export').disabled=false
+ filter()
+ select(rows.findIndex(r=>loaded.has(r.key)))
+ $('status').textContent='Loaded '+loaded.size+(loaded.size===1?' adjustment.':' adjustments.')
+}
 $('reset').onclick=()=>{edits.delete(matches[index].key);$('export').disabled=!edits.size;select(index)}
 $('export').onclick=()=>{
  const a=document.createElement('a')
