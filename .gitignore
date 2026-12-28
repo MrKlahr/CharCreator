@@ -1,0 +1,17 @@
+node_modules/
+.env*
+!.env.example
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.openai/
+work/
+# Artwork is versioned in packs in artwork/ and expanded on first launch.
+/creator/**/*.png
+/creator/**/*.webp
+/creator/**/*.woff
+/creator/.art-ready
+/pipeline/dino/
+/pipeline/baseline/code/flow
