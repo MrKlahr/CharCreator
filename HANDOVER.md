@@ -4,7 +4,7 @@
 
 Formwright is a character creator for players and NPCs in One Piece Valor (OPV). It is also the workshop for turning a large collection of illustrated portraits into reusable parts. A player should be able to change clothes, hair, expression or form and still recognise the person underneath. The longer-term aim is to reuse the editor with original characters and worlds.
 
-**Start here.** The working editor is release 18. The main branch contains the automatic pipeline through Trial 16. The owner has the private Trial 17 and 18 archives separately. This private recovery branch contains a **partial rebuild of Trial 19** after the compute workspace failed. No full Trial 19 result has been verified. No trial output from this work has entered the creator.
+**Start here.** The working editor is release 18. The main branch contains the automatic pipeline through Trial 16. The owner confirmed the Trial 18 pipeline archive is gone. Use the [18R rebuild](trial18/README.md) for a new private baseline. This private recovery branch contains a **partial rebuild of Trial 19** after the compute workspace failed. No full Trial 19 result has been verified. No trial output from this work has entered the creator.
 
 [Editor guide](creator/README.md) · [Automatic pipeline](pipeline/README.md) · [Trial 16 results](pipeline/review/README.md) · [Two locked cohorts](trial19/cohorts.json) · [Trial 19 checkpoint](trial19/README.md)
 
@@ -100,7 +100,7 @@ Keep Drive originals unchanged. Never add private archive access tokens, tempora
 | New archive selection | 25 Characters and 25 NPCs matched 50 different SHA-256 values supplied by Drive. All 100 selected names are distinct. | The archive checksum is different from the extracted portrait checksum. Recheck neutrals and character variants at ingestion. |
 | Rebuilt code | 14 synthetic and roster checks passed in a JavaScript runtime. They cover face protection, garment trimming, source hair recovery, inferred tips, prop exclusion, neck colour limits and review rules. | The Node image adapter is syntax checked only. There are no verified scores for real portraits in Trial 19. |
 
-The recovered trial code is under trial19/. No new model training was done. The owner needs a functioning compute workspace with the private archive and dependencies to finish the experiment. The code can be checked out privately without copying any original art to another service.
+The recovered trial code is under trial19/. No new model training was done. The [18R replacement](trial18/README.md) can now supply a prepared tree for the original group. The code can be checked out privately without copying any original art to another service.
 
 ## 7. Recovery and next decision
 
@@ -108,15 +108,15 @@ The original workspace disconnected before its Trial 19 files could be saved. A 
 
 | Private file in OPV-App | Role |
 | --- | --- |
-| Formwright-Trial-18-Pipeline.zip | First recovery target, 223,543,555 bytes. Inspect its actual directory structure and bundled instructions after extraction. |
+| Formwright-Trial-18-Pipeline.zip | Lost. Use the new 18R kit, which has different masks and study bodies. |
 | Formwright-Trial-18.html | Last saved visual baseline. Use Cuts, Changes, Layers, Full body and Jaw & neck. Teal marks recovered source material and orange marks estimates. |
 | Formwright-Trial-17-Pipeline.zip and Formwright-Trial-17.html | Previous repair stage and comparison. |
 | Formwright-Trial-15-Pipeline.zip | Earlier private source material and body sheets for the original group. The repository’s Trial 16 replay uses this archive. |
 
 **Resume in this order**
 
-1. Read [the checkpoint instructions](trial19/README.md). Restore the private Trial 18 archive into an isolated working copy. Verify the 50 neutral hashes against [cohorts.json](trial19/cohorts.json). Confirm the old viewer can be reproduced before changing the fit.
-2. Check the rebuilt Trial 19 modules against the actual Trial 18 layout. Preserve the existing review decisions and inherited reconstruction masks. Save a versioned copy of the working adapter, parameters and model versions before scoring.
+1. Follow [Trial 18R](trial18/README.md) to verify or regenerate the replacement baseline. Keep its new results distinct from historical scores.
+2. Use the prepared 18R tree with the separate Trial 19 adapter. Preserve the existing review decisions and inherited reconstruction masks. Save a versioned copy of the working adapter, parameters and model versions before scoring.
 3. Run the original 50 first. Check Jaki’s cheeks, Bimine’s rear hair and collar, Happygun’s hair ends, Kop’s chin, Jorge’s beard, Boo Kong’s weapon and Yorki’s proportions. Use these as inspection examples only.
 4. Apply the **identical frozen rules** to the 50 new entries, 25 NPCs and 25 Characters. Check the archives against [archives.json](trial19/archives.json). Recheck the extracted neutral hashes and any alternate identities. No individual corrections, rerolls, name-specific rules, swaps or omitted failures.
 5. Return two separate counts and a review gallery. Show original, previous cut, new cut, changed pixels, neck close-up and full figure at the same scale. Identify missing inputs explicitly. Have a reviewer inspect the unflagged cases as well as the warnings. If new examples influence tuning, use another fresh sample for the next generalisation test.
