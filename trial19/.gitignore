@@ -1,0 +1,12 @@
+# Inputs, generated layers and results stay local.
+private/
+out/
+scratch/
+*.zip
+*.png
+*.webp
+*.jpg
+*.onnx
+*.safetensors
+*.pt
+*.bin
