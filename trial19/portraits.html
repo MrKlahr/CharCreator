@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Formwright · Portrait workshop</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f6ead1;--muted:#acbdc0;--gold:#edc47a;--line:#36484e;--ink:#0c1a21}
+body{margin:0 auto;max-width:1220px;padding:1.5rem;color:var(--paper);background:var(--ink);font:1rem/1.48 system-ui,sans-serif}
+h1,h2{font:normal clamp(1.7rem,4vw,2.7rem)/1.1 Georgia,serif;margin:.45rem 0}
+p{margin:.5rem 0;color:var(--muted)}
+small,figcaption{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+header,nav,.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.55rem}
+header{border-bottom:1px solid var(--line);padding-bottom:1.1rem}
+button,select,input{font:inherit;min-height:44px;min-width:0;max-width:100%;border:1px solid var(--line);border-radius:.5rem;background:#172931;color:inherit;padding:.45rem .8rem}
+button,select{cursor:pointer}button:hover,button[aria-current=true]{border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+nav{margin:1rem 0}.tools button{min-width:44px}
+main{display:grid;grid-template-columns:1fr 1fr minmax(15rem,.78fr);gap:1.25rem}
+figure{margin:0;min-width:0}
+canvas,#source{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:radial-gradient(ellipse at 42% 34%,#516069,#263b44 72%);border-radius:.75rem}
+figcaption{margin-bottom:.55rem}
+#info{border-left:1px solid var(--line);padding:0 0 0 1.2rem}
+#prior{color:var(--gold)}#notes{padding-left:1.3rem;font-size:.92rem;color:var(--muted)}
+label{display:grid;grid-template-columns:4rem 1fr;align-items:center;font-size:.95rem}
+input[type=range]{accent-color:var(--gold);padding:0;width:100%}
+#rail{display:flex;overflow:auto;gap:.6rem;padding:.7rem .3rem;margin:1.25rem 0;scrollbar-color:#586269 transparent}
+#rail button{flex:none;padding:.25rem;font-size:.82rem;width:86px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#rail img{width:100%;height:90px;display:block;object-fit:contain;margin-bottom:.3rem}
+button.primary{background:var(--gold);color:var(--ink);font-weight:600}
+@media(max-width:850px){main{grid-template-columns:1fr 1fr;gap:.7rem}#info{grid-column:1/-1;border:none;padding:0}body{padding:1rem}}
+@media(max-width:480px){body{padding:.75rem}figcaption{letter-spacing:.05em;font-size:.7rem}nav input{width:100%}#rail{margin:.7rem 0}.tools{gap:.35rem}nav .tools{width:100%}}
+</style></head>
+<body>
+<header><div><small>Formwright · Original group</small><h1>Portrait workshop</h1></div><div class="tools"><button id="prev" aria-label="Previous character">←</button><span id="counter"></span><button id="next" aria-label="Next character">→</button></div></header>
+<nav aria-label="Find characters"><input type="search" id="query" aria-label="Name" placeholder="Find a character"><select id="filter" aria-label="Prior decision"><option value="">All decisions</option><option>Body held</option><option>Cut held</option><option>Review</option><option>No flag</option></select><button id="list">Browse characters ↓</button><button id="export" disabled>Save adjustments</button></nav>
+<main id="viewer">
+<figure><figcaption>Neutral source</figcaption><img id="source" alt=""></figure>
+<figure><figcaption>Portrait framing</figcaption><canvas width="600" height="600" id="crop" role="img" aria-label="Portrait preview"></canvas></figure>
+<section id="info"><small id="kind"></small><h2 id="who" aria-live="polite"></h2><p id="prior"></p><ul id="notes"></ul>
+<label>Zoom<input id="zoom" type="range" min="60" max="280" value="100"></label>
+<label>Across<input id="x" type="range" min="-100" max="100" value="0"></label>
+<label>Down<input id="y" type="range" min="-100" max="100" value="0"></label>
+<div class="tools"><button id="reset">Reset</button><button class="primary" id="save">Save PNG</button></div></section>
+</main><p id="empty" hidden>No matches. Clear the name or choose another decision.</p>
+<div id="rail" aria-label="Character list"></div>
+<p>Private source study. Framing uses the original artwork and the previous measurements. The labels show Trial 16 decisions. No body or cut has been approved here. Save adjustments to keep the changed frames as a JSON review file before you close this page.</p>
+<script>
+const rows=/*ROWS*/[]
+const $=id=>document.getElementById(id)
+const edits=new Map()
+let matches=rows,index=0
+const uri=r=>'data:image/webp;base64,'+r.image
+function frameData(r) {
+ const d=r.crop, edit=edits.get(r.key)||{x:0,y:0,zoom:100}
+ return {key:r.key,sha256:r.sha256,x:d.x+edit.x*r.w/200,y:d.y+edit.y*r.h/200,side:d.side*100/edit.zoom}
+}
+function draw(){
+ const r=matches[index],im=$('source')
+ if(!r||!im.complete||!im.naturalWidth||im.dataset.key!==r.key)return
+ const g=$('crop').getContext('2d'),d=frameData(r),scale=600/d.side
+ const x=300-scale*d.x
+ const y=300-scale*d.y
+ g.clearRect(0,0,600,600);g.imageSmoothingQuality='high';g.drawImage(im,x,y,r.w*scale,r.h*scale)
+ $('save').disabled=r.action.endsWith('held')
+}
+function select(i){
+ if(!matches.length)return
+ index=(i+matches.length)%matches.length
+ const r=matches[index]
+ $('counter').textContent=(index+1)+' / '+matches.length
+ $('who').textContent=r.name
+ $('kind').textContent=r.key+' · '+r.body
+ $('prior').textContent=r.action+(r.crop.wide?' · Full source':'')+(r.action.endsWith('held')?' · Export paused':'')
+ $('notes').replaceChildren(...r.notes.map(t=>{const el=document.createElement('li');el.textContent=t;return el}))
+ const settings=edits.get(r.key)||{x:0,y:0,zoom:100}
+ for(const k of ['x','y','zoom'])$(k).value=settings[k]
+ $('save').disabled=true
+ $('crop').getContext('2d').clearRect(0,0,600,600)
+ $('source').alt=r.name+' neutral';$('source').dataset.key=r.key;$('source').src=uri(r)
+ Array.from($('rail').children).forEach((el,j)=>el.setAttribute('aria-current',String(index===j)))
+ const selected=$('rail').children[index]
+ if(selected)$('rail').scrollLeft=selected.offsetLeft-$('rail').offsetLeft-($('rail').clientWidth-selected.clientWidth)/2
+}
+function filter(){
+ const q=$('query').value.toLowerCase().trim(),status=$('filter').value
+ matches=rows.filter(r=>r.name.toLowerCase().includes(q)&&(!status||r.action===status))
+ $('rail').replaceChildren(...matches.map((r,i)=>{
+  const b=document.createElement('button'),im=new Image()
+  im.alt='';im.loading='lazy';im.src=uri(r);b.title=r.name;b.append(im,r.name);b.onclick=()=>select(i);return b
+ }))
+ $('viewer').hidden=!matches.length;$('viewer').style.display=matches.length?'grid':'none'
+ $('empty').hidden=!!matches.length;$('counter').textContent='0 / 0'
+ $('prev').disabled=$('next').disabled=!matches.length
+ select(0)
+}
+$('source').onload=draw
+$('query').oninput=$('filter').onchange=filter
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1)
+$('list').onclick=()=>$('rail').querySelector('[aria-current=true]')?.focus()
+$('reset').onclick=()=>{edits.delete(matches[index].key);$('export').disabled=!edits.size;select(index)}
+$('export').onclick=()=>{
+ const a=document.createElement('a')
+ const data={version:1,group:'original',visualApproval:false,frames:rows.filter(r=>edits.has(r.key)).map(frameData)}
+ a.download='formwright-adjustments.json'
+ a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data,null,2))
+ a.click()
+}
+$('save').onclick=()=>{const a=document.createElement('a');a.download=matches[index].key+'-portrait.png';a.href=$('crop').toDataURL();a.click()}
+for(const k of ['x','y','zoom'])$(k).oninput=()=>{
+ $('export').disabled=false
+ edits.set(matches[index].key,{x:$('x').value,y:$('y').value,zoom:$('zoom').value});draw()
+}
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select'))return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')select(index+(e.key==='ArrowRight'?1:-1))
+})
+filter()
+</script></body></html>
