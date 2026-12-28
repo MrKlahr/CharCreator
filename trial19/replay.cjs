@@ -9,6 +9,7 @@ const {transition}=require('./join.cjs'),{tests,check}=require('./geometry.cjs')
 const Studio=require('../pipeline/engine/render.cjs'),Fit=require('../pipeline/engine/fit.cjs')
 const Rig=require('../pipeline/engine/rig.cjs'),inspect=require('../pipeline/engine/cheeks.cjs')
 const {W,H}=Rig
+const {inherited,compare,neck,writeReview}=require('./review.cjs')
 sharp.cache(false);sharp.concurrency(1)
 const json=p=>JSON.parse(fs.readFileSync(p,'utf8').replace(/^\uFEFF/,''))
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex')
@@ -59,6 +60,7 @@ async function render(dir,r,study,input,z){
     if(index===0){
       join=transition(out,r)
       fs.writeFileSync(path.join(dir,'after.png'),snapshot(r,out,back,join.painted>0))
+      await neck(dir,out.m)
     }
     const geo=check(out),jaw=inspect(r,out)
     checks.push({index,...opt,...geo,jaw,pass:geo.pass&&(!jaw.tested||jaw.missing===0)})
@@ -67,7 +69,7 @@ async function render(dir,r,study,input,z){
   return {checks:checks.filter(c=>c.pass).length,join}
 }
 const frozen=()=>{
-  const names=['boundary','policy','preflight','geometry','join','replay'].map(n=>n+'.cjs')
+  const names=['boundary','policy','preflight','geometry','join','review','replay'].map(n=>n+'.cjs')
   names.push('cohorts.json','archives.json')
   for(const n of ['render','volume','rig','fit','cheeks'])names.push('../pipeline/engine/'+n+'.cjs')
   names.push('../package.json')
@@ -108,7 +110,7 @@ async function main(){
     take('detections/'+k+'-parts.json');take('detections/'+k+'-body.json')
     if(!records[k].cut)continue
     for(const f of ['cuts/'+k+'/front.png','cuts/'+k+'/back.png','source/output/'+k+'/labels.png','baseline/output/'+k+'/labels.png'])take(f)
-    if(fs.existsSync(at('cuts',k,'inferred.png')))take('cuts/'+k+'/inferred.png')
+    take('cuts/'+k+'/inferred.png')
     if(fits.some(t=>t.key===k))take('layers/'+k+'/study.png')
   }
   fs.mkdirSync(base,{recursive:true});fs.mkdirSync(out)
@@ -130,8 +132,9 @@ async function main(){
       for(let y=0;y<c.height;y++)input.b.set(crop.subarray(y*c.width,(y+1)*c.width),(y+c.top)*w+c.left)
       need(!input.a.some(x=>x>19)&&!crop.some(x=>x>19),'Invalid label indices '+k)
       const inferred=at('cuts',k,'inferred.png')
-      if(fs.existsSync(inferred))input.inferred=await labels(inferred,w,h)
+      input.inferred=await inherited(inferred,w,h)
       const z=refine(input)
+      await compare(dir,input,z)
       for(const field of ['front','back','roles','edits']){
         const n=field==='roles'||field==='edits'?1:4
         const data=raw(z[field],w,h,n)
@@ -145,7 +148,10 @@ async function main(){
         Object.assign(row,await render(dir,r,study,input,z))
       }
       row.action=decision(item.action,z.report,row.checks)
-    }else need(item.action==='Body held','Unexplained missing cut '+k)
+    }else {
+      need(item.action==='Body held','Unexplained missing cut '+k)
+      fs.copyFileSync(at('source','inputs',k+'.png'),path.join(dir,'source.png'))
+    }
     save(path.join(dir,'audit.json'),row)
     rows.push(row);console.log(group,k,name,row.cut,row.action)
     global.gc?.()
@@ -159,6 +165,7 @@ async function main(){
   const csv=[['key','name','previous','action','cut','passes','removed','recovered','estimated','neckPixels'],
     ...rows.map(v=>[v.key,v.name,v.previous,v.action,v.cut,v.checks,v.changes?.removed,v.changes?.restored,v.changes?.estimated,v.join?.painted])]
   fs.writeFileSync(path.join(out,'results.csv'),csv.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')+'\n')
+  writeReview(out,group,rows)
   save(path.join(out,'complete.json'),{group,count:rows.length,lock,totals,summary,visualApproval:false})
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

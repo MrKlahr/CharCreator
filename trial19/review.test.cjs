@@ -1,0 +1,48 @@
+'use strict'
+const {test}=require('node:test')
+const assert=require('node:assert/strict')
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os')
+const sharp=require('sharp')
+const {inherited,compare,neck,gallery}=require('./review.cjs')
+const fixture=t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'trial19-'))
+  t.after(()=>fs.rmSync(dir,{recursive:true}))
+  return name=>path.join(dir,name)
+}
+test('repair masks are mandatory, grayscale, and on the source grid',async t=>{
+  const file=fixture(t)('mask.png')
+  await assert.rejects(inherited(file,3,2))
+  const mask=Buffer.from([0,1,0,255,1,0])
+  await sharp(mask,{raw:{width:3,height:2,channels:1}}).toColourspace('b-w').png().toFile(file)
+  assert.deepEqual(await inherited(file,3,2),mask)
+  await assert.rejects(inherited(file,2,3),/source-sized/)
+  await sharp({create:{width:3,height:2,channels:3,background:'black'}}).png().toFile(file)
+  await assert.rejects(inherited(file,3,2),/grayscale/)
+})
+test('compares both planes and distinguishes inherited and new changes',async t=>{
+  const file=fixture(t),w=5,h=4
+  const src=Buffer.alloc(w*h*4,255),front=Buffer.alloc(src.length),back=Buffer.from(src)
+  front.set([200,0,0,255]);back.set([0,55,0,255],4)
+  const inferred=new Uint8Array(w*h),edits=new Uint8Array(w*h)
+  inferred[4]=1;edits.set([0,1,2,3])
+  await compare(file(''),{w,h,src,front,back,inferred},{front,back,edits})
+  const data=await sharp(file('current.png')).ensureAlpha().raw().toBuffer()
+  assert.deepEqual([...data.slice(0,8)],[200,0,0,255,0,55,0,255])
+  const pixels=await sharp(file('changes.png')).removeAlpha().raw().toBuffer()
+  assert.equal(new Set([0,3,6,9,12].map(i=>pixels.slice(i,i+3).toString('hex'))).size,5)
+  for(const name of ['before','after'])fs.copyFileSync(file('source.png'),file(name+'.png'))
+  await neck(file(''),{x0:1,bridge:{chin:1,diameter:2}})
+  const a=await sharp(file('before-neck.png')).metadata()
+  assert.equal(a.width,4)
+  assert.deepEqual(fs.readFileSync(file('before-neck.png')),fs.readFileSync(file('after-neck.png')))
+})
+test('keeps held subjects and unflagged drafts, without invented comparisons',()=>{
+  const html=gallery('original',[{key:'01',name:'<test>',action:'Body held',previous:'Body held',checks:null,cut:'unavailable'},
+    {key:'02',name:'Test',action:'No flag',previous:'No flag',checks:10,cut:'retained'}])
+  assert.match(html,/&lt;test&gt;/)
+  assert.match(html,/01\/source.png/)
+  assert.doesNotMatch(html,/01\/after|<test>/)
+  assert.match(html,/02\/after-neck.png/)
+  assert.match(html,/10\/10 checks/)
+  assert.throws(()=>gallery('fresh',[{key:'../'}]))
+})

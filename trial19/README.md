@@ -29,7 +29,7 @@ The first command exercises this checkpoint. The second checks the original rost
 
 ## Resume on a machine with the private files
 
-The adapter below has been syntax checked. It has **not** been run with the private archive, native image libraries or model data. The restoration and inference steps are still pending. Before scoring, compare its expected layout and rendering assumptions with the actual Trial 18 files.
+The adapter has not been run with the private archive. The comparison images, neck crops and inherited mask reader have synthetic tests using Sharp. Run `node trial19/review.test.cjs` after installing the pinned dependencies. The restoration and inference steps are still pending. Before scoring, compare its expected layout and rendering assumptions with the actual Trial 18 files.
 
 1. Use a separate working copy on Linux. Install the root dependencies with npm install. Restore Formwright-Trial-18-Pipeline.zip to a private folder. Read its own replay instructions and verify the saved baseline.
 2. Run node trial19/preflight.cjs /private/zips to validate both the old evidence and the fresh ZIPs. Place the selected files at /private/zips/NPCs and /private/zips/Characters using their exact original names. Do not select among duplicates by appearance.
@@ -55,7 +55,7 @@ detections/NN-parts.json
 detections/NN-body.json
 cuts/NN/front.png
 cuts/NN/back.png
-cuts/NN/inferred.png       (where reconstruction occurred)
+cuts/NN/inferred.png       (every available cut, including verified zero masks)
 layers/NN/study.png        (fitted bodies only)
 evidence.json
 quality.json
@@ -63,9 +63,9 @@ balanced.json
 review/results.json
 ~~~
 
-The adapter uses the tracked renderer under pipeline/engine on both sides of the comparison. Confirm that these unmodified fits match the saved Trial 18 reference before accepting results. If the private replay has different transforms, adapt the loader once for both groups and restart the comparison. The adapter assumes a one-channel inferred.png mask on the source grid. Inspect any previous reconstruction record to verify the mask exists. A missing file must never be treated as proof that an image is original.
+The adapter uses the tracked renderer under pipeline/engine on both sides of the comparison. Confirm that these unmodified fits match the saved Trial 18 reference before accepting results. If the private replay has different transforms, adapt the loader once for both groups and restart the comparison. The adapter requires an 8-bit grayscale PNG on the source grid. Nonzero pixels mark inherited repairs. Export a zero mask only if the previous reconstruction record explicitly confirms no inferred pixels for this cut. Missing or misaligned masks stop the run. Never synthesize empty masks just to complete a batch.
 
-Per eligible subject, the adapter writes the source-space front and back, diagnostic roles and edits, default before and after pictures, and ten geometry checks. All 50 get an audit record. CSV and JSON capture the dispositions. The adapter carries forward the older quality decisions conservatively. It does not recompute the full Trial 18 detector, create a gallery or approve an image. Report geometry separately from visual grades.
+Per eligible subject, the adapter writes the source-space front and back, diagnostic roles and edits, default before and after pictures, and ten geometry checks. All 50 get an audit record. CSV and JSON capture the dispositions. The adapter carries forward the older quality decisions conservatively. Open review.html beside its numbered directories offline after complete.json appears. The gallery keeps every case, including holds. Compare the source and both cuts, then inspect the change overlay, matched neck crops and full figures. The source-space cut view places front over back with no body. Keep this entire folder private. It does not recompute the full Trial 18 detector or approve an image. Report geometry separately from visual grades.
 
 ## Private replay contract
 
