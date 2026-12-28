@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Formwright · Trial 16 · Body and cutout checks</title>
+<style>
+*{box-sizing:border-box}html{background:#0d1620;color:#e3edf2;font:15px/1.45 system-ui,sans-serif;color-scheme:dark}
+body{max-width:970px;margin:auto;padding:0 14px 28px}h1,h2,p,figure{margin:0}h1,h2{font:600 1.65rem Georgia,serif;color:#faf1df}h2{font-size:1.35rem}
+header,.row,.bar,nav,.actions{display:flex;align-items:center;gap:7px}header,.bar{justify-content:space-between}
+header{height:61px;border-bottom:1px solid #293948}header span,#count,.muted,summary{color:#b4c6d3;font-size:.86rem}header b,summary{color:#ebc790}header b{font-size:1.16em}
+button,select{font:inherit;background:#182635;border:1px solid #33475b;color:inherit;min-height:43px;min-width:0;padding:5px 9px;border-radius:10px;cursor:pointer}
+button:hover,select:hover{border-color:#b7c2cf}button[aria-pressed=true],.gold{background:#352f28;color:#ffdfa8;border-color:#e4b675}
+:focus-visible{outline:2px solid #9ed5ff;outline-offset:2px}
+nav,.tabs,.bar,section,details{margin-top:11px}
+nav>*{flex:1}nav button{flex:0 0 46px;font-size:1.2rem}#who{font-weight:600;width:100%;text-overflow:ellipsis}
+#batch{flex:1.1}#filter{flex:1}#count{min-width:53px;text-align:right}
+.tabs{display:flex;gap:4px}.tabs button,.actions>*{flex:1}
+#stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;overflow:hidden;border-radius:12px;background:#1f303e}
+#stage.single{grid-template-columns:1fr}
+figure{min-width:0;background:radial-gradient(ellipse at 50% 35%,#9fafb7,#6d818f 58%,#4a5f72);text-align:center;display:flex;flex-direction:column;align-items:center}
+.night figure{background:radial-gradient(ellipse at 50% 34%,#394e60,#15212e 80%)}figcaption{font-size:.84rem;background:#1b2b38;width:100%;padding:6px;color:#c6d6e0;letter-spacing:.03em}figure:last-child figcaption{color:#f7d39b}canvas{display:block;width:100%;height:clamp(290px,48vh,548px);object-fit:contain}
+.close canvas{height:min(53vw,385px)}.single.close canvas{height:min(84vw,440px)}.bar button{font-size:.93rem;min-height:38px}.bar .row{gap:4px}
+#badge{font-size:.79rem;letter-spacing:.04em;text-transform:uppercase;font-weight:650}#note{margin:4px 0;color:#edf2f5}
+#panel,details{background:#15222f;border:1px solid #2e4050;padding:12px 14px;border-radius:12px}summary{cursor:pointer;font-size:1rem}
+#controls{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}label{color:#b7c5d0;font-size:.9rem}label select{display:block;width:100%;margin-top:4px;color:#f2f5f7}
+.actions{margin-top:12px}strong{color:#ffe0ac}details p{font-size:.91rem;margin:10px 0}
+#busy{height:3px;background:#e6c086;opacity:0}body.loading #busy{opacity:1}#stage[aria-busy=true]{opacity:.64}#error{color:#ffb5a8}button:disabled,select:disabled{opacity:.55}
+@media(min-width:730px){.main{display:grid;grid-template-columns:minmax(0,1fr) 302px;gap:16px;align-items:start}.bar{margin-top:12px}aside{padding-top:2px}canvas{height:clamp(370px,60vh,570px)}.close canvas{height:360px}.tabs button{padding:9px 14px}nav{max-width:100%}}
+@media(max-width:385px){body{padding:0 8px 26px}.bar button,.tabs button{font-size:.85rem;padding:4px 7px}header span{font-size:.73rem}}
+[hidden]{display:none!important}.compact{letter-spacing:0}#badge{font-size:.77rem}#score{font-variant-numeric:tabular-nums}#stage{min-height:110px}.rule{color:#f2cc91;font-size:.85rem}.tabs button{padding-left:4px;padding-right:4px}.muted{overflow-wrap:anywhere}#save{font-size:.9rem}[hidden]{display:none!important}.single figure{max-width:100%}#warn{font-size:.84rem;margin-top:8px}#summary{color:#efcc95}#note{margin-top:6px}#who{font-weight:550}
+#badge{font-size:.92rem}#stage figure{min-width:0}#note,#warn{font-size:.95rem}#filter,#batch{min-width:0}#stage canvas{max-width:100%;object-fit:contain}button:disabled{opacity:.55}#who{min-width:0}.tabs{gap:4px}#summary{font-size:1rem}
+</style></head>
+<body class="loading">
+<header><h1><b>✧</b> Formwright</h1><span>TRIAL &nbsp; / &nbsp; 16</span></header>
+<div id="busy"></div>
+<div class="row" style="margin-top:8px"><select id="batch" aria-label="Body routing"><option value="all">All bodies</option></select><select id="filter" aria-label="Review filter"></select><span id="count"></span></div>
+<nav><button id="prev" aria-label="Previous character">←</button><select id="who" aria-label="Character"></select><button id="next" aria-label="Next character">→</button></nav>
+<div class="main"><div>
+<div class="tabs" id="compare"><button data-v="ref">Reference</button><button data-v="pair">15 vs 16</button><button data-v="solo">Layers</button></div>
+<div class="bar"><div class="row" id="camera"><button data-v="full">Full body</button><button data-v="neck">Jaw & neck</button></div><button id="bg">Dark backdrop</button></div>
+<div id="parts" class="tabs" hidden><button data-v="together">All</button><button data-v="back">Rear</button><button data-v="body">Body</button><button data-v="front">Front</button></div><section id="stage" aria-label="Rendered comparison"></section>
+<p id="error" role="alert"></p></div>
+<aside>
+<section id="panel" aria-live="polite"><div class="bar" style="margin-top:0"><span id="badge"></span><span class="muted" id="score"></span></div><p id="delta" class="rule"></p><p id="note"></p><p id="warn" class="muted"></p></section>
+<details open id="fitting"><summary>Test the fit</summary><div id="controls">
+<label>Build<select id="build"><option value="0">Lean</option><option value="1" selected>Average</option><option value="2">Muscular</option><option value="3">Stocky</option></select></label>
+<label>Height<select id="height"><option>Standard</option><option>Short</option></select></label>
+<label>Neck length<select id="neck"><option value="natural">Natural</option><option value="shorter">Shorter</option><option value="longer">Longer</option></select></label>
+<label>Neck width<select id="width"><option value="natural">Natural</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label></div>
+<div class="actions"><button id="reset">Reset fit</button><button id="save" class="gold">Save PNG</button></div>
+</details><details><summary>How to read this test</summary>
+<p id="summary"></p>
+<p>Repeat test on the 50 sources from Trial 15. The same rules process every portrait. Only body fit and cutout quality are under review. The outfits are training clothes.</p>
+<p>Body held means the standing template was withheld. Where available, the old fit is shown for diagnosis. Cut held means a draft exists but a suspected defect blocks export. Review calls for a closer look. No flag only means the automatic checks found no trigger. Every draft still needs visual review.</p>
+<p>Use Jaw &amp; neck and Layers to inspect a questionable edge. The checks cover four builds at both heights and two extreme neck combinations. Try a build to compare fits at the same scale. Scores describe the default run. No selection affects the live site.</p></details></aside></div>
+<script>/*ENGINE*/</script><script>/*DATA*/</script><script>/*READER*/</script></body></html>
+
+

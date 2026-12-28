@@ -1,0 +1,17 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0
+huggingface-hub==0.36.0
+safetensors==0.8.0
+accelerate==1.10.1
+einops==0.8.2
+pyyaml==6.0.5
+requests==2.34.2
+
+transformers==4.55.4
+tokenizers==0.21.4
+regex==2026.12.31

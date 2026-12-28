@@ -1,0 +1,381 @@
+key,name,index,build,short,neck,neckWidth,top,bottom,edge,empty,overlap,best,center,left,right,frame,join,plant,minStep,pass,jawTest,gaps,samples
+"03","Jaki",0,1,false,"natural","natural",118,1246,133,0,2000,45,0,1246,1246,true,true,true,0.831,true,false,"",""
+"03","Jaki",1,1,true,"natural","natural",328,1246,133,0,1824,45,0,1246,1246,true,true,true,0.831,true,false,"",""
+"03","Jaki",2,0,false,"natural","natural",121,1246,178,0,1997,45,0,1246,1246,true,true,true,0.844,true,false,"",""
+"03","Jaki",3,0,true,"natural","natural",331,1246,178,0,1814,45,0,1246,1246,true,true,true,0.844,true,false,"",""
+"03","Jaki",4,2,false,"natural","natural",114,1246,110,0,2034,45,0,1246,1246,true,true,true,0.704,true,false,"",""
+"03","Jaki",5,2,true,"natural","natural",325,1246,110,0,1851,45,0,1246,1246,true,true,true,0.704,true,false,"",""
+"03","Jaki",6,3,false,"natural","natural",115,1246,95,0,2009,45,0,1246,1246,true,true,true,0.761,true,false,"",""
+"03","Jaki",7,3,true,"natural","natural",326,1246,95,0,1849,45,0,1246,1246,true,true,true,0.761,true,false,"",""
+"03","Jaki",8,0,false,"longer","narrow",107,1246,178,0,1989,45,0,1246,1246,true,true,true,0.556,true,false,"",""
+"03","Jaki",9,3,true,"shorter","wide",339,1246,95,0,1853,45,0,1246,1246,true,true,true,0.696,true,false,"",""
+"04","Jorge",0,1,false,"natural","natural",122,1247,262,0,1732,45,0,1247,1247,true,true,true,0.779,true,true,0,1434
+"04","Jorge",1,1,true,"natural","natural",331,1247,262,0,1550,45,0,1247,1247,true,true,true,0.78,true,true,0,1111
+"04","Jorge",2,0,false,"natural","natural",126,1247,287,0,1686,45,0,1247,1247,true,true,true,0.795,true,true,0,1325
+"04","Jorge",3,0,true,"natural","natural",334,1247,287,0,1505,45,0,1247,1247,true,true,true,0.868,true,true,0,1089
+"04","Jorge",4,2,false,"natural","natural",118,1247,257,0,1733,45,0,1247,1247,true,true,true,0.697,true,true,0,1458
+"04","Jorge",5,2,true,"natural","natural",328,1247,257,0,1551,45,0,1247,1247,true,true,true,0.697,true,true,0,1127
+"04","Jorge",6,3,false,"natural","natural",120,1247,238,0,1733,45,0,1247,1247,true,true,true,0.694,true,true,0,1434
+"04","Jorge",7,3,true,"natural","natural",329,1247,238,0,1551,45,0,1247,1247,true,true,true,0.694,true,true,0,1127
+"04","Jorge",8,0,false,"longer","narrow",113,1247,287,0,1686,45,0,1247,1247,true,true,true,0.775,true,true,0,1325
+"04","Jorge",9,3,true,"shorter","wide",341,1247,238,0,1507,45,0,1247,1247,true,true,true,0.694,true,true,0,1127
+"05","House",0,1,false,"natural","natural",178,1247,260,0,954,45,0,1247,1247,true,true,true,0.819,true,false,"",""
+"05","House",1,1,true,"natural","natural",372,1247,260,0,820,45,0,1247,1247,true,true,true,0.819,true,false,"",""
+"05","House",2,0,false,"natural","natural",182,1247,277,0,950,45,0,1247,1247,true,true,true,0.903,true,false,"",""
+"05","House",3,0,true,"natural","natural",377,1247,286,0,802,45,0,1247,1247,true,true,true,0.903,true,false,"",""
+"05","House",4,2,false,"natural","natural",174,1247,254,0,972,45,0,1247,1247,true,true,true,0.7,true,false,"",""
+"05","House",5,2,true,"natural","natural",369,1247,254,0,830,45,0,1247,1247,true,true,true,0.7,true,false,"",""
+"05","House",6,3,false,"natural","natural",175,1247,235,0,969,45,0,1247,1247,true,true,true,0.743,true,false,"",""
+"05","House",7,3,true,"natural","natural",370,1247,235,0,827,45,0,1247,1247,true,true,true,0.743,true,false,"",""
+"05","House",8,0,false,"longer","narrow",170,1247,277,0,918,45,0,1247,1247,true,true,true,0.783,true,false,"",""
+"05","House",9,3,true,"shorter","wide",382,1247,235,0,840,45,0,1247,1247,true,true,true,0.743,true,false,"",""
+"06","Tomatito",0,1,false,"natural","natural",124,1246,255,0,2000,45,0,1246,1245,true,true,true,0.629,true,true,0,1563
+"06","Tomatito",1,1,true,"natural","natural",332,1246,255,0,1783,45,0,1246,1245,true,true,true,0.692,true,true,0,1194
+"06","Tomatito",2,0,false,"natural","natural",128,1246,282,0,1965,45,0,1246,1245,true,true,true,0.643,true,true,0,1446
+"06","Tomatito",3,0,true,"natural","natural",336,1246,282,0,1749,45,0,1246,1245,true,true,true,0.707,true,true,0,1174
+"06","Tomatito",4,2,false,"natural","natural",120,1246,245,0,2020,45,0,1246,1245,true,true,true,0.617,true,true,0,1581
+"06","Tomatito",5,2,true,"natural","natural",328,1246,245,0,1788,45,0,1246,1245,true,true,true,0.649,true,true,0,1279
+"06","Tomatito",6,3,false,"natural","natural",121,1246,230,0,2020,45,0,1246,1245,true,true,true,0.622,true,true,0,1563
+"06","Tomatito",7,3,true,"natural","natural",330,1246,230,0,1786,45,0,1246,1245,true,true,true,0.683,true,true,0,1279
+"06","Tomatito",8,0,false,"longer","narrow",115,1246,282,0,1965,45,0,1246,1245,true,true,true,0.637,true,true,0,1446
+"06","Tomatito",9,3,true,"shorter","wide",341,1246,230,0,1742,45,0,1246,1245,true,true,true,0.685,true,true,0,1279
+"07","Akudai Kanzaburo",0,1,false,"natural","natural",115,1246,192,0,2552,45,0,1246,1245,true,true,true,0.782,true,false,"",""
+"07","Akudai Kanzaburo",1,1,true,"natural","natural",322,1246,192,0,2417,45,0,1246,1245,true,true,true,0.782,true,false,"",""
+"07","Akudai Kanzaburo",2,0,false,"natural","natural",120,1246,218,0,2551,45,0,1246,1245,true,true,true,0.808,true,false,"",""
+"07","Akudai Kanzaburo",3,0,true,"natural","natural",326,1246,227,0,2416,45,0,1246,1245,true,true,true,0.808,true,false,"",""
+"07","Akudai Kanzaburo",4,2,false,"natural","natural",111,1246,170,0,2552,45,0,1246,1245,true,true,true,0.674,true,false,"",""
+"07","Akudai Kanzaburo",5,2,true,"natural","natural",318,1246,170,0,2417,45,0,1246,1245,true,true,true,0.674,true,false,"",""
+"07","Akudai Kanzaburo",6,3,false,"natural","natural",113,1246,163,0,2552,45,0,1246,1245,true,true,true,0.676,true,false,"",""
+"07","Akudai Kanzaburo",7,3,true,"natural","natural",319,1246,163,0,2417,45,0,1246,1245,true,true,true,0.676,true,false,"",""
+"07","Akudai Kanzaburo",8,0,false,"longer","narrow",107,1246,218,0,2543,45,0,1246,1245,true,true,true,0.532,true,false,"",""
+"07","Akudai Kanzaburo",9,3,true,"shorter","wide",331,1246,163,0,2423,45,0,1246,1245,true,true,true,0.646,true,false,"",""
+"08","Seki",0,1,false,"natural","natural",122,1246,201,0,2112,45,0,1246,1245,true,true,true,0.586,true,true,0,1810
+"08","Seki",1,1,true,"natural","natural",332,1246,222,0,1889,45,0,1246,1245,true,true,true,0.646,true,true,0,1486
+"08","Seki",2,0,false,"natural","natural",126,1246,206,0,2069,45,0,1246,1245,true,true,true,0.599,true,true,0,1707
+"08","Seki",3,0,true,"natural","natural",335,1246,229,0,1887,45,0,1246,1245,true,true,true,0.661,true,true,0,1389
+"08","Seki",4,2,false,"natural","natural",119,1246,196,0,2116,45,0,1246,1245,true,true,true,0.575,true,true,0,1854
+"08","Seki",5,2,true,"natural","natural",329,1246,203,0,1932,45,0,1246,1245,true,true,true,0.602,true,true,0,1526
+"08","Seki",6,3,false,"natural","natural",120,1246,197,0,2114,45,0,1246,1245,true,true,true,0.579,true,true,0,1854
+"08","Seki",7,3,true,"natural","natural",330,1246,197,0,1931,45,0,1246,1245,true,true,true,0.628,true,true,0,1526
+"08","Seki",8,0,false,"longer","narrow",113,1246,206,0,2069,45,0,1246,1245,true,true,true,0.586,true,true,0,1707
+"08","Seki",9,3,true,"shorter","wide",343,1246,197,0,1931,45,0,1246,1245,true,true,true,0.628,true,true,0,1526
+"10","Kimel",0,1,false,"natural","natural",122,1246,236,0,2199,45,0,1246,1245,true,true,true,0.806,true,false,"",""
+"10","Kimel",1,1,true,"natural","natural",333,1246,236,0,1995,45,0,1246,1245,true,true,true,0.806,true,false,"",""
+"10","Kimel",2,0,false,"natural","natural",125,1246,265,0,2175,45,0,1246,1245,true,true,true,0.868,true,false,"",""
+"10","Kimel",3,0,true,"natural","natural",336,1246,265,0,1982,45,0,1246,1245,true,true,true,0.868,true,false,"",""
+"10","Kimel",4,2,false,"natural","natural",118,1246,219,0,2241,45,0,1246,1245,true,true,true,0.672,true,false,"",""
+"10","Kimel",5,2,true,"natural","natural",330,1246,219,0,2023,45,0,1246,1245,true,true,true,0.672,true,false,"",""
+"10","Kimel",6,3,false,"natural","natural",120,1246,212,0,2212,45,0,1246,1245,true,true,true,0.746,true,false,"",""
+"10","Kimel",7,3,true,"natural","natural",331,1246,212,0,2015,45,0,1246,1245,true,true,true,0.746,true,false,"",""
+"10","Kimel",8,0,false,"longer","narrow",111,1246,265,0,2158,45,0,1246,1245,true,true,true,0.643,true,false,"",""
+"10","Kimel",9,3,true,"shorter","wide",344,1246,212,0,2025,45,0,1246,1245,true,true,true,0.746,true,false,"",""
+"12","Wallace",0,1,false,"natural","natural",122,1247,251,0,1781,45,0,1246,1246,true,true,true,0.73,true,false,"",""
+"12","Wallace",1,1,true,"natural","natural",331,1247,251,0,1563,45,0,1246,1246,true,true,true,0.73,true,false,"",""
+"12","Wallace",2,0,false,"natural","natural",126,1247,267,0,1753,45,0,1246,1246,true,true,true,0.808,true,false,"",""
+"12","Wallace",3,0,true,"natural","natural",334,1247,278,0,1523,45,0,1246,1246,true,true,true,0.808,true,false,"",""
+"12","Wallace",4,2,false,"natural","natural",119,1247,236,0,1817,45,0,1246,1246,true,true,true,0.626,true,false,"",""
+"12","Wallace",5,2,true,"natural","natural",328,1247,236,0,1572,45,0,1246,1246,true,true,true,0.626,true,false,"",""
+"12","Wallace",6,3,false,"natural","natural",120,1247,224,0,1795,45,0,1246,1246,true,true,true,0.664,true,false,"",""
+"12","Wallace",7,3,true,"natural","natural",329,1247,225,0,1571,45,0,1246,1246,true,true,true,0.664,true,false,"",""
+"12","Wallace",8,0,false,"longer","narrow",113,1247,267,0,1738,45,0,1246,1246,true,true,true,0.563,true,false,"",""
+"12","Wallace",9,3,true,"shorter","wide",342,1247,225,0,1577,45,0,1246,1246,true,true,true,0.664,true,false,"",""
+"13","Ganryu",0,1,false,"natural","natural",120,1247,181,0,1393,45,0,1247,1247,true,true,true,0.78,true,false,"",""
+"13","Ganryu",1,1,true,"natural","natural",322,1247,206,0,1247,45,0,1247,1247,true,true,true,0.78,true,false,"",""
+"13","Ganryu",2,0,false,"natural","natural",126,1247,187,0,1389,45,0,1247,1247,true,true,true,0.844,true,false,"",""
+"13","Ganryu",3,0,true,"natural","natural",327,1247,212,0,1211,45,0,1247,1247,true,true,true,0.844,true,false,"",""
+"13","Ganryu",4,2,false,"natural","natural",115,1247,175,0,1431,45,0,1247,1247,true,true,true,0.654,true,false,"",""
+"13","Ganryu",5,2,true,"natural","natural",318,1247,202,0,1250,45,0,1247,1247,true,true,true,0.654,true,false,"",""
+"13","Ganryu",6,3,false,"natural","natural",117,1247,177,0,1431,45,0,1247,1247,true,true,true,0.726,true,false,"",""
+"13","Ganryu",7,3,true,"natural","natural",320,1247,195,0,1250,45,0,1247,1247,true,true,true,0.726,true,false,"",""
+"13","Ganryu",8,0,false,"longer","narrow",114,1247,187,0,1372,45,0,1247,1247,true,true,true,0.617,true,false,"",""
+"13","Ganryu",9,3,true,"shorter","wide",332,1247,195,0,1256,45,0,1247,1247,true,true,true,0.726,true,false,"",""
+"15","Bimine",0,1,false,"natural","natural",313,1246,152,0,2883,45,0,1246,1245,true,true,true,0.721,true,false,"",""
+"15","Bimine",1,1,true,"natural","natural",473,1246,152,0,2795,45,0,1246,1245,true,true,true,0.721,true,false,"",""
+"15","Bimine",2,0,false,"natural","natural",317,1246,195,0,2865,45,0,1246,1245,true,true,true,0.779,true,false,"",""
+"15","Bimine",3,0,true,"natural","natural",478,1246,195,0,2776,45,0,1246,1245,true,true,true,0.779,true,false,"",""
+"15","Bimine",4,2,false,"natural","natural",309,1246,132,0,2895,45,0,1246,1245,true,true,true,0.603,true,false,"",""
+"15","Bimine",5,2,true,"natural","natural",470,1246,132,0,2806,45,0,1246,1245,true,true,true,0.603,true,false,"",""
+"15","Bimine",6,3,false,"natural","natural",310,1246,110,0,2885,45,0,1246,1245,true,true,true,0.656,true,false,"",""
+"15","Bimine",7,3,true,"natural","natural",471,1246,110,0,2800,45,0,1246,1245,true,true,true,0.656,true,false,"",""
+"15","Bimine",8,0,false,"longer","narrow",304,1246,195,0,2865,45,0,1246,1245,true,true,true,0.688,true,false,"",""
+"15","Bimine",9,3,true,"shorter","wide",483,1246,110,0,2804,45,0,1246,1245,true,true,true,0.656,true,false,"",""
+"16","Yame",0,1,false,"natural","natural",125,1246,278,0,1129,45,0,1246,1246,true,true,true,0.813,true,false,"",""
+"16","Yame",1,1,true,"natural","natural",332,1246,278,0,960,45,0,1246,1246,true,true,true,0.813,true,false,"",""
+"16","Yame",2,0,false,"natural","natural",129,1246,301,0,1100,45,0,1246,1246,true,true,true,0.902,true,false,"",""
+"16","Yame",3,0,true,"natural","natural",336,1246,301,0,952,45,0,1246,1246,true,true,true,0.902,true,false,"",""
+"16","Yame",4,2,false,"natural","natural",121,1246,274,0,1140,45,0,1246,1246,true,true,true,0.699,true,false,"",""
+"16","Yame",5,2,true,"natural","natural",329,1246,274,0,989,45,0,1246,1246,true,true,true,0.699,true,false,"",""
+"16","Yame",6,3,false,"natural","natural",122,1246,256,0,1141,45,0,1246,1246,true,true,true,0.736,true,false,"",""
+"16","Yame",7,3,true,"natural","natural",330,1246,256,0,990,45,0,1246,1246,true,true,true,0.736,true,false,"",""
+"16","Yame",8,0,false,"longer","narrow",116,1246,301,0,974,40,0,1246,1246,true,true,true,0.742,true,false,"",""
+"16","Yame",9,3,true,"shorter","wide",341,1246,256,0,968,45,0,1246,1246,true,true,true,0.736,true,false,"",""
+"17","Charlotte Maple",0,1,false,"natural","natural",109,1247,202,0,1205,45,0,1247,1247,true,true,true,0.736,true,false,"",""
+"17","Charlotte Maple",1,1,true,"natural","natural",319,1247,202,0,1038,45,0,1247,1247,true,true,true,0.736,true,false,"",""
+"17","Charlotte Maple",2,0,false,"natural","natural",113,1247,236,0,1180,45,0,1247,1247,true,true,true,0.794,true,false,"",""
+"17","Charlotte Maple",3,0,true,"natural","natural",323,1247,236,0,1026,45,0,1247,1247,true,true,true,0.793,true,false,"",""
+"17","Charlotte Maple",4,2,false,"natural","natural",106,1247,181,0,1216,45,0,1247,1247,true,true,true,0.614,true,false,"",""
+"17","Charlotte Maple",5,2,true,"natural","natural",316,1247,181,0,1058,45,0,1247,1247,true,true,true,0.614,true,false,"",""
+"17","Charlotte Maple",6,3,false,"natural","natural",107,1247,171,0,1214,45,0,1247,1247,true,true,true,0.686,true,false,"",""
+"17","Charlotte Maple",7,3,true,"natural","natural",317,1247,171,0,1056,45,0,1247,1247,true,true,true,0.686,true,false,"",""
+"17","Charlotte Maple",8,0,false,"longer","narrow",99,1247,236,0,1165,45,0,1247,1247,true,true,true,0.581,true,false,"",""
+"17","Charlotte Maple",9,3,true,"shorter","wide",330,1247,171,0,1064,45,0,1247,1247,true,true,true,0.686,true,false,"",""
+"18","Kop",0,1,false,"natural","natural",126,1247,270,0,1311,45,0,1247,1247,true,true,true,0.799,true,false,"",""
+"18","Kop",1,1,true,"natural","natural",335,1247,270,0,1209,45,0,1247,1247,true,true,true,0.799,true,false,"",""
+"18","Kop",2,0,false,"natural","natural",129,1247,294,0,1292,45,0,1247,1247,true,true,true,0.914,true,false,"",""
+"18","Kop",3,0,true,"natural","natural",338,1247,294,0,1201,45,0,1247,1247,true,true,true,0.914,true,false,"",""
+"18","Kop",4,2,false,"natural","natural",123,1247,265,0,1320,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"18","Kop",5,2,true,"natural","natural",332,1247,265,0,1217,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"18","Kop",6,3,false,"natural","natural",124,1247,247,0,1316,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"18","Kop",7,3,true,"natural","natural",333,1247,247,0,1218,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"18","Kop",8,0,false,"longer","narrow",115,1247,294,0,1030,37,0,1247,1247,true,true,true,0.831,true,false,"",""
+"18","Kop",9,3,true,"shorter","wide",346,1247,247,0,1253,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"19","Charlotte Kanten",0,1,false,"natural","natural",126,1246,164,0,2585,45,0,1246,1246,true,true,true,0.847,true,false,"",""
+"19","Charlotte Kanten",1,1,true,"natural","natural",339,1246,164,0,2495,45,0,1246,1246,true,true,true,0.847,true,false,"",""
+"19","Charlotte Kanten",2,0,false,"natural","natural",129,1246,204,0,2583,45,0,1246,1246,true,true,true,0.898,true,false,"",""
+"19","Charlotte Kanten",3,0,true,"natural","natural",341,1246,204,0,2493,45,0,1246,1246,true,true,true,0.898,true,false,"",""
+"19","Charlotte Kanten",4,2,false,"natural","natural",124,1246,142,0,2585,45,0,1246,1246,true,true,true,0.759,true,false,"",""
+"19","Charlotte Kanten",5,2,true,"natural","natural",337,1246,142,0,2495,45,0,1246,1246,true,true,true,0.759,true,false,"",""
+"19","Charlotte Kanten",6,3,false,"natural","natural",125,1246,128,0,2585,45,0,1246,1246,true,true,true,0.737,true,false,"",""
+"19","Charlotte Kanten",7,3,true,"natural","natural",337,1246,128,0,2495,45,0,1246,1246,true,true,true,0.737,true,false,"",""
+"19","Charlotte Kanten",8,0,false,"longer","narrow",116,1246,204,0,2617,45,0,1246,1246,true,true,true,0.592,true,false,"",""
+"19","Charlotte Kanten",9,3,true,"shorter","wide",351,1246,128,0,2501,45,0,1246,1246,true,true,true,0.737,true,false,"",""
+"20","Ochanoma Papa",0,1,false,"natural","natural",142,1247,279,0,760,45,0,1246,1246,true,true,true,0.826,true,false,"",""
+"20","Ochanoma Papa",1,1,true,"natural","natural",343,1247,279,0,618,45,0,1246,1246,true,true,true,0.826,true,false,"",""
+"20","Ochanoma Papa",2,0,false,"natural","natural",146,1247,291,0,746,45,0,1246,1246,true,true,true,0.917,true,false,"",""
+"20","Ochanoma Papa",3,0,true,"natural","natural",347,1247,298,0,590,45,0,1246,1246,true,true,true,0.917,true,false,"",""
+"20","Ochanoma Papa",4,2,false,"natural","natural",138,1247,270,0,784,45,0,1246,1246,true,true,true,0.71,true,false,"",""
+"20","Ochanoma Papa",5,2,true,"natural","natural",339,1247,270,0,631,45,0,1246,1246,true,true,true,0.71,true,false,"",""
+"20","Ochanoma Papa",6,3,false,"natural","natural",139,1247,257,0,783,45,0,1246,1246,true,true,true,0.745,true,false,"",""
+"20","Ochanoma Papa",7,3,true,"natural","natural",340,1247,257,0,627,45,0,1246,1246,true,true,true,0.745,true,false,"",""
+"20","Ochanoma Papa",8,0,false,"longer","narrow",134,1247,291,0,698,41,0,1246,1246,true,true,true,0.725,true,false,"",""
+"20","Ochanoma Papa",9,3,true,"shorter","wide",352,1247,257,0,641,45,0,1246,1246,true,true,true,0.745,true,false,"",""
+"21","Ishigo Shitemanna",0,1,false,"natural","natural",112,1247,239,0,1180,45,0,1247,1246,true,true,true,0.723,true,false,"",""
+"21","Ishigo Shitemanna",1,1,true,"natural","natural",323,1247,239,0,979,45,0,1247,1246,true,true,true,0.723,true,false,"",""
+"21","Ishigo Shitemanna",2,0,false,"natural","natural",116,1247,268,0,1134,45,0,1247,1246,true,true,true,0.79,true,false,"",""
+"21","Ishigo Shitemanna",3,0,true,"natural","natural",327,1247,268,0,966,45,0,1247,1246,true,true,true,0.79,true,false,"",""
+"21","Ishigo Shitemanna",4,2,false,"natural","natural",109,1247,229,0,1188,45,0,1247,1246,true,true,true,0.612,true,false,"",""
+"21","Ishigo Shitemanna",5,2,true,"natural","natural",320,1247,229,0,1013,45,0,1247,1246,true,true,true,0.612,true,false,"",""
+"21","Ishigo Shitemanna",6,3,false,"natural","natural",110,1247,211,0,1182,45,0,1247,1246,true,true,true,0.668,true,false,"",""
+"21","Ishigo Shitemanna",7,3,true,"natural","natural",321,1247,211,0,986,45,0,1247,1246,true,true,true,0.668,true,false,"",""
+"21","Ishigo Shitemanna",8,0,false,"longer","narrow",103,1247,268,0,1119,45,0,1247,1246,true,true,true,0.579,true,false,"",""
+"21","Ishigo Shitemanna",9,3,true,"shorter","wide",334,1247,211,0,994,45,0,1247,1246,true,true,true,0.668,true,false,"",""
+"22","Pukau",0,1,false,"natural","natural",181,1247,181,0,2821,45,0,1247,1247,true,true,true,0.733,true,true,0,2346
+"22","Pukau",1,1,true,"natural","natural",380,1247,181,0,2583,45,0,1247,1247,true,true,true,0.779,true,true,0,1895
+"22","Pukau",2,0,false,"natural","natural",184,1247,219,0,2776,45,0,1247,1247,true,true,true,0.751,true,true,0,2294
+"22","Pukau",3,0,true,"natural","natural",382,1247,219,0,2541,45,0,1247,1247,true,true,true,0.836,true,true,0,1823
+"22","Pukau",4,2,false,"natural","natural",178,1247,162,0,2851,45,0,1247,1247,true,true,true,0.684,true,true,0,2493
+"22","Pukau",5,2,true,"natural","natural",377,1247,162,0,2598,45,0,1247,1247,true,true,true,0.684,true,true,0,2059
+"22","Pukau",6,3,false,"natural","natural",179,1247,150,0,2826,45,0,1247,1247,true,true,true,0.703,true,true,0,2493
+"22","Pukau",7,3,true,"natural","natural",378,1247,150,0,2594,45,0,1247,1247,true,true,true,0.704,true,true,0,2059
+"22","Pukau",8,0,false,"longer","narrow",170,1247,219,0,2776,45,0,1247,1247,true,true,true,0.751,true,true,0,2294
+"22","Pukau",9,3,true,"shorter","wide",391,1247,150,0,2594,45,0,1247,1247,true,true,true,0.704,true,true,0,2059
+"26","Warashi",0,1,false,"natural","natural",171,1247,142,0,1813,45,0,1247,1246,true,true,true,0.783,true,true,0,994
+"26","Warashi",1,1,true,"natural","natural",361,1247,172,0,1632,45,0,1247,1246,true,true,true,0.829,true,true,0,802
+"26","Warashi",2,0,false,"natural","natural",176,1247,149,0,1811,45,0,1247,1246,true,true,true,0.803,true,true,0,994
+"26","Warashi",3,0,true,"natural","natural",366,1247,178,0,1629,45,0,1247,1246,true,true,true,0.892,true,true,0,788
+"26","Warashi",4,2,false,"natural","natural",166,1247,136,0,1858,45,0,1247,1246,true,true,true,0.712,true,true,0,1030
+"26","Warashi",5,2,true,"natural","natural",357,1247,166,0,1677,45,0,1247,1246,true,true,true,0.712,true,true,0,820
+"26","Warashi",6,3,false,"natural","natural",168,1247,138,0,1858,45,0,1247,1246,true,true,true,0.745,true,true,0,1030
+"26","Warashi",7,3,true,"natural","natural",359,1247,169,0,1673,45,0,1247,1246,true,true,true,0.745,true,true,0,820
+"26","Warashi",8,0,false,"longer","narrow",164,1247,149,0,1808,45,0,1247,1246,true,true,true,0.804,true,true,0,994
+"26","Warashi",9,3,true,"shorter","wide",370,1247,169,0,1674,45,0,1247,1246,true,true,true,0.745,true,true,0,820
+"27","Himuro",0,1,false,"natural","natural",187,1246,164,0,2013,45,0,1246,1246,true,true,true,0.71,true,false,"",""
+"27","Himuro",1,1,true,"natural","natural",387,1246,164,0,1829,45,0,1246,1246,true,true,true,0.71,true,false,"",""
+"27","Himuro",2,0,false,"natural","natural",189,1246,203,0,1972,45,0,1246,1246,true,true,true,0.738,true,false,"",""
+"27","Himuro",3,0,true,"natural","natural",390,1246,203,0,1796,45,0,1246,1246,true,true,true,0.739,true,false,"",""
+"27","Himuro",4,2,false,"natural","natural",185,1246,142,0,2019,45,0,1246,1246,true,true,true,0.571,true,false,"",""
+"27","Himuro",5,2,true,"natural","natural",386,1246,142,0,1836,45,0,1246,1246,true,true,true,0.571,true,false,"",""
+"27","Himuro",6,3,false,"natural","natural",185,1246,127,0,2017,45,0,1246,1246,true,true,true,0.678,true,false,"",""
+"27","Himuro",7,3,true,"natural","natural",386,1246,127,0,1836,45,0,1246,1246,true,true,true,0.678,true,false,"",""
+"27","Himuro",8,0,false,"longer","narrow",176,1246,203,0,1994,45,0,1246,1246,true,true,true,0.738,true,false,"",""
+"27","Himuro",9,3,true,"shorter","wide",400,1246,127,0,1848,45,0,1246,1246,true,true,true,0.678,true,false,"",""
+"28","Zomino",0,1,false,"natural","natural",114,1247,281,0,1229,43,0,1247,1247,true,true,true,0.792,true,false,"",""
+"28","Zomino",1,1,true,"natural","natural",323,1247,281,0,1119,43,0,1247,1247,true,true,true,0.792,true,false,"",""
+"28","Zomino",2,0,false,"natural","natural",118,1247,295,0,1158,41,0,1247,1247,true,true,true,0.887,true,false,"",""
+"28","Zomino",3,0,true,"natural","natural",327,1247,303,0,1062,41,0,1247,1247,true,true,true,0.887,true,false,"",""
+"28","Zomino",4,2,false,"natural","natural",111,1247,275,0,1249,45,0,1247,1247,true,true,true,0.687,true,false,"",""
+"28","Zomino",5,2,true,"natural","natural",320,1247,275,0,1162,45,0,1247,1247,true,true,true,0.687,true,false,"",""
+"28","Zomino",6,3,false,"natural","natural",112,1247,260,0,1245,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"28","Zomino",7,3,true,"natural","natural",321,1247,260,0,1156,44,0,1247,1247,true,true,true,0.71,true,false,"",""
+"28","Zomino",8,0,false,"longer","narrow",105,1247,295,0,860,35,0,1247,1247,true,true,true,0.866,true,false,"",""
+"28","Zomino",9,3,true,"shorter","wide",334,1247,260,0,1219,45,0,1247,1247,true,true,true,0.71,true,false,"",""
+"29","Boo Kong",0,1,false,"natural","natural",122,1246,167,0,2402,45,0,1246,1246,true,true,true,0.822,true,false,"",""
+"29","Boo Kong",1,1,true,"natural","natural",335,1246,167,0,2200,45,0,1246,1246,true,true,true,0.822,true,false,"",""
+"29","Boo Kong",2,0,false,"natural","natural",125,1246,206,0,2384,45,0,1246,1246,true,true,true,0.882,true,false,"",""
+"29","Boo Kong",3,0,true,"natural","natural",337,1246,206,0,2176,45,0,1246,1246,true,true,true,0.882,true,false,"",""
+"29","Boo Kong",4,2,false,"natural","natural",120,1246,146,0,2415,45,0,1246,1246,true,true,true,0.683,true,false,"",""
+"29","Boo Kong",5,2,true,"natural","natural",333,1246,146,0,2226,45,0,1246,1246,true,true,true,0.683,true,false,"",""
+"29","Boo Kong",6,3,false,"natural","natural",120,1246,134,0,2411,45,0,1246,1246,true,true,true,0.75,true,false,"",""
+"29","Boo Kong",7,3,true,"natural","natural",334,1246,134,0,2218,45,0,1246,1246,true,true,true,0.75,true,false,"",""
+"29","Boo Kong",8,0,false,"longer","narrow",112,1246,206,0,2419,45,0,1246,1246,true,true,true,0.593,true,false,"",""
+"29","Boo Kong",9,3,true,"shorter","wide",348,1246,134,0,2228,45,0,1246,1246,true,true,true,0.742,true,false,"",""
+"30","Kiruko",0,1,false,"natural","natural",115,1247,259,0,871,45,0,1246,1246,true,true,true,0.783,true,false,"",""
+"30","Kiruko",1,1,true,"natural","natural",323,1247,259,0,755,45,0,1246,1246,true,true,true,0.783,true,false,"",""
+"30","Kiruko",2,0,false,"natural","natural",120,1247,285,0,850,43,0,1247,1246,true,true,true,0.87,true,false,"",""
+"30","Kiruko",3,0,true,"natural","natural",327,1247,285,0,731,43,0,1247,1246,true,true,true,0.87,true,false,"",""
+"30","Kiruko",4,2,false,"natural","natural",112,1247,254,0,877,45,0,1247,1246,true,true,true,0.674,true,false,"",""
+"30","Kiruko",5,2,true,"natural","natural",319,1247,254,0,744,45,0,1247,1246,true,true,true,0.674,true,false,"",""
+"30","Kiruko",6,3,false,"natural","natural",113,1247,234,0,864,45,0,1246,1246,true,true,true,0.701,true,false,"",""
+"30","Kiruko",7,3,true,"natural","natural",321,1247,234,0,758,45,0,1246,1246,true,true,true,0.701,true,false,"",""
+"30","Kiruko",8,0,false,"longer","narrow",107,1247,285,0,688,37,0,1247,1246,true,true,true,0.802,true,false,"",""
+"30","Kiruko",9,3,true,"shorter","wide",333,1247,234,0,784,45,0,1246,1246,true,true,true,0.701,true,false,"",""
+"31","Cotton",0,1,false,"natural","natural",331,1247,220,0,2356,45,0,1247,1246,true,true,true,0.749,true,false,"",""
+"31","Cotton",1,1,true,"natural","natural",482,1247,242,0,2189,45,0,1247,1246,true,true,true,0.749,true,false,"",""
+"31","Cotton",2,0,false,"natural","natural",337,1247,226,0,2321,45,0,1247,1246,true,true,true,0.832,true,false,"",""
+"31","Cotton",3,0,true,"natural","natural",488,1247,247,0,2158,45,0,1247,1246,true,true,true,0.832,true,false,"",""
+"31","Cotton",4,2,false,"natural","natural",326,1247,216,0,2367,45,0,1247,1246,true,true,true,0.644,true,false,"",""
+"31","Cotton",5,2,true,"natural","natural",477,1247,238,0,2197,45,0,1247,1246,true,true,true,0.644,true,false,"",""
+"31","Cotton",6,3,false,"natural","natural",328,1247,218,0,2358,45,0,1247,1246,true,true,true,0.675,true,false,"",""
+"31","Cotton",7,3,true,"natural","natural",479,1247,224,0,2197,45,0,1247,1246,true,true,true,0.675,true,false,"",""
+"31","Cotton",8,0,false,"longer","narrow",325,1247,226,0,2300,45,0,1247,1246,true,true,true,0.776,true,false,"",""
+"31","Cotton",9,3,true,"shorter","wide",490,1247,224,0,2165,45,0,1247,1246,true,true,true,0.675,true,false,"",""
+"32","Sig",0,1,false,"natural","natural",137,1247,185,0,2344,45,0,1247,1247,true,true,true,0.611,true,true,0,2335
+"32","Sig",1,1,true,"natural","natural",340,1247,185,0,2120,45,0,1247,1247,true,true,true,0.676,true,true,0,1893
+"32","Sig",2,0,false,"natural","natural",142,1247,221,0,2298,45,0,1247,1247,true,true,true,0.626,true,true,0,2162
+"32","Sig",3,0,true,"natural","natural",345,1247,221,0,2117,45,0,1247,1247,true,true,true,0.693,true,true,0,1766
+"32","Sig",4,2,false,"natural","natural",133,1247,164,0,2385,45,0,1247,1247,true,true,true,0.584,true,true,0,2480
+"32","Sig",5,2,true,"natural","natural",336,1247,164,0,2164,45,0,1247,1247,true,true,true,0.596,true,true,0,2030
+"32","Sig",6,3,false,"natural","natural",135,1247,155,0,2345,45,0,1247,1247,true,true,true,0.604,true,true,0,2355
+"32","Sig",7,3,true,"natural","natural",338,1247,155,0,2164,45,0,1247,1247,true,true,true,0.652,true,true,0,1915
+"32","Sig",8,0,false,"longer","narrow",129,1247,221,0,2298,45,0,1247,1247,true,true,true,0.601,true,true,0,2162
+"32","Sig",9,3,true,"shorter","wide",350,1247,155,0,2164,45,0,1247,1247,true,true,true,0.632,true,true,0,1915
+"33","Hareji",0,1,false,"natural","natural",132,1246,258,0,2068,45,0,1246,1246,true,true,true,0.72,true,true,0,1619
+"33","Hareji",1,1,true,"natural","natural",335,1246,258,0,1843,45,0,1246,1246,true,true,true,0.785,true,true,0,1329
+"33","Hareji",2,0,false,"natural","natural",136,1246,284,0,2021,45,0,1246,1246,true,true,true,0.738,true,true,0,1573
+"33","Hareji",3,0,true,"natural","natural",339,1246,284,0,1841,45,0,1246,1246,true,true,true,0.82,true,true,0,1224
+"33","Hareji",4,2,false,"natural","natural",127,1246,244,0,2069,45,0,1246,1246,true,true,true,0.655,true,true,0,1639
+"33","Hareji",5,2,true,"natural","natural",331,1246,244,0,1889,45,0,1246,1246,true,true,true,0.655,true,true,0,1353
+"33","Hareji",6,3,false,"natural","natural",129,1246,237,0,2069,45,0,1246,1246,true,true,true,0.711,true,true,0,1639
+"33","Hareji",7,3,true,"natural","natural",333,1246,237,0,1889,45,0,1246,1246,true,true,true,0.744,true,true,0,1329
+"33","Hareji",8,0,false,"longer","narrow",123,1246,284,0,2020,45,0,1246,1246,true,true,true,0.733,true,true,0,1573
+"33","Hareji",9,3,true,"shorter","wide",345,1246,237,0,1889,45,0,1246,1246,true,true,true,0.744,true,true,0,1329
+"34","Yorki",0,1,false,"natural","natural",155,1247,267,0,1011,45,0,1247,1246,true,true,true,0.789,true,false,"",""
+"34","Yorki",1,1,true,"natural","natural",357,1247,267,0,839,45,0,1247,1246,true,true,true,0.789,true,false,"",""
+"34","Yorki",2,0,false,"natural","natural",159,1247,290,0,1000,45,0,1247,1246,true,true,true,0.869,true,false,"",""
+"34","Yorki",3,0,true,"natural","natural",360,1247,290,0,829,45,0,1247,1246,true,true,true,0.869,true,false,"",""
+"34","Yorki",4,2,false,"natural","natural",152,1247,262,0,1026,45,0,1247,1246,true,true,true,0.673,true,false,"",""
+"34","Yorki",5,2,true,"natural","natural",354,1247,262,0,855,45,0,1247,1246,true,true,true,0.673,true,false,"",""
+"34","Yorki",6,3,false,"natural","natural",153,1247,244,0,1019,45,0,1247,1246,true,true,true,0.724,true,false,"",""
+"34","Yorki",7,3,true,"natural","natural",355,1247,244,0,851,45,0,1247,1246,true,true,true,0.724,true,false,"",""
+"34","Yorki",8,0,false,"longer","narrow",147,1247,290,0,1029,45,0,1247,1246,true,true,true,0.633,true,false,"",""
+"34","Yorki",9,3,true,"shorter","wide",367,1247,244,0,860,45,0,1247,1246,true,true,true,0.724,true,false,"",""
+"35","Happygun",0,1,false,"natural","natural",127,1246,95,0,2101,45,0,1246,1245,true,true,true,0.748,true,false,"",""
+"35","Happygun",1,1,true,"natural","natural",328,1246,129,0,1861,45,0,1246,1245,true,true,true,0.748,true,false,"",""
+"35","Happygun",2,0,false,"natural","natural",133,1246,103,0,2059,45,0,1246,1245,true,true,true,0.811,true,false,"",""
+"35","Happygun",3,0,true,"natural","natural",333,1246,137,0,1818,45,0,1246,1245,true,true,true,0.811,true,false,"",""
+"35","Happygun",4,2,false,"natural","natural",122,1246,88,0,2144,45,0,1246,1245,true,true,true,0.628,true,false,"",""
+"35","Happygun",5,2,true,"natural","natural",324,1246,123,0,1894,45,0,1246,1245,true,true,true,0.628,true,false,"",""
+"35","Happygun",6,3,false,"natural","natural",124,1246,90,0,2117,45,0,1246,1245,true,true,true,0.699,true,false,"",""
+"35","Happygun",7,3,true,"natural","natural",325,1246,125,0,1871,45,0,1246,1245,true,true,true,0.699,true,false,"",""
+"35","Happygun",8,0,false,"longer","narrow",121,1246,103,0,2046,45,0,1246,1245,true,true,true,0.619,true,false,"",""
+"35","Happygun",9,3,true,"shorter","wide",337,1246,125,0,1877,45,0,1246,1245,true,true,true,0.699,true,false,"",""
+"36","Rasa",0,1,false,"natural","natural",128,1247,281,0,1080,45,0,1246,1246,true,true,true,0.814,true,false,"",""
+"36","Rasa",1,1,true,"natural","natural",335,1247,281,0,971,45,0,1246,1246,true,true,true,0.814,true,false,"",""
+"36","Rasa",2,0,false,"natural","natural",132,1247,303,0,1065,45,0,1246,1246,true,true,true,0.915,true,false,"",""
+"36","Rasa",3,0,true,"natural","natural",339,1247,303,0,966,45,0,1246,1246,true,true,true,0.915,true,false,"",""
+"36","Rasa",4,2,false,"natural","natural",125,1247,277,0,1086,45,0,1246,1246,true,true,true,0.709,true,false,"",""
+"36","Rasa",5,2,true,"natural","natural",332,1247,277,0,979,45,0,1246,1246,true,true,true,0.709,true,false,"",""
+"36","Rasa",6,3,false,"natural","natural",126,1247,259,0,1083,45,0,1246,1246,true,true,true,0.729,true,false,"",""
+"36","Rasa",7,3,true,"natural","natural",333,1247,259,0,973,45,0,1246,1246,true,true,true,0.729,true,false,"",""
+"36","Rasa",8,0,false,"longer","narrow",119,1247,303,0,898,38,0,1246,1246,true,true,true,0.799,true,false,"",""
+"36","Rasa",9,3,true,"shorter","wide",345,1247,259,0,950,45,0,1246,1246,true,true,true,0.729,true,false,"",""
+"37","Double Down",0,1,false,"natural","natural",129,1247,207,0,1597,45,0,1247,1247,true,true,true,0.854,true,false,"",""
+"37","Double Down",1,1,true,"natural","natural",329,1247,207,0,1418,45,0,1247,1247,true,true,true,0.854,true,false,"",""
+"37","Double Down",2,0,false,"natural","natural",135,1247,241,0,1591,45,0,1247,1247,true,true,true,0.867,true,false,"",""
+"37","Double Down",3,0,true,"natural","natural",335,1247,241,0,1407,45,0,1247,1247,true,true,true,0.867,true,false,"",""
+"37","Double Down",4,2,false,"natural","natural",123,1247,189,0,1600,45,0,1247,1247,true,true,true,0.779,true,false,"",""
+"37","Double Down",5,2,true,"natural","natural",325,1247,189,0,1454,45,0,1247,1247,true,true,true,0.779,true,false,"",""
+"37","Double Down",6,3,false,"natural","natural",125,1247,179,0,1599,45,0,1247,1247,true,true,true,0.819,true,false,"",""
+"37","Double Down",7,3,true,"natural","natural",326,1247,179,0,1447,45,0,1247,1247,true,true,true,0.819,true,false,"",""
+"37","Double Down",8,0,false,"longer","narrow",123,1247,241,0,1583,45,0,1247,1247,true,true,true,0.572,true,false,"",""
+"37","Double Down",9,3,true,"shorter","wide",338,1247,179,0,1453,45,0,1247,1247,true,true,true,0.715,true,false,"",""
+"39","Fujin",0,1,false,"natural","natural",108,1247,152,0,1367,45,0,1246,1247,true,true,true,0.827,true,false,"",""
+"39","Fujin",1,1,true,"natural","natural",310,1247,181,0,1152,45,0,1246,1247,true,true,true,0.827,true,false,"",""
+"39","Fujin",2,0,false,"natural","natural",114,1247,159,0,1339,45,0,1246,1247,true,true,true,0.896,true,false,"",""
+"39","Fujin",3,0,true,"natural","natural",316,1247,187,0,1116,44,0,1246,1247,true,true,true,0.896,true,false,"",""
+"39","Fujin",4,2,false,"natural","natural",102,1247,146,0,1394,45,0,1246,1247,true,true,true,0.694,true,false,"",""
+"39","Fujin",5,2,true,"natural","natural",305,1247,176,0,1180,45,0,1246,1247,true,true,true,0.694,true,false,"",""
+"39","Fujin",6,3,false,"natural","natural",104,1247,148,0,1389,45,0,1246,1247,true,true,true,0.768,true,false,"",""
+"39","Fujin",7,3,true,"natural","natural",307,1247,178,0,1169,45,0,1246,1247,true,true,true,0.768,true,false,"",""
+"39","Fujin",8,0,false,"longer","narrow",102,1247,159,0,1219,42,0,1246,1247,true,true,true,0.881,true,false,"",""
+"39","Fujin",9,3,true,"shorter","wide",319,1247,178,0,1189,45,0,1246,1247,true,true,true,0.768,true,false,"",""
+"40","Ramba",0,1,false,"natural","natural",124,1247,255,0,916,45,0,1247,1247,true,true,true,0.762,true,false,"",""
+"40","Ramba",1,1,true,"natural","natural",326,1247,255,0,773,45,0,1247,1247,true,true,true,0.762,true,false,"",""
+"40","Ramba",2,0,false,"natural","natural",129,1247,282,0,913,45,0,1247,1247,true,true,true,0.827,true,false,"",""
+"40","Ramba",3,0,true,"natural","natural",330,1247,282,0,764,45,0,1247,1247,true,true,true,0.827,true,false,"",""
+"40","Ramba",4,2,false,"natural","natural",120,1247,243,0,930,45,0,1247,1247,true,true,true,0.641,true,false,"",""
+"40","Ramba",5,2,true,"natural","natural",322,1247,243,0,781,45,0,1247,1247,true,true,true,0.641,true,false,"",""
+"40","Ramba",6,3,false,"natural","natural",121,1247,230,0,921,45,0,1247,1247,true,true,true,0.713,true,false,"",""
+"40","Ramba",7,3,true,"natural","natural",323,1247,230,0,781,45,0,1247,1247,true,true,true,0.713,true,false,"",""
+"40","Ramba",8,0,false,"longer","narrow",116,1247,282,0,898,45,0,1247,1247,true,true,true,0.619,true,false,"",""
+"40","Ramba",9,3,true,"shorter","wide",335,1247,230,0,789,45,0,1247,1247,true,true,true,0.713,true,false,"",""
+"41","Camus",0,1,false,"natural","natural",130,1247,250,0,1297,45,0,1246,1246,true,true,true,0.765,true,false,"",""
+"41","Camus",1,1,true,"natural","natural",335,1247,251,0,1104,45,0,1246,1246,true,true,true,0.765,true,false,"",""
+"41","Camus",2,0,false,"natural","natural",134,1247,278,0,1263,45,0,1246,1246,true,true,true,0.831,true,false,"",""
+"41","Camus",3,0,true,"natural","natural",339,1247,278,0,1078,44,0,1246,1246,true,true,true,0.831,true,false,"",""
+"41","Camus",4,2,false,"natural","natural",126,1247,244,0,1322,45,0,1246,1246,true,true,true,0.644,true,false,"",""
+"41","Camus",5,2,true,"natural","natural",332,1247,244,0,1137,45,0,1246,1246,true,true,true,0.644,true,false,"",""
+"41","Camus",6,3,false,"natural","natural",127,1247,225,0,1311,45,0,1246,1246,true,true,true,0.717,true,false,"",""
+"41","Camus",7,3,true,"natural","natural",333,1247,225,0,1129,45,0,1246,1246,true,true,true,0.717,true,false,"",""
+"41","Camus",8,0,false,"longer","narrow",122,1247,278,0,1241,43,0,1246,1246,true,true,true,0.726,true,false,"",""
+"41","Camus",9,3,true,"shorter","wide",345,1247,225,0,1148,45,0,1246,1246,true,true,true,0.717,true,false,"",""
+"42","Sarfunkel",0,1,false,"natural","natural",119,1246,158,0,1800,45,0,1246,1246,true,true,true,0.772,true,false,"",""
+"42","Sarfunkel",1,1,true,"natural","natural",329,1246,186,0,1658,45,0,1246,1246,true,true,true,0.772,true,false,"",""
+"42","Sarfunkel",2,0,false,"natural","natural",123,1246,164,0,1793,45,0,1246,1246,true,true,true,0.857,true,false,"",""
+"42","Sarfunkel",3,0,true,"natural","natural",333,1246,192,0,1640,45,0,1246,1246,true,true,true,0.857,true,false,"",""
+"42","Sarfunkel",4,2,false,"natural","natural",116,1246,152,0,1815,45,0,1246,1246,true,true,true,0.664,true,false,"",""
+"42","Sarfunkel",5,2,true,"natural","natural",327,1246,181,0,1679,45,0,1246,1246,true,true,true,0.664,true,false,"",""
+"42","Sarfunkel",6,3,false,"natural","natural",117,1246,154,0,1812,45,0,1246,1246,true,true,true,0.703,true,false,"",""
+"42","Sarfunkel",7,3,true,"natural","natural",328,1246,182,0,1675,45,0,1246,1246,true,true,true,0.703,true,false,"",""
+"42","Sarfunkel",8,0,false,"longer","narrow",109,1246,164,0,1595,40,0,1246,1246,true,true,true,0.785,true,false,"",""
+"42","Sarfunkel",9,3,true,"shorter","wide",341,1246,182,0,1704,45,0,1246,1246,true,true,true,0.703,true,false,"",""
+"44","Pururu",0,1,false,"natural","natural",113,1246,223,0,1017,45,0,1246,1246,true,true,true,0.797,true,false,"",""
+"44","Pururu",1,1,true,"natural","natural",321,1246,242,0,960,45,0,1246,1246,true,true,true,0.797,true,false,"",""
+"44","Pururu",2,0,false,"natural","natural",118,1246,228,0,1013,45,0,1246,1246,true,true,true,0.912,true,false,"",""
+"44","Pururu",3,0,true,"natural","natural",325,1246,249,0,965,44,0,1246,1246,true,true,true,0.912,true,false,"",""
+"44","Pururu",4,2,false,"natural","natural",109,1246,218,0,1011,45,0,1246,1246,true,true,true,0.71,true,false,"",""
+"44","Pururu",5,2,true,"natural","natural",317,1246,237,0,982,45,0,1246,1246,true,true,true,0.71,true,false,"",""
+"44","Pururu",6,3,false,"natural","natural",111,1246,215,0,1009,45,0,1246,1246,true,true,true,0.708,true,false,"",""
+"44","Pururu",7,3,true,"natural","natural",319,1246,215,0,978,45,0,1246,1246,true,true,true,0.708,true,false,"",""
+"44","Pururu",8,0,false,"longer","narrow",105,1246,228,0,836,38,0,1246,1246,true,true,true,0.791,true,false,"",""
+"44","Pururu",9,3,true,"shorter","wide",330,1246,215,0,969,45,0,1246,1246,true,true,true,0.708,true,false,"",""
+"46","Rakuda",0,1,false,"natural","natural",115,1247,258,0,1636,45,0,1247,1247,true,true,true,0.644,true,true,0,1304
+"46","Rakuda",1,1,true,"natural","natural",325,1247,258,0,1447,45,0,1247,1247,true,true,true,0.716,true,true,0,1030
+"46","Rakuda",2,0,false,"natural","natural",119,1247,284,0,1627,45,0,1247,1247,true,true,true,0.66,true,true,0,1264
+"46","Rakuda",3,0,true,"natural","natural",328,1247,284,0,1440,45,0,1247,1247,true,true,true,0.733,true,true,0,1030
+"46","Rakuda",4,2,false,"natural","natural",112,1247,247,0,1675,45,0,1247,1247,true,true,true,0.631,true,true,0,1395
+"46","Rakuda",5,2,true,"natural","natural",322,1247,247,0,1489,45,0,1247,1247,true,true,true,0.678,true,true,0,1123
+"46","Rakuda",6,3,false,"natural","natural",113,1247,233,0,1675,45,0,1247,1247,true,true,true,0.636,true,true,0,1304
+"46","Rakuda",7,3,true,"natural","natural",323,1247,233,0,1486,45,0,1247,1247,true,true,true,0.707,true,true,0,1123
+"46","Rakuda",8,0,false,"longer","narrow",106,1247,284,0,1627,45,0,1247,1247,true,true,true,0.662,true,true,0,1264
+"46","Rakuda",9,3,true,"shorter","wide",335,1247,233,0,1441,45,0,1247,1247,true,true,true,0.71,true,true,0,1123
+"47","Conney",0,1,false,"natural","natural",358,1247,156,0,2907,45,0,1247,1245,true,true,true,0.639,true,false,"",""
+"47","Conney",1,1,true,"natural","natural",508,1247,156,0,2795,45,0,1247,1245,true,true,true,0.639,true,false,"",""
+"47","Conney",2,0,false,"natural","natural",364,1247,198,0,2890,45,0,1247,1245,true,true,true,0.669,true,false,"",""
+"47","Conney",3,0,true,"natural","natural",513,1247,198,0,2766,45,0,1247,1245,true,true,true,0.669,true,false,"",""
+"47","Conney",4,2,false,"natural","natural",353,1247,134,0,2915,45,0,1247,1245,true,true,true,0.517,true,false,"",""
+"47","Conney",5,2,true,"natural","natural",504,1247,134,0,2825,45,0,1247,1245,true,true,true,0.517,true,false,"",""
+"47","Conney",6,3,false,"natural","natural",355,1247,121,0,2914,45,0,1247,1245,true,true,true,0.59,true,false,"",""
+"47","Conney",7,3,true,"natural","natural",505,1247,121,0,2812,45,0,1247,1245,true,true,true,0.59,true,false,"",""
+"47","Conney",8,0,false,"longer","narrow",352,1247,198,0,2890,45,0,1247,1245,true,true,true,0.628,true,false,"",""
+"47","Conney",9,3,true,"shorter","wide",516,1247,121,0,2812,45,0,1247,1245,true,true,true,0.59,true,false,"",""
+"48","Rongo",0,1,false,"natural","natural",99,1246,252,0,909,45,0,1246,1246,true,true,true,0.729,true,false,"",""
+"48","Rongo",1,1,true,"natural","natural",313,1246,252,0,759,45,0,1246,1246,true,true,true,0.729,true,false,"",""
+"48","Rongo",2,0,false,"natural","natural",102,1246,278,0,899,45,0,1246,1246,true,true,true,0.807,true,false,"",""
+"48","Rongo",3,0,true,"natural","natural",316,1246,278,0,749,45,0,1246,1246,true,true,true,0.807,true,false,"",""
+"48","Rongo",4,2,false,"natural","natural",97,1246,243,0,949,45,0,1246,1246,true,true,true,0.625,true,false,"",""
+"48","Rongo",5,2,true,"natural","natural",311,1246,243,0,797,45,0,1246,1246,true,true,true,0.625,true,false,"",""
+"48","Rongo",6,3,false,"natural","natural",98,1246,226,0,946,45,0,1246,1246,true,true,true,0.653,true,false,"",""
+"48","Rongo",7,3,true,"natural","natural",312,1246,226,0,795,45,0,1246,1246,true,true,true,0.653,true,false,"",""
+"48","Rongo",8,0,false,"longer","narrow",89,1246,278,0,914,45,0,1246,1246,true,true,true,0.619,true,false,"",""
+"48","Rongo",9,3,true,"shorter","wide",326,1246,226,0,805,45,0,1246,1246,true,true,true,0.653,true,false,"",""
+"49","Bomba of G-5",0,1,false,"natural","natural",115,1246,177,0,2495,45,0,1245,1246,true,true,true,0.576,true,true,0,2486
+"49","Bomba of G-5",1,1,true,"natural","natural",330,1246,177,0,2275,45,0,1245,1246,true,true,true,0.641,true,true,0,2076
+"49","Bomba of G-5",2,0,false,"natural","natural",119,1246,217,0,2455,45,0,1245,1246,true,true,true,0.59,true,true,0,2404
+"49","Bomba of G-5",3,0,true,"natural","natural",333,1246,217,0,2237,45,0,1245,1246,true,true,true,0.657,true,true,0,1941
+"49","Bomba of G-5",4,2,false,"natural","natural",113,1246,159,0,2501,45,0,1245,1246,true,true,true,0.564,true,true,0,2732
+"49","Bomba of G-5",5,2,true,"natural","natural",327,1246,159,0,2282,45,0,1245,1246,true,true,true,0.628,true,true,0,2187
+"49","Bomba of G-5",6,3,false,"natural","natural",114,1246,138,0,2502,45,0,1245,1246,true,true,true,0.568,true,true,0,2601
+"49","Bomba of G-5",7,3,true,"natural","natural",328,1246,138,0,2281,45,0,1245,1246,true,true,true,0.632,true,true,0,2159
+"49","Bomba of G-5",8,0,false,"longer","narrow",105,1246,217,0,2455,45,0,1245,1246,true,true,true,0.588,true,true,0,2404
+"49","Bomba of G-5",9,3,true,"shorter","wide",341,1246,138,0,2281,45,0,1245,1246,true,true,true,0.634,true,true,0,2159

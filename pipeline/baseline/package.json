@@ -1,0 +1,21 @@
+{
+  "name": "formwright-proportions-15",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "verify": "node code/verify.cjs",
+    "viewer": "node code/atlas.cjs && node code/publish.cjs && node --expose-gc code/boards.cjs && node code/compare.cjs",
+    "replay": "sha256sum --check --quiet gate/materials.sha256 && c++ -std=c++17 -O3 code/flow.cpp -o code/flow && bash evaluate.sh && node --expose-gc code/shape.cjs && npm run viewer && npm run verify",
+    "smoke": "ALL=1 node code/browser.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

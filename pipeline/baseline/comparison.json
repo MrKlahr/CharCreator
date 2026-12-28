@@ -1,0 +1,1352 @@
+[
+  {
+    "key": "03",
+    "name": "Jaki",
+    "before": {
+      "face": 117.19,
+      "neck": 91,
+      "frame": 404,
+      "hips": 563,
+      "centre": 8.53,
+      "relative": 2.11,
+      "widthRatio": 3.45,
+      "shoulderDrop": 50.23,
+      "leg": 540,
+      "headY": 274.77,
+      "headX": 434.47
+    },
+    "after": {
+      "face": 117.19,
+      "neck": 91,
+      "frame": 405,
+      "hips": 560,
+      "centre": 0.5,
+      "relative": 0.12,
+      "widthRatio": 3.46,
+      "shoulderDrop": 50.01,
+      "leg": 540,
+      "headY": 274.99,
+      "headX": 432
+    }
+  },
+  {
+    "key": "04",
+    "name": "Jorge",
+    "before": {
+      "face": 83.53,
+      "neck": 76,
+      "frame": 258,
+      "hips": 299,
+      "centre": 4.47,
+      "relative": 1.73,
+      "widthRatio": 3.09,
+      "shoulderDrop": 58.02,
+      "leg": 528,
+      "headY": 286.98,
+      "headX": 435.03
+    },
+    "after": {
+      "face": 83.53,
+      "neck": 76,
+      "frame": 259,
+      "hips": 300,
+      "centre": 1,
+      "relative": 0.39,
+      "widthRatio": 3.1,
+      "shoulderDrop": 58.02,
+      "leg": 528,
+      "headY": 286.98,
+      "headX": 432
+    }
+  },
+  {
+    "key": "05",
+    "name": "House",
+    "before": {
+      "face": 81.53,
+      "neck": 62,
+      "frame": 263,
+      "hips": 292,
+      "centre": 4.64,
+      "relative": 1.76,
+      "widthRatio": 3.23,
+      "shoulderDrop": 54.25,
+      "leg": 487,
+      "headY": 361.75,
+      "headX": 429.64
+    },
+    "after": {
+      "face": 81.53,
+      "neck": 67,
+      "frame": 289,
+      "hips": 311,
+      "centre": 0.5,
+      "relative": 0.17,
+      "widthRatio": 3.54,
+      "shoulderDrop": 54.25,
+      "leg": 487,
+      "headY": 361.75,
+      "headX": 432
+    }
+  },
+  {
+    "key": "06",
+    "name": "Tomatito",
+    "before": {
+      "face": 79.46,
+      "neck": 87,
+      "frame": 284,
+      "hips": 305,
+      "centre": 6.09,
+      "relative": 2.14,
+      "widthRatio": 3.57,
+      "shoulderDrop": 52.73,
+      "leg": 523,
+      "headY": 300.27,
+      "headX": 434.91
+    },
+    "after": {
+      "face": 79.46,
+      "neck": 87,
+      "frame": 304,
+      "hips": 321,
+      "centre": 0.5,
+      "relative": 0.16,
+      "widthRatio": 3.83,
+      "shoulderDrop": 52.18,
+      "leg": 523,
+      "headY": 300.82,
+      "headX": 432
+    }
+  },
+  {
+    "key": "07",
+    "name": "Akudai Kanzaburo",
+    "before": {
+      "face": 97.05,
+      "neck": 77,
+      "frame": 363,
+      "hips": 393,
+      "centre": 8.09,
+      "relative": 2.23,
+      "widthRatio": 3.74,
+      "shoulderDrop": 49.71,
+      "leg": 518,
+      "headY": 313.29,
+      "headX": 434.41
+    },
+    "after": {
+      "face": 97.05,
+      "neck": 93,
+      "frame": 427,
+      "hips": 433,
+      "centre": 0,
+      "relative": 0,
+      "widthRatio": 4.4,
+      "shoulderDrop": 49.71,
+      "leg": 518,
+      "headY": 313.29,
+      "headX": 432
+    }
+  },
+  {
+    "key": "08",
+    "name": "Seki",
+    "before": {
+      "face": 83.56,
+      "neck": 100,
+      "frame": 296,
+      "hips": 328,
+      "centre": 6.71,
+      "relative": 2.27,
+      "widthRatio": 3.54,
+      "shoulderDrop": 53.62,
+      "leg": 537,
+      "headY": 275.38,
+      "headX": 434.29
+    },
+    "after": {
+      "face": 83.56,
+      "neck": 100,
+      "frame": 375,
+      "hips": 387,
+      "centre": 0.5,
+      "relative": 0.13,
+      "widthRatio": 4.49,
+      "shoulderDrop": 51.51,
+      "leg": 537,
+      "headY": 277.49,
+      "headX": 432
+    }
+  },
+  {
+    "key": "09",
+    "name": "Bian",
+    "before": {
+      "face": 81.79,
+      "neck": 49,
+      "frame": 214,
+      "hips": 282,
+      "centre": 5.43,
+      "relative": 2.54,
+      "widthRatio": 2.62,
+      "shoulderDrop": 59.46,
+      "leg": 532,
+      "headY": 279.54,
+      "headX": 435.07
+    },
+    "after": {
+      "face": 81.79,
+      "neck": 49,
+      "frame": 215,
+      "hips": 282,
+      "centre": 1,
+      "relative": 0.47,
+      "widthRatio": 2.63,
+      "shoulderDrop": 59.46,
+      "leg": 532,
+      "headY": 279.54,
+      "headX": 432
+    }
+  },
+  {
+    "key": "10",
+    "name": "Kimel",
+    "before": {
+      "face": 99.22,
+      "neck": 72,
+      "frame": 303,
+      "hips": 366,
+      "centre": 5.25,
+      "relative": 1.73,
+      "widthRatio": 3.05,
+      "shoulderDrop": 50.17,
+      "leg": 542,
+      "headY": 270.83,
+      "headX": 434.25
+    },
+    "after": {
+      "face": 99.22,
+      "neck": 72,
+      "frame": 304,
+      "hips": 364,
+      "centre": 0,
+      "relative": 0,
+      "widthRatio": 3.06,
+      "shoulderDrop": 49.71,
+      "leg": 540,
+      "headY": 273.29,
+      "headX": 432
+    }
+  },
+  {
+    "key": "12",
+    "name": "Wallace",
+    "before": {
+      "face": 83.95,
+      "neck": 65,
+      "frame": 282,
+      "hips": 300,
+      "centre": 6.65,
+      "relative": 2.36,
+      "widthRatio": 3.36,
+      "shoulderDrop": 58.41,
+      "leg": 535,
+      "headY": 275.59,
+      "headX": 434.35
+    },
+    "after": {
+      "face": 83.95,
+      "neck": 75,
+      "frame": 326,
+      "hips": 331,
+      "centre": 0.5,
+      "relative": 0.15,
+      "widthRatio": 3.88,
+      "shoulderDrop": 57.42,
+      "leg": 535,
+      "headY": 276.58,
+      "headX": 432
+    }
+  },
+  {
+    "key": "13",
+    "name": "Ganryu",
+    "before": {
+      "face": 90.57,
+      "neck": 65,
+      "frame": 312,
+      "hips": 344,
+      "centre": 4.05,
+      "relative": 1.3,
+      "widthRatio": 3.44,
+      "shoulderDrop": 53.37,
+      "leg": 495,
+      "headY": 347.63,
+      "headX": 430.05
+    },
+    "after": {
+      "face": 90.57,
+      "neck": 77,
+      "frame": 375,
+      "hips": 390,
+      "centre": 1.5,
+      "relative": 0.4,
+      "widthRatio": 4.14,
+      "shoulderDrop": 52.93,
+      "leg": 495,
+      "headY": 348.07,
+      "headX": 432
+    }
+  },
+  {
+    "key": "14",
+    "name": "Saitank",
+    "before": {
+      "face": 94.38,
+      "neck": 73,
+      "frame": 304,
+      "hips": 372,
+      "centre": 6.13,
+      "relative": 2.02,
+      "widthRatio": 3.22,
+      "shoulderDrop": 43.39,
+      "leg": 480,
+      "headY": 382.61,
+      "headX": 433.87
+    },
+    "after": {
+      "face": 94.38,
+      "neck": 83,
+      "frame": 341,
+      "hips": 404,
+      "centre": 0.5,
+      "relative": 0.15,
+      "widthRatio": 3.61,
+      "shoulderDrop": 42.96,
+      "leg": 480,
+      "headY": 383.04,
+      "headX": 432
+    }
+  },
+  {
+    "key": "15",
+    "name": "Bimine",
+    "before": {
+      "face": 99.81,
+      "neck": 87,
+      "frame": 360,
+      "hips": 509,
+      "centre": 7.38,
+      "relative": 2.05,
+      "widthRatio": 3.61,
+      "shoulderDrop": 49.01,
+      "leg": 541,
+      "headY": 274.99,
+      "headX": 434.62
+    },
+    "after": {
+      "face": 100.09,
+      "neck": 87,
+      "frame": 362,
+      "hips": 517,
+      "centre": 0.5,
+      "relative": 0.14,
+      "widthRatio": 3.62,
+      "shoulderDrop": 47.01,
+      "leg": 529,
+      "headY": 292.99,
+      "headX": 432
+    }
+  },
+  {
+    "key": "16",
+    "name": "Yame",
+    "before": {
+      "face": 72.73,
+      "neck": 50,
+      "frame": 229,
+      "hips": 283,
+      "centre": 4.12,
+      "relative": 1.8,
+      "widthRatio": 3.15,
+      "shoulderDrop": 57.13,
+      "leg": 523,
+      "headY": 295.87,
+      "headX": 429.62
+    },
+    "after": {
+      "face": 72.73,
+      "neck": 50,
+      "frame": 229,
+      "hips": 282,
+      "centre": 0.5,
+      "relative": 0.22,
+      "widthRatio": 3.15,
+      "shoulderDrop": 56.17,
+      "leg": 523,
+      "headY": 296.83,
+      "headX": 432
+    }
+  },
+  {
+    "key": "17",
+    "name": "Charlotte Maple",
+    "before": {
+      "face": 86.66,
+      "neck": 62,
+      "frame": 337,
+      "hips": 390,
+      "centre": 5.83,
+      "relative": 1.73,
+      "widthRatio": 3.89,
+      "shoulderDrop": 57.9,
+      "leg": 539,
+      "headY": 268.1,
+      "headX": 434.17
+    },
+    "after": {
+      "face": 86.66,
+      "neck": 71,
+      "frame": 391,
+      "hips": 434,
+      "centre": 0,
+      "relative": 0,
+      "widthRatio": 4.51,
+      "shoulderDrop": 57.9,
+      "leg": 539,
+      "headY": 268.1,
+      "headX": 432
+    }
+  },
+  {
+    "key": "18",
+    "name": "Kop",
+    "before": {
+      "face": 72.42,
+      "neck": 47,
+      "frame": 239,
+      "hips": 286,
+      "centre": 3.91,
+      "relative": 1.64,
+      "widthRatio": 3.3,
+      "shoulderDrop": 58.44,
+      "leg": 537,
+      "headY": 271.56,
+      "headX": 434.59
+    },
+    "after": {
+      "face": 72.42,
+      "neck": 47,
+      "frame": 239,
+      "hips": 286,
+      "centre": 1,
+      "relative": 0.42,
+      "widthRatio": 3.3,
+      "shoulderDrop": 58.44,
+      "leg": 537,
+      "headY": 271.56,
+      "headX": 432
+    }
+  },
+  {
+    "key": "19",
+    "name": "Charlotte Kanten",
+    "before": {
+      "face": 103.91,
+      "neck": 86,
+      "frame": 392,
+      "hips": 493,
+      "centre": 5.83,
+      "relative": 1.49,
+      "widthRatio": 3.77,
+      "shoulderDrop": 56.39,
+      "leg": 563,
+      "headY": 229.61,
+      "headX": 429.83
+    },
+    "after": {
+      "face": 104,
+      "neck": 89,
+      "frame": 397,
+      "hips": 500,
+      "centre": 1,
+      "relative": 0.25,
+      "widthRatio": 3.82,
+      "shoulderDrop": 56.39,
+      "leg": 563,
+      "headY": 229.61,
+      "headX": 432
+    }
+  },
+  {
+    "key": "20",
+    "name": "Ochanoma Papa",
+    "before": {
+      "face": 69.83,
+      "neck": 52,
+      "frame": 246,
+      "hips": 270,
+      "centre": 5.56,
+      "relative": 2.26,
+      "widthRatio": 3.52,
+      "shoulderDrop": 57.5,
+      "leg": 499,
+      "headY": 336.5,
+      "headX": 434.44
+    },
+    "after": {
+      "face": 69.83,
+      "neck": 55,
+      "frame": 256,
+      "hips": 277,
+      "centre": 0.5,
+      "relative": 0.2,
+      "widthRatio": 3.67,
+      "shoulderDrop": 57.5,
+      "leg": 499,
+      "headY": 336.5,
+      "headX": 432
+    }
+  },
+  {
+    "key": "21",
+    "name": "Ishigo Shitemanna",
+    "before": {
+      "face": 87.96,
+      "neck": 67,
+      "frame": 289,
+      "hips": 325,
+      "centre": 4.83,
+      "relative": 1.67,
+      "widthRatio": 3.29,
+      "shoulderDrop": 61.07,
+      "leg": 537,
+      "headY": 268.93,
+      "headX": 434.67
+    },
+    "after": {
+      "face": 87.96,
+      "neck": 73,
+      "frame": 320,
+      "hips": 349,
+      "centre": 1,
+      "relative": 0.31,
+      "widthRatio": 3.64,
+      "shoulderDrop": 61.07,
+      "leg": 537,
+      "headY": 268.93,
+      "headX": 432
+    }
+  },
+  {
+    "key": "22",
+    "name": "Pukau",
+    "before": {
+      "face": 102.41,
+      "neck": 115,
+      "frame": 374,
+      "hips": 456,
+      "centre": 8.37,
+      "relative": 2.24,
+      "widthRatio": 3.65,
+      "shoulderDrop": 49.63,
+      "leg": 555,
+      "headY": 249.38,
+      "headX": 434.13
+    },
+    "after": {
+      "face": 102.73,
+      "neck": 111,
+      "frame": 380,
+      "hips": 470,
+      "centre": 0.5,
+      "relative": 0.13,
+      "widthRatio": 3.7,
+      "shoulderDrop": 45.31,
+      "leg": 510,
+      "headY": 314.69,
+      "headX": 432
+    }
+  },
+  {
+    "key": "23",
+    "name": "Billy",
+    "before": {
+      "face": 137.6,
+      "neck": 100,
+      "frame": 291,
+      "hips": 398,
+      "centre": 4.84,
+      "relative": 1.66,
+      "widthRatio": 2.11,
+      "shoulderDrop": 37.22,
+      "leg": 427,
+      "headY": 480.78,
+      "headX": 433.66
+    },
+    "after": {
+      "face": 143.94,
+      "neck": 110,
+      "frame": 330,
+      "hips": 434,
+      "centre": 0.5,
+      "relative": 0.15,
+      "widthRatio": 2.29,
+      "shoulderDrop": 30.11,
+      "leg": 337,
+      "headY": 591.89,
+      "headX": 432
+    }
+  },
+  {
+    "key": "24",
+    "name": "Kentauros",
+    "before": {
+      "face": 98.89,
+      "neck": 82,
+      "frame": 286,
+      "hips": 401,
+      "centre": 6.64,
+      "relative": 2.32,
+      "widthRatio": 2.89,
+      "shoulderDrop": 43.98,
+      "leg": 483,
+      "headY": 379.02,
+      "headX": 433.86
+    },
+    "after": {
+      "face": 98.89,
+      "neck": 94,
+      "frame": 323,
+      "hips": 430,
+      "centre": 0,
+      "relative": 0,
+      "widthRatio": 3.27,
+      "shoulderDrop": 43.32,
+      "leg": 483,
+      "headY": 379.68,
+      "headX": 432
+    }
+  },
+  {
+    "key": "26",
+    "name": "Warashi",
+    "before": {
+      "face": 70.42,
+      "neck": 72,
+      "frame": 255,
+      "hips": 308,
+      "centre": 7.86,
+      "relative": 3.08,
+      "widthRatio": 3.62,
+      "shoulderDrop": 49.48,
+      "leg": 493,
+      "headY": 354.52,
+      "headX": 434.64
+    },
+    "after": {
+      "face": 70.43,
+      "neck": 72,
+      "frame": 258,
+      "hips": 313,
+      "centre": 0.5,
+      "relative": 0.19,
+      "widthRatio": 3.66,
+      "shoulderDrop": 45.25,
+      "leg": 468,
+      "headY": 392.75,
+      "headX": 432
+    }
+  },
+  {
+    "key": "27",
+    "name": "Himuro",
+    "before": {
+      "face": 103.91,
+      "neck": 72,
+      "frame": 371,
+      "hips": 495,
+      "centre": 3.42,
+      "relative": 0.92,
+      "widthRatio": 3.57,
+      "shoulderDrop": 54.31,
+      "leg": 563,
+      "headY": 231.69,
+      "headX": 434.58
+    },
+    "after": {
+      "face": 104.06,
+      "neck": 72,
+      "frame": 377,
+      "hips": 504,
+      "centre": 0.5,
+      "relative": 0.13,
+      "widthRatio": 3.62,
+      "shoulderDrop": 50.97,
+      "leg": 527,
+      "headY": 283.03,
+      "headX": 432
+    }
+  },
+  {
+    "key": "28",
+    "name": "Zomino",
+    "before": {
+      "face": 77.61,
+      "neck": 44,
+      "frame": 202,
+      "hips": 278,
+      "centre": 3.85,
+      "relative": 1.91,
+      "widthRatio": 2.6,
+      "shoulderDrop": 60.65,
+      "leg": 530,
+      "headY": 281.35,
+      "headX": 434.65
+    },
+    "after": {
+      "face": 77.61,
+      "neck": 44,
+      "frame": 202,
+      "hips": 278,
+      "centre": 0.5,
+      "relative": 0.25,
+      "widthRatio": 2.6,
+      "shoulderDrop": 60.65,
+      "leg": 530,
+      "headY": 281.35,
+      "headX": 432
+    }
+  },
+  {
+    "key": "29",
+    "name": "Boo Kong",
+    "before": {
+      "face": 103.91,
+      "neck": 84,
+      "frame": 390,
+      "hips": 500,
+      "centre": 4.85,
+      "relative": 1.24,
+      "widthRatio": 3.75,
+      "shoulderDrop": 55.98,
+      "leg": 563,
+      "headY": 230.02,
+      "headX": 429.85
+    },
+    "after": {
+      "face": 104.09,
+      "neck": 84,
+      "frame": 391,
+      "hips": 501,
+      "centre": 1,
+      "relative": 0.26,
+      "widthRatio": 3.76,
+      "shoulderDrop": 55.98,
+      "leg": 563,
+      "headY": 230.02,
+      "headX": 432
+    }
+  },
+  {
+    "key": "30",
+    "name": "Kiruko",
+    "before": {
+      "face": 73.13,
+      "neck": 48,
+      "frame": 233,
+      "hips": 320,
+      "centre": 4.99,
+      "relative": 2.14,
+      "widthRatio": 3.19,
+      "shoulderDrop": 61.39,
+      "leg": 521,
+      "headY": 294.61,
+      "headX": 435.01
+    },
+    "after": {
+      "face": 73.13,
+      "neck": 47,
+      "frame": 233,
+      "hips": 320,
+      "centre": 1,
+      "relative": 0.43,
+      "widthRatio": 3.19,
+      "shoulderDrop": 61.39,
+      "leg": 521,
+      "headY": 294.61,
+      "headX": 432
+    }
+  },
+  {
+    "key": "31",
+    "name": "Cotton",
+    "before": {
+      "face": 94.81,
+      "neck": 60,
+      "frame": 219,
+      "hips": 313,
+      "centre": 4.1,
+      "relative": 1.87,
+      "widthRatio": 2.31,
+      "shoulderDrop": 53.81,
+      "leg": 528,
+      "headY": 292.19,
+      "headX": 434.4
+    },
+    "after": {
+      "face": 94.81,
+      "neck": 61,
+      "frame": 219,
+      "hips": 313,
+      "centre": 0.5,
+      "relative": 0.23,
+      "widthRatio": 2.31,
+      "shoulderDrop": 50.05,
+      "leg": 528,
+      "headY": 295.95,
+      "headX": 432
+    }
+  },
+  {
+    "key": "32",
+    "name": "Sig",
+    "before": {
+      "face": 89.5,
+      "neck": 118,
+      "frame": 315,
+      "hips": 373,
+      "centre": 4.37,
+      "relative": 1.39,
+      "widthRatio": 3.52,
+      "shoulderDrop": 49.8,
+      "leg": 504,
+      "headY": 336.2,
+      "headX": 434.13
+    },
+    "after": {
+      "face": 89.5,
+      "neck": 113,
+      "frame": 423,
+      "hips": 454,
+      "centre": 0.5,
+      "relative": 0.12,
+      "widthRatio": 4.73,
+      "shoulderDrop": 43.39,
+      "leg": 504,
+      "headY": 342.61,
+      "headX": 432
+    }
+  },
+  {
+    "key": "33",
+    "name": "Hareji",
+    "before": {
+      "face": 89.15,
+      "neck": 93,
+      "frame": 295,
+      "hips": 312,
+      "centre": 4.22,
+      "relative": 1.43,
+      "widthRatio": 3.31,
+      "shoulderDrop": 50.81,
+      "leg": 507,
+      "headY": 329.19,
+      "headX": 429.72
+    },
+    "after": {
+      "face": 89.15,
+      "neck": 92,
+      "frame": 305,
+      "hips": 320,
+      "centre": 1,
+      "relative": 0.33,
+      "widthRatio": 3.42,
+      "shoulderDrop": 48.41,
+      "leg": 507,
+      "headY": 331.59,
+      "headX": 432
+    }
+  },
+  {
+    "key": "34",
+    "name": "Yorki",
+    "before": {
+      "face": 82.43,
+      "neck": 65,
+      "frame": 252,
+      "hips": 295,
+      "centre": 7.81,
+      "relative": 3.1,
+      "widthRatio": 3.06,
+      "shoulderDrop": 56.98,
+      "leg": 513,
+      "headY": 314.02,
+      "headX": 429.31
+    },
+    "after": {
+      "face": 82.43,
+      "neck": 67,
+      "frame": 259,
+      "hips": 301,
+      "centre": 0.5,
+      "relative": 0.19,
+      "widthRatio": 3.14,
+      "shoulderDrop": 56.03,
+      "leg": 513,
+      "headY": 314.97,
+      "headX": 432
+    }
+  },
+  {
+    "key": "35",
+    "name": "Happygun",
+    "before": {
+      "face": 96.36,
+      "neck": 63,
+      "frame": 249,
+      "hips": 319,
+      "centre": 1.84,
+      "relative": 0.74,
+      "widthRatio": 2.58,
+      "shoulderDrop": 49.44,
+      "leg": 489,
+      "headY": 362.56,
+      "headX": 434.66
+    },
+    "after": {
+      "face": 96.36,
+      "neck": 72,
+      "frame": 291,
+      "hips": 358,
+      "centre": 0.5,
+      "relative": 0.17,
+      "widthRatio": 3.02,
+      "shoulderDrop": 48.3,
+      "leg": 489,
+      "headY": 363.7,
+      "headX": 432
+    }
+  },
+  {
+    "key": "36",
+    "name": "Rasa",
+    "before": {
+      "face": 74.62,
+      "neck": 49,
+      "frame": 223,
+      "hips": 270,
+      "centre": 4.58,
+      "relative": 2.06,
+      "widthRatio": 2.99,
+      "shoulderDrop": 58.12,
+      "leg": 525,
+      "headY": 291.88,
+      "headX": 434.42
+    },
+    "after": {
+      "face": 74.62,
+      "neck": 49,
+      "frame": 223,
+      "hips": 271,
+      "centre": 1,
+      "relative": 0.45,
+      "widthRatio": 2.99,
+      "shoulderDrop": 57.14,
+      "leg": 525,
+      "headY": 292.86,
+      "headX": 432
+    }
+  },
+  {
+    "key": "37",
+    "name": "Double Down",
+    "before": {
+      "face": 97.06,
+      "neck": 74,
+      "frame": 336,
+      "hips": 385,
+      "centre": 7.16,
+      "relative": 2.13,
+      "widthRatio": 3.46,
+      "shoulderDrop": 47.32,
+      "leg": 481,
+      "headY": 378.68,
+      "headX": 433.84
+    },
+    "after": {
+      "face": 97.06,
+      "neck": 82,
+      "frame": 371,
+      "hips": 410,
+      "centre": 0.5,
+      "relative": 0.13,
+      "widthRatio": 3.82,
+      "shoulderDrop": 47.32,
+      "leg": 481,
+      "headY": 378.68,
+      "headX": 432
+    }
+  },
+  {
+    "key": "39",
+    "name": "Fujin",
+    "before": {
+      "face": 60.53,
+      "neck": 51,
+      "frame": 264,
+      "hips": 311,
+      "centre": 3.45,
+      "relative": 1.31,
+      "widthRatio": 4.36,
+      "shoulderDrop": 52.4,
+      "leg": 480,
+      "headY": 374.6,
+      "headX": 434.55
+    },
+    "after": {
+      "face": 60.53,
+      "neck": 54,
+      "frame": 283,
+      "hips": 325,
+      "centre": 0.5,
+      "relative": 0.18,
+      "widthRatio": 4.68,
+      "shoulderDrop": 52.4,
+      "leg": 480,
+      "headY": 374.6,
+      "headX": 432
+    }
+  },
+  {
+    "key": "40",
+    "name": "Ramba",
+    "before": {
+      "face": 81.94,
+      "neck": 64,
+      "frame": 288,
+      "hips": 308,
+      "centre": 5.29,
+      "relative": 1.84,
+      "widthRatio": 3.51,
+      "shoulderDrop": 58.17,
+      "leg": 503,
+      "headY": 329.83,
+      "headX": 434.71
+    },
+    "after": {
+      "face": 81.94,
+      "neck": 69,
+      "frame": 313,
+      "hips": 325,
+      "centre": 0.5,
+      "relative": 0.16,
+      "widthRatio": 3.82,
+      "shoulderDrop": 58.17,
+      "leg": 503,
+      "headY": 329.83,
+      "headX": 432
+    }
+  },
+  {
+    "key": "41",
+    "name": "Camus",
+    "before": {
+      "face": 76.18,
+      "neck": 54,
+      "frame": 268,
+      "hips": 320,
+      "centre": 9.26,
+      "relative": 3.45,
+      "widthRatio": 3.52,
+      "shoulderDrop": 52.93,
+      "leg": 514,
+      "headY": 316.07,
+      "headX": 434.74
+    },
+    "after": {
+      "face": 76.18,
+      "neck": 55,
+      "frame": 273,
+      "hips": 325,
+      "centre": 0.5,
+      "relative": 0.18,
+      "widthRatio": 3.58,
+      "shoulderDrop": 49.51,
+      "leg": 514,
+      "headY": 319.49,
+      "headX": 432
+    }
+  },
+  {
+    "key": "42",
+    "name": "Sarfunkel",
+    "before": {
+      "face": 81.2,
+      "neck": 50,
+      "frame": 230,
+      "hips": 294,
+      "centre": 4.04,
+      "relative": 1.76,
+      "widthRatio": 2.83,
+      "shoulderDrop": 54.4,
+      "leg": 541,
+      "headY": 268.6,
+      "headX": 434.46
+    },
+    "after": {
+      "face": 81.2,
+      "neck": 51,
+      "frame": 233,
+      "hips": 297,
+      "centre": 1,
+      "relative": 0.43,
+      "widthRatio": 2.87,
+      "shoulderDrop": 52.36,
+      "leg": 541,
+      "headY": 270.64,
+      "headX": 432
+    }
+  },
+  {
+    "key": "43",
+    "name": "Chuji",
+    "before": {
+      "face": 133.81,
+      "neck": 59,
+      "frame": 183,
+      "hips": 287,
+      "centre": 5.65,
+      "relative": 3.09,
+      "widthRatio": 1.37,
+      "shoulderDrop": 44.66,
+      "leg": 410,
+      "headY": 503.34,
+      "headX": 434.35
+    },
+    "after": {
+      "face": 146.08,
+      "neck": 64,
+      "frame": 193,
+      "hips": 304,
+      "centre": 0,
+      "relative": 0,
+      "widthRatio": 1.32,
+      "shoulderDrop": 34.57,
+      "leg": 309,
+      "headY": 638.43,
+      "headX": 432
+    }
+  },
+  {
+    "key": "44",
+    "name": "Pururu",
+    "before": {
+      "face": 73.8,
+      "neck": 48,
+      "frame": 269,
+      "hips": 314,
+      "centre": 7.18,
+      "relative": 2.67,
+      "widthRatio": 3.65,
+      "shoulderDrop": 59.41,
+      "leg": 523,
+      "headY": 294.59,
+      "headX": 434.68
+    },
+    "after": {
+      "face": 73.8,
+      "neck": 49,
+      "frame": 278,
+      "hips": 321,
+      "centre": 1.5,
+      "relative": 0.54,
+      "widthRatio": 3.77,
+      "shoulderDrop": 59.41,
+      "leg": 523,
+      "headY": 294.59,
+      "headX": 432
+    }
+  },
+  {
+    "key": "45",
+    "name": "Forest Boss",
+    "before": {
+      "face": 105.24,
+      "neck": 83,
+      "frame": 327,
+      "hips": 428,
+      "centre": 1.62,
+      "relative": 0.49,
+      "widthRatio": 3.11,
+      "shoulderDrop": 50.09,
+      "leg": 506,
+      "headY": 332.91,
+      "headX": 434.12
+    },
+    "after": {
+      "face": 105.24,
+      "neck": 86,
+      "frame": 334,
+      "hips": 433,
+      "centre": 0,
+      "relative": 0,
+      "widthRatio": 3.17,
+      "shoulderDrop": 50.09,
+      "leg": 506,
+      "headY": 332.91,
+      "headX": 432
+    }
+  },
+  {
+    "key": "46",
+    "name": "Rakuda",
+    "before": {
+      "face": 79.33,
+      "neck": 85,
+      "frame": 284,
+      "hips": 320,
+      "centre": 3.63,
+      "relative": 1.28,
+      "widthRatio": 3.58,
+      "shoulderDrop": 57.65,
+      "leg": 529,
+      "headY": 285.35,
+      "headX": 429.63
+    },
+    "after": {
+      "face": 79.33,
+      "neck": 85,
+      "frame": 295,
+      "hips": 327,
+      "centre": 0.5,
+      "relative": 0.17,
+      "widthRatio": 3.72,
+      "shoulderDrop": 57.65,
+      "leg": 529,
+      "headY": 285.35,
+      "headX": 432
+    }
+  },
+  {
+    "key": "47",
+    "name": "Conney",
+    "before": {
+      "face": 100.61,
+      "neck": 85,
+      "frame": 345,
+      "hips": 484,
+      "centre": 6.42,
+      "relative": 1.86,
+      "widthRatio": 3.43,
+      "shoulderDrop": 51.71,
+      "leg": 545,
+      "headY": 264.29,
+      "headX": 429.92
+    },
+    "after": {
+      "face": 100.61,
+      "neck": 85,
+      "frame": 352,
+      "hips": 504,
+      "centre": 1,
+      "relative": 0.28,
+      "widthRatio": 3.5,
+      "shoulderDrop": 44.17,
+      "leg": 472,
+      "headY": 371.83,
+      "headX": 432
+    }
+  },
+  {
+    "key": "48",
+    "name": "Rongo",
+    "before": {
+      "face": 79.86,
+      "neck": 57,
+      "frame": 255,
+      "hips": 327,
+      "centre": 5.76,
+      "relative": 2.26,
+      "widthRatio": 3.19,
+      "shoulderDrop": 67.83,
+      "leg": 563,
+      "headY": 218.17,
+      "headX": 435.24
+    },
+    "after": {
+      "face": 79.86,
+      "neck": 56,
+      "frame": 255,
+      "hips": 325,
+      "centre": 1,
+      "relative": 0.39,
+      "widthRatio": 3.19,
+      "shoulderDrop": 67.83,
+      "leg": 563,
+      "headY": 218.17,
+      "headX": 432
+    }
+  },
+  {
+    "key": "49",
+    "name": "Bomba of G-5",
+    "before": {
+      "face": 102.81,
+      "neck": 125,
+      "frame": 369,
+      "hips": 464,
+      "centre": 3.83,
+      "relative": 1.04,
+      "widthRatio": 3.59,
+      "shoulderDrop": 50.56,
+      "leg": 557,
+      "headY": 245.44,
+      "headX": 429.83
+    },
+    "after": {
+      "face": 102.81,
+      "neck": 125,
+      "frame": 383,
+      "hips": 476,
+      "centre": 1,
+      "relative": 0.26,
+      "widthRatio": 3.73,
+      "shoulderDrop": 50.56,
+      "leg": 557,
+      "headY": 245.44,
+      "headX": 432
+    }
+  },
+  {
+    "key": "50",
+    "name": "Sodom",
+    "before": {
+      "face": 78.2,
+      "neck": 50,
+      "frame": 211,
+      "hips": 311,
+      "centre": 9.68,
+      "relative": 4.59,
+      "widthRatio": 2.7,
+      "shoulderDrop": 49.15,
+      "leg": 506,
+      "headY": 333.85,
+      "headX": 434.82
+    },
+    "after": {
+      "face": 78.2,
+      "neck": 49,
+      "frame": 211,
+      "hips": 311,
+      "centre": 0.5,
+      "relative": 0.24,
+      "widthRatio": 2.7,
+      "shoulderDrop": 43.6,
+      "leg": 506,
+      "headY": 339.4,
+      "headX": 432
+    }
+  }
+]

@@ -15,3 +15,18 @@ work/
 /creator/.art-ready
 /pipeline/dino/
 /pipeline/baseline/code/flow
+# Private trial pictures come from the separate source archive.
+/Formwright-Trial-15-Pipeline.zip
+/pipeline/source
+/pipeline/cuts
+/pipeline/layers
+/pipeline/renders/
+/pipeline/logs/
+/pipeline/Formwright-*
+/pipeline/baseline/source/inputs/
+/pipeline/baseline/source/layers/
+/pipeline/baseline/source/output/*/
+/pipeline/baseline/output/
+/pipeline/baseline/layers/
+/pipeline/baseline/renders/
+/pipeline/baseline/cuts/

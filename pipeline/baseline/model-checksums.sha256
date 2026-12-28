@@ -1,0 +1,4 @@
+6679f9b71192298bbf174d82e9e5581c3237b0c3dc67deace7cdbf686b070a00  batch/weights/heads.onnx
+e71271376406a743c01528a0460637fcc06e72aeeea583f85007cc72dc8b7a4a  batch/weights/hrnetv2.safetensors
+dda82b916f6c340bc5a6c3a077ff1214f9906906abe3707b1076d55b508f253f  batch/weights/seg.pt
+23bbc708146bcbc1c910f00fe152adbc70d7658d875a0121eaf4ee61d978b2c4  batch/weights/yolov3.safetensors

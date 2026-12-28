@@ -1,0 +1,452 @@
+[
+  {
+    "key": "01",
+    "kind": "Unresolved subject",
+    "why": "Ambiguous head and torso boundary.",
+    "hold": true,
+    "subject": 0.108,
+    "support": 0.439,
+    "adjustment": "Held"
+  },
+  {
+    "key": "02",
+    "kind": "Unresolved subject",
+    "why": "No single face or head.",
+    "hold": true,
+    "subject": 0.099,
+    "support": 0.431,
+    "adjustment": "Held"
+  },
+  {
+    "key": "03",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.396,
+    "support": 0.456,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "04",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.401,
+    "support": 0.023,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "05",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.424,
+    "support": 0,
+    "adjustment": "Head and neck"
+  },
+  {
+    "key": "06",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.462,
+    "support": 0.029,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "07",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.409,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "08",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.45,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "09",
+    "kind": "Winged figure",
+    "why": "A wing projects from the body. The standing template would lose that silhouette.",
+    "hold": true,
+    "subject": 0.342,
+    "support": 0.272,
+    "adjustment": "Held"
+  },
+  {
+    "key": "10",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.376,
+    "support": 0.015,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "11",
+    "kind": "Animal or unusual frame",
+    "why": "The lower silhouette does not fit the two-legged template.",
+    "hold": true,
+    "subject": 0,
+    "support": 0.365,
+    "adjustment": "Held"
+  },
+  {
+    "key": "12",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.395,
+    "support": 0.072,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "13",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.408,
+    "support": 0.022,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "14",
+    "kind": "Multiple bodies",
+    "why": "An upper figure overlaps a separate lower animal. Separate the subjects first.",
+    "hold": true,
+    "subject": 0.408,
+    "support": 0.464,
+    "adjustment": "Held"
+  },
+  {
+    "key": "15",
+    "kind": "Compact",
+    "why": "A large head relative to the visible figure calls for a shorter torso and legs.",
+    "hold": false,
+    "subject": 0.382,
+    "support": 0,
+    "adjustment": "Compact fit"
+  },
+  {
+    "key": "16",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.451,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "17",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.416,
+    "support": 0.083,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "18",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.449,
+    "support": 0.056,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "19",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.403,
+    "support": 0.009,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "20",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.426,
+    "support": 0.029,
+    "adjustment": "Head and shoulders"
+  },
+  {
+    "key": "21",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.436,
+    "support": 0.03,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "22",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.446,
+    "support": 0.031,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "23",
+    "kind": "Possible bird",
+    "why": "Beak and body evidence conflict with a human torso.",
+    "hold": true,
+    "subject": 0,
+    "support": 0.377,
+    "adjustment": "Held"
+  },
+  {
+    "key": "24",
+    "kind": "Possible bird",
+    "why": "Beak and body evidence conflict with a human torso.",
+    "hold": true,
+    "subject": 0,
+    "support": 0.355,
+    "adjustment": "Held"
+  },
+  {
+    "key": "25",
+    "kind": "Unresolved subject",
+    "why": "No single face or head.",
+    "hold": true,
+    "subject": 0,
+    "support": 0.282,
+    "adjustment": "Held"
+  },
+  {
+    "key": "26",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.428,
+    "support": 0.181,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "27",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.365,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "28",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.344,
+    "support": 0.02,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "29",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.379,
+    "support": 0.027,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "30",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.419,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "31",
+    "kind": "Compact",
+    "why": "A large head relative to the visible figure calls for a shorter torso and legs.",
+    "hold": false,
+    "subject": 0.331,
+    "support": 0.03,
+    "adjustment": "Compact fit"
+  },
+  {
+    "key": "32",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.437,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "33",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.39,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "34",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.457,
+    "support": 0.03,
+    "adjustment": "Head and shoulders"
+  },
+  {
+    "key": "35",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.487,
+    "support": 0.025,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "36",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.413,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "37",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.406,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "38",
+    "kind": "Animal or unusual frame",
+    "why": "The lower silhouette does not fit the two-legged template.",
+    "hold": true,
+    "subject": 0,
+    "support": 0.356,
+    "adjustment": "Held"
+  },
+  {
+    "key": "39",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.391,
+    "support": 0.027,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "40",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.48,
+    "support": 0.034,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "41",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.428,
+    "support": 0.029,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "42",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.357,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "43",
+    "kind": "Animal or unusual frame",
+    "why": "Weak human landmarks and a conflicting silhouette. Check the species before fitting.",
+    "hold": true,
+    "subject": 0.144,
+    "support": 0.265,
+    "adjustment": "Held"
+  },
+  {
+    "key": "44",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.311,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "45",
+    "kind": "Animal or unusual frame",
+    "why": "Weak human landmarks and a conflicting silhouette. Check the species before fitting.",
+    "hold": true,
+    "subject": 0.341,
+    "support": 0.315,
+    "adjustment": "Held"
+  },
+  {
+    "key": "46",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.412,
+    "support": 0.023,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "47",
+    "kind": "Compact",
+    "why": "A large head relative to the visible figure calls for a shorter torso and legs.",
+    "hold": false,
+    "subject": 0.315,
+    "support": 0,
+    "adjustment": "Compact fit"
+  },
+  {
+    "key": "48",
+    "kind": "Standard",
+    "why": "The head and torso support a standing fit.",
+    "hold": false,
+    "subject": 0.428,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "49",
+    "kind": "Broad",
+    "why": "Allow for the wide neck or torso separately from the face.",
+    "hold": false,
+    "subject": 0.341,
+    "support": 0,
+    "adjustment": "Retained"
+  },
+  {
+    "key": "50",
+    "kind": "Animal or unusual frame",
+    "why": "Weak human landmarks and a conflicting silhouette. Check the species before fitting.",
+    "hold": true,
+    "subject": 0.151,
+    "support": 0.437,
+    "adjustment": "Held"
+  }
+]

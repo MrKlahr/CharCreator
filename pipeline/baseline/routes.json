@@ -1,0 +1,671 @@
+[
+  {
+    "key": "01",
+    "route": "hold",
+    "reasons": [
+      "Ambiguous head and torso boundary"
+    ],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 113,
+      "y": 1,
+      "width": 46
+    }
+  },
+  {
+    "key": "02",
+    "route": "hold",
+    "reasons": [
+      "No single face or head"
+    ],
+    "checks": [
+      "Weak landmarks",
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 124.5,
+      "y": 1,
+      "width": 45
+    }
+  },
+  {
+    "key": "03",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks",
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 223.5,
+      "y": 1,
+      "width": 57
+    }
+  },
+  {
+    "key": "04",
+    "route": "broad",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 118,
+      "y": 1,
+      "width": 49
+    }
+  },
+  {
+    "key": "05",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 122,
+      "y": 1,
+      "width": 51
+    }
+  },
+  {
+    "key": "06",
+    "route": "broad",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 131,
+      "y": 1,
+      "width": 49
+    }
+  },
+  {
+    "key": "07",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 173.5,
+      "y": 0,
+      "width": 56
+    }
+  },
+  {
+    "key": "08",
+    "route": "broad",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 140,
+      "y": 1,
+      "width": 53
+    }
+  },
+  {
+    "key": "09",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 104.5,
+      "y": 1,
+      "width": 42
+    }
+  },
+  {
+    "key": "10",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 151,
+      "y": 1,
+      "width": 55
+    }
+  },
+  {
+    "key": "11",
+    "route": "hold",
+    "reasons": [
+      "Asymmetric lower silhouette or tail"
+    ],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 161.5,
+      "y": 1,
+      "width": 54
+    }
+  },
+  {
+    "key": "12",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 120.5,
+      "y": 1,
+      "width": 46
+    }
+  },
+  {
+    "key": "13",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 150,
+      "y": 1,
+      "width": 51
+    }
+  },
+  {
+    "key": "14",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 165.5,
+      "y": 1,
+      "width": 51
+    }
+  },
+  {
+    "key": "15",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 175,
+      "y": 1,
+      "width": 61
+    }
+  },
+  {
+    "key": "16",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 112,
+      "y": 1,
+      "width": 42
+    }
+  },
+  {
+    "key": "17",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 156.5,
+      "y": 1,
+      "width": 48
+    }
+  },
+  {
+    "key": "18",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 114,
+      "y": 0,
+      "width": 45
+    }
+  },
+  {
+    "key": "19",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 193,
+      "y": 1,
+      "width": 57
+    }
+  },
+  {
+    "key": "20",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 114,
+      "y": 1,
+      "width": 45
+    }
+  },
+  {
+    "key": "21",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 129,
+      "y": 1,
+      "width": 47
+    }
+  },
+  {
+    "key": "22",
+    "route": "broad",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 174.5,
+      "y": 0,
+      "width": 61
+    }
+  },
+  {
+    "key": "23",
+    "route": "compact",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks",
+      "Compact proportions"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 139.5,
+      "y": 1,
+      "width": 56
+    }
+  },
+  {
+    "key": "24",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks",
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 160,
+      "y": 1,
+      "width": 55
+    }
+  },
+  {
+    "key": "25",
+    "route": "hold",
+    "reasons": [
+      "No single face or head"
+    ],
+    "checks": [
+      "Weak landmarks",
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 182,
+      "y": 1,
+      "width": 59
+    }
+  },
+  {
+    "key": "26",
+    "route": "broad",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 146.5,
+      "y": 1,
+      "width": 48
+    }
+  },
+  {
+    "key": "27",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 192.5,
+      "y": 1,
+      "width": 60
+    }
+  },
+  {
+    "key": "28",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 104,
+      "y": 0,
+      "width": 41
+    }
+  },
+  {
+    "key": "29",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 208.5,
+      "y": 1,
+      "width": 60
+    }
+  },
+  {
+    "key": "30",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 127,
+      "y": 1,
+      "width": 43
+    }
+  },
+  {
+    "key": "31",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 106.5,
+      "y": 1,
+      "width": 48
+    }
+  },
+  {
+    "key": "32",
+    "route": "broad",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 173,
+      "y": 1,
+      "width": 59
+    }
+  },
+  {
+    "key": "33",
+    "route": "broad",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 143.5,
+      "y": 1,
+      "width": 56
+    }
+  },
+  {
+    "key": "34",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 128,
+      "y": 0,
+      "width": 53
+    }
+  },
+  {
+    "key": "35",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 151,
+      "y": 1,
+      "width": 55
+    }
+  },
+  {
+    "key": "36",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 109.5,
+      "y": 1,
+      "width": 44
+    }
+  },
+  {
+    "key": "37",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks",
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 183.5,
+      "y": 1,
+      "width": 56
+    }
+  },
+  {
+    "key": "38",
+    "route": "hold",
+    "reasons": [
+      "More than two feet"
+    ],
+    "checks": [
+      "Weak landmarks",
+      "Neck anchor recomputed"
+    ],
+    "reanchor": true,
+    "cap": {
+      "x": 264.5,
+      "y": 5,
+      "width": 63
+    }
+  },
+  {
+    "key": "39",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 136.5,
+      "y": 1,
+      "width": 50
+    }
+  },
+  {
+    "key": "40",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 133,
+      "y": 1,
+      "width": 49
+    }
+  },
+  {
+    "key": "41",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 142,
+      "y": 1,
+      "width": 47
+    }
+  },
+  {
+    "key": "42",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 119.5,
+      "y": 1,
+      "width": 45
+    }
+  },
+  {
+    "key": "43",
+    "route": "compact",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks",
+      "Compact proportions"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 129.5,
+      "y": 1,
+      "width": 52
+    }
+  },
+  {
+    "key": "44",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 132.5,
+      "y": 1,
+      "width": 44
+    }
+  },
+  {
+    "key": "45",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks",
+      "Uncertain face region"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 192,
+      "y": 1,
+      "width": 57
+    }
+  },
+  {
+    "key": "46",
+    "route": "broad",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 136,
+      "y": 1,
+      "width": 45
+    }
+  },
+  {
+    "key": "47",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 152,
+      "y": 1,
+      "width": 53
+    }
+  },
+  {
+    "key": "48",
+    "route": "standard",
+    "reasons": [],
+    "checks": [],
+    "reanchor": false,
+    "cap": {
+      "x": 131.5,
+      "y": 1,
+      "width": 42
+    }
+  },
+  {
+    "key": "49",
+    "route": "broad",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 189,
+      "y": 1,
+      "width": 56
+    }
+  },
+  {
+    "key": "50",
+    "route": "standard",
+    "reasons": [],
+    "checks": [
+      "Weak landmarks"
+    ],
+    "reanchor": false,
+    "cap": {
+      "x": 135.5,
+      "y": 1,
+      "width": 49
+    }
+  }
+]

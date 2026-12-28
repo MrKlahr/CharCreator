@@ -1,0 +1,28 @@
+const fs=require('node:fs'),assert=require('node:assert/strict')
+const roster=require('../baseline/source/sample.json'),evidence=require('../evidence.json'),plans=require('../plans.json'),report=require('../report.json'),results=require('../review/results.json'),regions=require('../regions.json')
+const {checkCut,outcome}=require('./decision.cjs'),{body,adjust}=require('./plan.cjs'),proposal=require('./fit.cjs')
+const original=require('../baseline/balanced.json'),shape=require('../baseline/comparison.json'),fits=require('../balanced.json')
+const keys=a=>a.map(t=>t.key)
+assert.equal(roster.length,50);assert.equal(new Set(keys(roster)).size,50)
+assert.equal(new Set(Object.values(evidence).map(v=>v.meta.sha)).size,50)
+assert.deepEqual(keys(plans),keys(roster));assert.deepEqual(keys(results),keys(roster))
+assert.deepEqual(keys(fits),keys(plans.filter(p=>!p.hold)));assert.deepEqual(keys(report.items),keys(fits))
+for(const [i,t] of results.entries()){
+ const k=t.key,old=original.find(v=>v.key===k),m=evidence[k].meta
+ const d=require('../detections/'+k+'-body.json'),parts=require('../detections/'+k+'-parts.json')
+ assert.equal(d.sha256,m.sha);assert.equal(parts.sha256,m.sha)
+ const v=body(m,d,old),p=adjust(old,v,shape.find(t=>t.key===k)?.after,m,proposal)
+ assert.deepEqual(t.plan,{key:k,...v,adjustment:p.adjustment||'Held'})
+ assert.equal(roster[i].name,t.name)
+ const cut=checkCut(evidence[k],regions[k])
+ assert.deepEqual(t.cut,cut)
+ assert.equal(t.action,outcome(t.plan,cut,t.checks))
+ if(v.hold){assert.equal(t.checks,null);assert(!fits.some(x=>x.key===k));continue}
+ const current=fits.find(x=>x.key===k)
+ assert.deepEqual(p.fit,current)
+ assert.deepEqual(current.mat,old.mat)
+ assert.deepEqual(current.pins,old.pins)
+ if(!process.argv.includes('--metadata'))assert(fs.statSync('renders/'+k+'-after.webp').size>1000)
+}
+assert.equal(report.stats.overall.n,10*fits.length)
+console.log('Verified '+results.length+' source identities, '+fits.length+' fits and '+report.stats.overall.n+' checks. All automatic decisions reproduce from the evidence.')

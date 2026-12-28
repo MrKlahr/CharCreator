@@ -1,0 +1,1231 @@
+[
+  {
+    "key": "01",
+    "name": "Horo",
+    "plan": {
+      "key": "01",
+      "kind": "Unresolved subject",
+      "why": "Ambiguous head and torso boundary.",
+      "hold": true,
+      "subject": 0.108,
+      "support": 0.439,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Unavailable",
+      "block": [],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": []
+  },
+  {
+    "key": "02",
+    "name": "Rosario",
+    "plan": {
+      "key": "02",
+      "kind": "Unresolved subject",
+      "why": "No single face or head.",
+      "hold": true,
+      "subject": 0.099,
+      "support": 0.431,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Unavailable",
+      "block": [],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": []
+  },
+  {
+    "key": "03",
+    "name": "Jaki",
+    "plan": {
+      "key": "03",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.396,
+      "support": 0.456,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "Check for clothing or a collar attached to the head.",
+        "Some hair may end too early.",
+        "The face location is uncertain."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "Check for clothing or a collar attached to the head.",
+      "Some hair may end too early.",
+      "The face location is uncertain."
+    ]
+  },
+  {
+    "key": "04",
+    "name": "Jorge",
+    "plan": {
+      "key": "04",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.401,
+      "support": 0.023,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "The bottom of the facial hair ends in a straight cut."
+      ],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "The bottom of the facial hair ends in a straight cut.",
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "05",
+    "name": "House",
+    "plan": {
+      "key": "05",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.424,
+      "support": 0,
+      "adjustment": "Head and neck"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Review",
+    "notes": [
+      "Check the revised head size against the source."
+    ]
+  },
+  {
+    "key": "06",
+    "name": "Tomatito",
+    "plan": {
+      "key": "06",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.462,
+      "support": 0.029,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head."
+    ]
+  },
+  {
+    "key": "07",
+    "name": "Akudai Kanzaburo",
+    "plan": {
+      "key": "07",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.409,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "08",
+    "name": "Seki",
+    "plan": {
+      "key": "08",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.45,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "09",
+    "name": "Bian",
+    "plan": {
+      "key": "09",
+      "kind": "Winged figure",
+      "why": "A wing projects from the body. The standing template would lose that silhouette.",
+      "hold": true,
+      "subject": 0.342,
+      "support": 0.272,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "Part of a weapon appears inside the head layer."
+      ],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": [
+      "Part of a weapon appears inside the head layer."
+    ]
+  },
+  {
+    "key": "10",
+    "name": "Kimel",
+    "plan": {
+      "key": "10",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.376,
+      "support": 0.015,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "11",
+    "name": "Gomorrah",
+    "plan": {
+      "key": "11",
+      "kind": "Animal or unusual frame",
+      "why": "The lower silhouette does not fit the two-legged template.",
+      "hold": true,
+      "subject": 0,
+      "support": 0.365,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Unavailable",
+      "block": [],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": []
+  },
+  {
+    "key": "12",
+    "name": "Wallace",
+    "plan": {
+      "key": "12",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.395,
+      "support": 0.072,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "13",
+    "name": "Ganryu",
+    "plan": {
+      "key": "13",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.408,
+      "support": 0.022,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "Long horizontal and vertical cuts meet around the face or neck."
+      ],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "The estimated face continues below the cut."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "Long horizontal and vertical cuts meet around the face or neck.",
+      "A straight lower edge may leave a visible seam.",
+      "The estimated face continues below the cut."
+    ]
+  },
+  {
+    "key": "14",
+    "name": "Saitank",
+    "plan": {
+      "key": "14",
+      "kind": "Multiple bodies",
+      "why": "An upper figure overlaps a separate lower animal. Separate the subjects first.",
+      "hold": true,
+      "subject": 0.408,
+      "support": 0.464,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Body held",
+    "notes": [
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "15",
+    "name": "Bimine",
+    "plan": {
+      "key": "15",
+      "kind": "Compact",
+      "why": "A large head relative to the visible figure calls for a shorter torso and legs.",
+      "hold": false,
+      "subject": 0.382,
+      "support": 0,
+      "adjustment": "Compact fit"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Review",
+    "notes": [
+      "Check the shorter torso and legs against the source."
+    ]
+  },
+  {
+    "key": "16",
+    "name": "Yame",
+    "plan": {
+      "key": "16",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.451,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "17",
+    "name": "Charlotte Maple",
+    "plan": {
+      "key": "17",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.416,
+      "support": 0.083,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "18",
+    "name": "Kop",
+    "plan": {
+      "key": "18",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.449,
+      "support": 0.056,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "The centre of the chin is missing between two long side strips."
+      ],
+      "review": []
+    },
+    "action": "Cut held",
+    "notes": [
+      "The centre of the chin is missing between two long side strips."
+    ]
+  },
+  {
+    "key": "19",
+    "name": "Charlotte Kanten",
+    "plan": {
+      "key": "19",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.403,
+      "support": 0.009,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head."
+    ]
+  },
+  {
+    "key": "20",
+    "name": "Ochanoma Papa",
+    "plan": {
+      "key": "20",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.426,
+      "support": 0.029,
+      "adjustment": "Head and shoulders"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Review",
+    "notes": [
+      "Check the revised head size against the source."
+    ]
+  },
+  {
+    "key": "21",
+    "name": "Ishigo Shitemanna",
+    "plan": {
+      "key": "21",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.436,
+      "support": 0.03,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "22",
+    "name": "Pukau",
+    "plan": {
+      "key": "22",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.446,
+      "support": 0.031,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "23",
+    "name": "Billy",
+    "plan": {
+      "key": "23",
+      "kind": "Possible bird",
+      "why": "Beak and body evidence conflict with a human torso.",
+      "hold": true,
+      "subject": 0,
+      "support": 0.377,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": []
+  },
+  {
+    "key": "24",
+    "name": "Kentauros",
+    "plan": {
+      "key": "24",
+      "kind": "Possible bird",
+      "why": "Beak and body evidence conflict with a human torso.",
+      "hold": true,
+      "subject": 0,
+      "support": 0.355,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head.",
+        "The face location is uncertain."
+      ]
+    },
+    "action": "Body held",
+    "notes": [
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head.",
+      "The face location is uncertain."
+    ]
+  },
+  {
+    "key": "25",
+    "name": "Hihimaru",
+    "plan": {
+      "key": "25",
+      "kind": "Unresolved subject",
+      "why": "No single face or head.",
+      "hold": true,
+      "subject": 0,
+      "support": 0.282,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Unavailable",
+      "block": [],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": []
+  },
+  {
+    "key": "26",
+    "name": "Warashi",
+    "plan": {
+      "key": "26",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.428,
+      "support": 0.181,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "Long horizontal and vertical cuts meet around the face or neck.",
+        "The cutout extends into the shoulder or garment area."
+      ],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head.",
+        "Inspect the outermost hair and accessory edges."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "Long horizontal and vertical cuts meet around the face or neck.",
+      "The cutout extends into the shoulder or garment area.",
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head.",
+      "Inspect the outermost hair and accessory edges."
+    ]
+  },
+  {
+    "key": "27",
+    "name": "Himuro",
+    "plan": {
+      "key": "27",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.365,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "28",
+    "name": "Zomino",
+    "plan": {
+      "key": "28",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.344,
+      "support": 0.02,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "29",
+    "name": "Boo Kong",
+    "plan": {
+      "key": "29",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.379,
+      "support": 0.027,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "Part of a weapon appears inside the head layer."
+      ],
+      "review": [
+        "Check the facial outline against the original.",
+        "Check for clothing or a collar attached to the head."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "Part of a weapon appears inside the head layer.",
+      "Check the facial outline against the original.",
+      "Check for clothing or a collar attached to the head."
+    ]
+  },
+  {
+    "key": "30",
+    "name": "Kiruko",
+    "plan": {
+      "key": "30",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.419,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "31",
+    "name": "Cotton",
+    "plan": {
+      "key": "31",
+      "kind": "Compact",
+      "why": "A large head relative to the visible figure calls for a shorter torso and legs.",
+      "hold": false,
+      "subject": 0.331,
+      "support": 0.03,
+      "adjustment": "Compact fit"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Review",
+    "notes": [
+      "Check the shorter torso and legs against the source."
+    ]
+  },
+  {
+    "key": "32",
+    "name": "Sig",
+    "plan": {
+      "key": "32",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.437,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "33",
+    "name": "Hareji",
+    "plan": {
+      "key": "33",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.39,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "34",
+    "name": "Yorki",
+    "plan": {
+      "key": "34",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.457,
+      "support": 0.03,
+      "adjustment": "Head and shoulders"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Review",
+    "notes": [
+      "Check the revised head size against the source."
+    ]
+  },
+  {
+    "key": "35",
+    "name": "Happygun",
+    "plan": {
+      "key": "35",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.487,
+      "support": 0.025,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "Long horizontal and vertical cuts meet around the face or neck.",
+        "The cutout extends into the shoulder or garment area."
+      ],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head.",
+        "Some hair may end too early.",
+        "Inspect the outermost hair and accessory edges."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "Long horizontal and vertical cuts meet around the face or neck.",
+      "The cutout extends into the shoulder or garment area.",
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head.",
+      "Some hair may end too early.",
+      "Inspect the outermost hair and accessory edges."
+    ]
+  },
+  {
+    "key": "36",
+    "name": "Rasa",
+    "plan": {
+      "key": "36",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.413,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "37",
+    "name": "Double Down",
+    "plan": {
+      "key": "37",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.406,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "A rectangular notch cuts across the cheek.",
+        "Long horizontal and vertical cuts meet around the face or neck.",
+        "The cutout extends into the shoulder or garment area."
+      ],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head.",
+        "The face location is uncertain."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "A rectangular notch cuts across the cheek.",
+      "Long horizontal and vertical cuts meet around the face or neck.",
+      "The cutout extends into the shoulder or garment area.",
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head.",
+      "The face location is uncertain."
+    ]
+  },
+  {
+    "key": "38",
+    "name": "Taroimo",
+    "plan": {
+      "key": "38",
+      "kind": "Animal or unusual frame",
+      "why": "The lower silhouette does not fit the two-legged template.",
+      "hold": true,
+      "subject": 0,
+      "support": 0.356,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Unavailable",
+      "block": [],
+      "review": []
+    },
+    "action": "Body held",
+    "notes": []
+  },
+  {
+    "key": "39",
+    "name": "Fujin",
+    "plan": {
+      "key": "39",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.391,
+      "support": 0.027,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "The cutout extends into the shoulder or garment area."
+      ],
+      "review": [
+        "A straight lower edge may leave a visible seam.",
+        "Check for clothing or a collar attached to the head.",
+        "Inspect the outermost hair and accessory edges."
+      ]
+    },
+    "action": "Cut held",
+    "notes": [
+      "The cutout extends into the shoulder or garment area.",
+      "A straight lower edge may leave a visible seam.",
+      "Check for clothing or a collar attached to the head.",
+      "Inspect the outermost hair and accessory edges."
+    ]
+  },
+  {
+    "key": "40",
+    "name": "Ramba",
+    "plan": {
+      "key": "40",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.48,
+      "support": 0.034,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "41",
+    "name": "Camus",
+    "plan": {
+      "key": "41",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.428,
+      "support": 0.029,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "42",
+    "name": "Sarfunkel",
+    "plan": {
+      "key": "42",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.357,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "Inspect the outermost hair and accessory edges."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "Inspect the outermost hair and accessory edges."
+    ]
+  },
+  {
+    "key": "43",
+    "name": "Chuji",
+    "plan": {
+      "key": "43",
+      "kind": "Animal or unusual frame",
+      "why": "Weak human landmarks and a conflicting silhouette. Check the species before fitting.",
+      "hold": true,
+      "subject": 0.144,
+      "support": 0.265,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "Check for clothing or a collar attached to the head."
+      ]
+    },
+    "action": "Body held",
+    "notes": [
+      "Check for clothing or a collar attached to the head."
+    ]
+  },
+  {
+    "key": "44",
+    "name": "Pururu",
+    "plan": {
+      "key": "44",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.311,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "Inspect the outermost hair and accessory edges."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "Inspect the outermost hair and accessory edges."
+    ]
+  },
+  {
+    "key": "45",
+    "name": "Forest Boss",
+    "plan": {
+      "key": "45",
+      "kind": "Animal or unusual frame",
+      "why": "Weak human landmarks and a conflicting silhouette. Check the species before fitting.",
+      "hold": true,
+      "subject": 0.341,
+      "support": 0.315,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "A rectangular notch cuts across the cheek."
+      ],
+      "review": [
+        "Check for clothing or a collar attached to the head.",
+        "The face location is uncertain."
+      ]
+    },
+    "action": "Body held",
+    "notes": [
+      "A rectangular notch cuts across the cheek.",
+      "Check for clothing or a collar attached to the head.",
+      "The face location is uncertain."
+    ]
+  },
+  {
+    "key": "46",
+    "name": "Rakuda",
+    "plan": {
+      "key": "46",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.412,
+      "support": 0.023,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "47",
+    "name": "Conney",
+    "plan": {
+      "key": "47",
+      "kind": "Compact",
+      "why": "A large head relative to the visible figure calls for a shorter torso and legs.",
+      "hold": false,
+      "subject": 0.315,
+      "support": 0,
+      "adjustment": "Compact fit"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "Review",
+    "notes": [
+      "Check the shorter torso and legs against the source."
+    ]
+  },
+  {
+    "key": "48",
+    "name": "Rongo",
+    "plan": {
+      "key": "48",
+      "kind": "Standard",
+      "why": "The head and torso support a standing fit.",
+      "hold": false,
+      "subject": 0.428,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "Review",
+      "block": [],
+      "review": [
+        "A straight lower edge may leave a visible seam."
+      ]
+    },
+    "action": "Review",
+    "notes": [
+      "A straight lower edge may leave a visible seam."
+    ]
+  },
+  {
+    "key": "49",
+    "name": "Bomba of G-5",
+    "plan": {
+      "key": "49",
+      "kind": "Broad",
+      "why": "Allow for the wide neck or torso separately from the face.",
+      "hold": false,
+      "subject": 0.341,
+      "support": 0,
+      "adjustment": "Retained"
+    },
+    "checks": 10,
+    "cut": {
+      "verdict": "No flag",
+      "block": [],
+      "review": []
+    },
+    "action": "No flag",
+    "notes": []
+  },
+  {
+    "key": "50",
+    "name": "Sodom",
+    "plan": {
+      "key": "50",
+      "kind": "Animal or unusual frame",
+      "why": "Weak human landmarks and a conflicting silhouette. Check the species before fitting.",
+      "hold": true,
+      "subject": 0.151,
+      "support": 0.437,
+      "adjustment": "Held"
+    },
+    "checks": null,
+    "cut": {
+      "verdict": "Blocked",
+      "block": [
+        "The cutout extends into the shoulder or garment area."
+      ],
+      "review": [
+        "Check for clothing or a collar attached to the head."
+      ]
+    },
+    "action": "Body held",
+    "notes": [
+      "The cutout extends into the shoulder or garment area.",
+      "Check for clothing or a collar attached to the head."
+    ]
+  }
+]

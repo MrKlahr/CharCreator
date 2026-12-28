@@ -1,0 +1,31 @@
+{
+  "action": {
+    "Body held": 12,
+    "Review": 16,
+    "Cut held": 8,
+    "No flag": 14
+  },
+  "body": {
+    "Unresolved subject": 3,
+    "Broad": 16,
+    "Standard": 19,
+    "Winged figure": 1,
+    "Animal or unusual frame": 5,
+    "Multiple bodies": 1,
+    "Compact": 3,
+    "Possible bird": 2
+  },
+  "cut": {
+    "Unavailable": 5,
+    "Review": 13,
+    "Blocked": 11,
+    "No flag": 21
+  },
+  "adjustment": {
+    "Held": 12,
+    "Retained": 32,
+    "Head and neck": 1,
+    "Compact fit": 3,
+    "Head and shoulders": 2
+  }
+}

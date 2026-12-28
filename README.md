@@ -22,3 +22,11 @@ Install development dependencies with **npm install** and run **npm test** from 
 ## Provenance
 
 The creator source matches the saved Formwright Studio release 18, revision 4a4687d6745211433defa0b1b31ccb3540f12559. The hosting project binding and original Git history are excluded. The code and private artwork are for development in this repository. Font license files are in the fonts directory.
+
+## Experimental pipeline
+
+See [Trial 16](pipeline/README.md) and its [50-character results](pipeline/review/README.md) for automatic body classification and cutout checks. The repository includes the pipeline, measured evidence, inference results and repeatable tests. The original 50 neutral portraits and intermediate image layers stay in the separate private Trial 15 archive. They are unnecessary for running the editor or verifying the recorded decisions.
+
+- Run **npm run test:trial** for synthetic regression tests.
+- Run **npm run verify:trial** to recompute the decisions for all 50 sources from the saved evidence, without model weights.
+- To rebuild the comparison pictures and interactive viewer, use **npm run trial** with the input archive described in the pipeline guide.

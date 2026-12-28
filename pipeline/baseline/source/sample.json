@@ -1,0 +1,302 @@
+[
+  {
+    "key": "01",
+    "name": "Horo",
+    "group": "NPCs.zip",
+    "archive": "Horo.zip"
+  },
+  {
+    "key": "02",
+    "name": "Rosario",
+    "group": "Characters.zip",
+    "archive": "Rosario.zip"
+  },
+  {
+    "key": "03",
+    "name": "Jaki",
+    "group": "NPCs.zip",
+    "archive": "Jaki.zip"
+  },
+  {
+    "key": "04",
+    "name": "Jorge",
+    "group": "Characters.zip",
+    "archive": "Jorge.zip"
+  },
+  {
+    "key": "05",
+    "name": "House",
+    "group": "NPCs.zip",
+    "archive": "House.zip"
+  },
+  {
+    "key": "06",
+    "name": "Tomatito",
+    "group": "Characters.zip",
+    "archive": "Tomatito.zip"
+  },
+  {
+    "key": "07",
+    "name": "Akudai Kanzaburo",
+    "group": "NPCs.zip",
+    "archive": "Akudai Kanzaburo.zip"
+  },
+  {
+    "key": "08",
+    "name": "Seki",
+    "group": "Characters.zip",
+    "archive": "Seki.zip"
+  },
+  {
+    "key": "09",
+    "name": "Bian",
+    "group": "NPCs.zip",
+    "archive": "Bian.zip"
+  },
+  {
+    "key": "10",
+    "name": "Kimel",
+    "group": "Characters.zip",
+    "archive": "Kimel.zip"
+  },
+  {
+    "key": "11",
+    "name": "Gomorrah",
+    "group": "NPCs.zip",
+    "archive": "Gomorrah.zip"
+  },
+  {
+    "key": "12",
+    "name": "Wallace",
+    "group": "Characters.zip",
+    "archive": "Wallace.zip"
+  },
+  {
+    "key": "13",
+    "name": "Ganryu",
+    "group": "NPCs.zip",
+    "archive": "Ganryu.zip"
+  },
+  {
+    "key": "14",
+    "name": "Saitank",
+    "group": "Characters.zip",
+    "archive": "Saitank.zip"
+  },
+  {
+    "key": "15",
+    "name": "Bimine",
+    "group": "NPCs.zip",
+    "archive": "Bimine.zip"
+  },
+  {
+    "key": "16",
+    "name": "Yame",
+    "group": "Characters.zip",
+    "archive": "Yame.zip"
+  },
+  {
+    "key": "17",
+    "name": "Charlotte Maple",
+    "group": "NPCs.zip",
+    "archive": "Charlotte Maple.zip"
+  },
+  {
+    "key": "18",
+    "name": "Kop",
+    "group": "Characters.zip",
+    "archive": "Kop.zip"
+  },
+  {
+    "key": "19",
+    "name": "Charlotte Kanten",
+    "group": "NPCs.zip",
+    "archive": "Charlotte Kanten.zip"
+  },
+  {
+    "key": "20",
+    "name": "Ochanoma Papa",
+    "group": "Characters.zip",
+    "archive": "Ochanoma Papa.zip"
+  },
+  {
+    "key": "21",
+    "name": "Ishigo Shitemanna",
+    "group": "NPCs.zip",
+    "archive": "Ishigo Shitemanna.zip"
+  },
+  {
+    "key": "22",
+    "name": "Pukau",
+    "group": "Characters.zip",
+    "archive": "Pukau.zip"
+  },
+  {
+    "key": "23",
+    "name": "Billy",
+    "group": "NPCs.zip",
+    "archive": "Billy.zip"
+  },
+  {
+    "key": "24",
+    "name": "Kentauros",
+    "group": "Characters.zip",
+    "archive": "Kentauros.zip"
+  },
+  {
+    "key": "25",
+    "name": "Hihimaru",
+    "group": "NPCs.zip",
+    "archive": "Hihimaru.zip"
+  },
+  {
+    "key": "26",
+    "name": "Warashi",
+    "group": "Characters.zip",
+    "archive": "Warashi.zip"
+  },
+  {
+    "key": "27",
+    "name": "Himuro",
+    "group": "NPCs.zip",
+    "archive": "Himuro.zip"
+  },
+  {
+    "key": "28",
+    "name": "Zomino",
+    "group": "Characters.zip",
+    "archive": "Zomino.zip"
+  },
+  {
+    "key": "29",
+    "name": "Boo Kong",
+    "group": "NPCs.zip",
+    "archive": "Boo Kong.zip"
+  },
+  {
+    "key": "30",
+    "name": "Kiruko",
+    "group": "Characters.zip",
+    "archive": "Kiruko.zip"
+  },
+  {
+    "key": "31",
+    "name": "Cotton",
+    "group": "NPCs.zip",
+    "archive": "Cotton.zip"
+  },
+  {
+    "key": "32",
+    "name": "Sig",
+    "group": "Characters.zip",
+    "archive": "Sig.zip"
+  },
+  {
+    "key": "33",
+    "name": "Hareji",
+    "group": "NPCs.zip",
+    "archive": "Hareji.zip"
+  },
+  {
+    "key": "34",
+    "name": "Yorki",
+    "group": "Characters.zip",
+    "archive": "Yorki.zip"
+  },
+  {
+    "key": "35",
+    "name": "Happygun",
+    "group": "NPCs.zip",
+    "archive": "Happygun.zip"
+  },
+  {
+    "key": "36",
+    "name": "Rasa",
+    "group": "Characters.zip",
+    "archive": "Rasa.zip"
+  },
+  {
+    "key": "37",
+    "name": "Double Down",
+    "group": "NPCs.zip",
+    "archive": "Double Down.zip"
+  },
+  {
+    "key": "38",
+    "name": "Taroimo",
+    "group": "Characters.zip",
+    "archive": "Taroimo.zip"
+  },
+  {
+    "key": "39",
+    "name": "Fujin",
+    "group": "NPCs.zip",
+    "archive": "Fujin.zip"
+  },
+  {
+    "key": "40",
+    "name": "Ramba",
+    "group": "Characters.zip",
+    "archive": "Ramba.zip"
+  },
+  {
+    "key": "41",
+    "name": "Camus",
+    "group": "NPCs.zip",
+    "archive": "Camus.zip"
+  },
+  {
+    "key": "42",
+    "name": "Sarfunkel",
+    "group": "Characters.zip",
+    "archive": "Sarfunkel.zip"
+  },
+  {
+    "key": "43",
+    "name": "Chuji",
+    "group": "NPCs.zip",
+    "archive": "Chuji.zip"
+  },
+  {
+    "key": "44",
+    "name": "Pururu",
+    "group": "Characters.zip",
+    "archive": "Pururu.zip"
+  },
+  {
+    "key": "45",
+    "name": "Forest Boss",
+    "group": "NPCs.zip",
+    "archive": "Forest Boss.zip"
+  },
+  {
+    "key": "46",
+    "name": "Rakuda",
+    "group": "Characters.zip",
+    "archive": "Rakuda.zip"
+  },
+  {
+    "key": "47",
+    "name": "Conney",
+    "group": "NPCs.zip",
+    "archive": "Conney.zip"
+  },
+  {
+    "key": "48",
+    "name": "Rongo",
+    "group": "Characters.zip",
+    "archive": "Rongo.zip"
+  },
+  {
+    "key": "49",
+    "name": "Bomba of G-5",
+    "group": "NPCs.zip",
+    "archive": "Bomba of G-5.zip"
+  },
+  {
+    "key": "50",
+    "name": "Sodom",
+    "group": "Characters.zip",
+    "archive": "Sodom.zip"
+  }
+]
