@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline'; img-src data: blob:">
+<title>Breakwater · Formwright</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153637;background:#f6f2e7;font:1rem/1.48 system-ui,sans-serif}
+main{width:min(94%,74rem);margin:auto;padding:1.1rem 0 2rem;overflow-wrap:anywhere}
+h1,h2,p{margin:0}h1{font:normal clamp(2.4rem,5vw,4.7rem)/1 Georgia,serif;letter-spacing:-.04em}
+h2{font:normal 1.94rem Georgia,serif}header,nav,.tools{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:1.1rem}
+.mark,#trade{font-weight:bold;font-size:.81rem;text-transform:uppercase;letter-spacing:.13em;color:#97592b}
+#info{margin:.65rem 0 1rem}#trade{margin-top:.55rem;color:#97dbca}
+nav{margin:.6rem 0 1rem}button,select{background:#fffdf7;color:inherit;border:1px solid #c5c6b8;border-radius:.6rem;min-height:44px;font:inherit;cursor:pointer;max-width:100%;padding:.4rem .65rem}
+:focus-visible{outline:3px solid #ee8b36;outline-offset:2px}
+button:disabled,select:disabled{opacity:.6;cursor:default}
+button[aria-pressed=true],#json{background:#164f4a;color:white;border-color:#164f4a}
+button:enabled:hover{border-color:#b15c25;box-shadow:inset 0 0 0 1px #b15c25}
+#pick{flex:1;min-width:min(100%,14rem)}.layout{display:grid;grid-template-columns:1.05fr 1fr;gap:1.5rem;align-items:start}
+.stage{background:radial-gradient(ellipse at 50% 40%,#41676c,#18383e 76%);color:#fff7e2;border-radius:1.1rem;text-align:center;padding:1.1rem;position:sticky;top:.75rem}
+canvas{display:block;width:100%;height:clamp(20rem,56vh,41rem);object-fit:contain}
+.tabs{display:flex;gap:.25rem;overflow:auto;padding:.45rem .25rem}
+.tabs button{flex:1}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.6rem}
+#fields select{display:block;width:100%}#fields label{min-width:0}
+.actions{margin:.9rem 0;border-top:1px solid #cfcab8;padding-top:.9rem}
+#msg{min-height:1.7rem;margin:.5rem 0;color:#77512e}small{display:block;max-width:52ch;color:#46605f}
+#stageTabs{margin-top:.6rem;justify-content:center}#stageTabs button{background:transparent;color:#fff4d8;border-color:#638185}
+#stageTabs button[aria-pressed=true]{background:#f8dfaa;color:#163139}
+@media(max-width:48rem){.layout{grid-template-columns:minmax(0,1fr);gap:1rem}.stage{position:static;padding:.6rem}canvas{height:clamp(14.5rem,43vh,26rem)}#fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr))}}
+@media(max-width:34rem){nav{display:grid;grid-template-columns:1fr 1fr auto}#pick{grid-area:1/1/2/4;width:100%}#counter{min-width:3rem}#sections button{flex:1;padding:.35rem}#fields{gap:.42rem}#fields select{padding:.32rem}}
+@media(max-height:500px){.stage{position:static}canvas{height:17rem}}
+</style></head>
+<body><main><header><div><div class="mark">Formwright / Studio 18</div><h1>Breakwater</h1></div>
+<div class="tools"><button id="json" disabled>Save recipe</button><button id="png" disabled>Save PNG</button></div></header>
+<nav aria-label="Character"><button id="prev" disabled>Previous</button><select id="pick" aria-label="Character" disabled></select><button id="next" disabled>Next</button><span id="counter"></span></nav>
+<div class="layout"><div class="stage"><div id="trade">Preparing artwork</div><h2 id="name"></h2>
+<canvas id="figure" width="1080" height="1280" aria-label="Character preview"></canvas>
+<div class="tools" id="stageTabs" aria-label="View"></div></div>
+<div><div class="tools" id="forms" aria-label="Appearance"></div><p id="info"></p>
+<div class="tools" id="sections" aria-label="Edit"></div><div id="fields" class="actions"></div>
+<div class="tools actions"><button id="undo" disabled>Undo</button><button id="reset" disabled>Reset character</button></div>
+<p role="status" id="msg">Opening the local artwork…</p>
+<small>Edits last until you close this page. Save a recipe to keep both looks and open them in Formwright 18. An alternate look inherits unchanged parts from the base. Choose Inherit to remove an override.</small></div></div></main>
+<script type="importmap">/*MAP*/</script>
+<script type="module">
+import {prepare} from 'studio-draw'
+import {drawFrame} from 'study-frame'
+import {options,parseRecord,effective} from 'studio-model'
+const {crew,art}=/*DATA*/null
+const $=id=>document.getElementById(id)
+const labels=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,x=>x.toUpperCase())
+const groups={Hair:['hair','hairColor','beard','ears','horns','tail'],Face:['expression','face','eyeShape','eyes','nose','mouth','age'],Outfit:['top','bottom','footwear','dye','cloak','wrist'],Gear:['weapon','hat','earrings','eyewear','goggles','tattoo','bandage','scar'],Body:['template','build','frame','height','neck','neckWidth','skin']}
+const views={body:[1080,1280],portrait:[720,700],token:[108,128]}
+const docs=crew.map(t=>parseRecord(t.doc)),past=crew.map(()=>[])
+let i=0,view='body',group='Hair'
+const sync=(id,active)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',String(b.value===active))}
+function buttons(id,keys,fn){
+  for(const key of keys){
+    const b=document.createElement('button')
+    b.value=key;b.textContent=labels(key);b.onclick=()=>fn(key);$(id).append(b)
+  }
+}
+function draw(){
+  const c=$('figure'),doc=docs[i]
+  ;[c.width,c.height]=views[view]
+  drawFrame(c,effective(doc),view,(width,height)=>Object.assign(document.createElement('canvas'),{width,height}))
+  c.setAttribute('aria-label',doc.name+' · '+doc.active+' · '+view)
+  $('undo').disabled=!past[i].length
+  sync('forms',doc.active);sync('stageTabs',view);sync('sections',group)
+}
+function update(){
+  const doc=docs[i],alt=doc.active==='alternate'
+  $('name').textContent=doc.name
+  $('trade').textContent=doc.role+' · '+crew[i].trade
+  $('counter').textContent=(i+1)+' / '+docs.length
+  $('info').textContent=doc.world.lore
+  $('pick').selectedIndex=i
+  $('fields').replaceChildren()
+  for(const key of groups[group]){
+    const label=document.createElement('label'),select=document.createElement('select')
+    label.textContent=(key==='height'?'Height (base)':labels(key))
+    select.id='part-'+key
+    const values=key==='height'?Array.from({length:71},(_,i)=>145+i):options[key]
+    if(alt)select.add(new Option('Inherit · '+labels(String(doc.base[key])),''))
+    for(const v of values)select.add(new Option(key==='height'?v+' cm':labels(v),v))
+    select.value=doc[doc.active][key]??''
+    select.onchange=()=>{
+      remember()
+      if(select.value==='')delete doc.alternate[key]
+      else doc[doc.active][key]=key==='height'?Number(select.value):select.value
+      draw();$('msg').textContent=labels(key)+' updated for the '+doc.active+' look.'+(key==='earrings'?' Hair may cover earrings.':'')
+    }
+    label.append(select);$('fields').append(label)
+  }
+  draw()
+}
+function remember(){
+  past[i].push(structuredClone(docs[i]))
+  if(past[i].length>40)past[i].shift()
+}
+function move(n){i=(n+crew.length)%crew.length;update();$('msg').textContent=''}
+function save(blob,ext){
+  const a=document.createElement('a'),doc=docs[i]
+  a.href=URL.createObjectURL(blob)
+  a.download=doc.name.replaceAll(' ','-')+(ext==='png'?'-'+doc.active+'-'+view:'')+'.'+ext
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  $('msg').textContent='Exported '+a.download
+}
+async function start(){
+  const images=Object.fromEntries(await Promise.all(Object.entries(art).map(async([name,b64])=>{
+    const img=new Image();img.src='data:image/webp;base64,'+b64;await img.decode();return [name,img]
+  })))
+  prepare(images.forms,undefined,images)
+  $('pick').replaceChildren(...docs.map(d=>new Option(d.name)))
+  $('pick').onchange=()=>move($('pick').selectedIndex)
+  $('prev').onclick=()=>move(i-1);$('next').onclick=()=>move(i+1)
+  buttons('forms',['base','alternate'],k=>{docs[i].active=k;update();$('msg').textContent=''})
+  buttons('stageTabs',Object.keys(views),k=>{view=k;draw()})
+  buttons('sections',Object.keys(groups),k=>{group=k;update()})
+  $('undo').onclick=()=>{if(past[i].length){docs[i]=past[i].pop();update();$('msg').textContent='Last change undone.'}}
+  $('reset').onclick=()=>{remember();docs[i]=parseRecord(crew[i].doc);update();$('msg').textContent='Both looks reset.'}
+  $('json').onclick=()=>save(new Blob([JSON.stringify(parseRecord(docs[i]),null,2)],{type:'application/json'}),'json')
+  $('png').onclick=()=>$('figure').toBlob(b=>save(b,'png'))
+  for(const id of ['pick','next','prev','reset','json','png'])$(id).disabled=false
+  move(0)
+}
+start().catch(e=>{$('msg').textContent='Could not open the studio. Use a current browser with JavaScript enabled.';console.error(e)})
+</script></body></html>
