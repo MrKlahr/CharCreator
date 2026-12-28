@@ -12,10 +12,11 @@ From the repository root with Node 22.12 or newer
 
 ~~~sh
 node trial19/check.cjs
+node trial19/preflight.cjs
 npm run verify:trial
 ~~~
 
-The first command exercises this checkpoint. The second reproduces the older Trial 16 decisions using stored measurements. Neither command runs image inference or scores Trial 19.
+The first command exercises this checkpoint. The second checks the original roster against 100 saved detector files. The third reproduces the older Trial 16 decisions using stored measurements. None of these commands runs image inference or scores Trial 19.
 
 | File | Contract |
 | --- | --- |
@@ -25,6 +26,46 @@ The first command exercises this checkpoint. The second reproduces the older Tri
 | [join.cjs](join.cjs) | Samples cheek and neck colours. Adjusts the body RGB below the chin only where supported, by at most 12 levels per channel. Leaves the alpha, head drawing, size and pose intact. |
 | [policy.cjs](policy.cjs) | Checks identities and disallows automatic promotion of an earlier hold or review. A fitted body needs all ten tests. Estimated tips, recovered edges and clothing trims require inspection. |
 | [check.cjs](check.cjs) | Synthetic edge cases and roster checks. Has no dependency on original artwork, real model weights or the released editor. |
+
+## Resume on a machine with the private files
+
+The adapter below has been syntax checked. It has **not** been run with the private archive, native image libraries or model data. The restoration and inference steps are still pending. Before scoring, compare its expected layout and rendering assumptions with the actual Trial 18 files.
+
+1. Use a separate working copy on Linux. Install the root dependencies with npm install. Restore Formwright-Trial-18-Pipeline.zip to a private folder. Read its own replay instructions and verify the saved baseline.
+2. Run node trial19/preflight.cjs /private/zips to validate both the old evidence and the fresh ZIPs. Place the selected files at /private/zips/NPCs and /private/zips/Characters using their exact original names. Do not select among duplicates by appearance.
+3. Prepare the fresh group with the same prior stages as the original group. This requires new model outputs, training body sheets, cutouts, registrations, fits and review decisions. The new group must have its own inputs in the layout below. A folder of ZIPs alone cannot run through the adapter.
+4. Save the verified code and data checkpoint, including the private inputs and their hashes, before either scoring command. Use the same checkout and dependencies for both commands. The following paths are examples.
+
+~~~sh
+node --expose-gc trial19/replay.cjs original /private/original-prepared t19a
+node --expose-gc trial19/replay.cjs fresh /private/fresh-prepared t19a /private/zips
+~~~
+
+[replay.cjs](replay.cjs) reads the supplied folders. It never writes to the editor. It writes under trial19/out/RUN/GROUP and refuses to overwrite a run. It records input hashes in started.json, requires an original completion record with matching code hashes before the fresh run, and writes complete.json last. If a batch fails, retain its diagnostics and use a new run ID. The fresh source digest checks cover the supplied original 50 and duplicates within the new group. Recheck older history separately if available.
+
+Expected files below each prepared root, where NN is a two-digit local key
+
+~~~text
+source/sample.json
+source/inputs/NN.png
+source/output/NN/labels.png
+baseline/crop.json
+baseline/output/NN/labels.png
+detections/NN-parts.json
+detections/NN-body.json
+cuts/NN/front.png
+cuts/NN/back.png
+cuts/NN/inferred.png       (where reconstruction occurred)
+layers/NN/study.png        (fitted bodies only)
+evidence.json
+quality.json
+balanced.json
+review/results.json
+~~~
+
+The adapter uses the tracked renderer under pipeline/engine on both sides of the comparison. Confirm that these unmodified fits match the saved Trial 18 reference before accepting results. If the private replay has different transforms, adapt the loader once for both groups and restart the comparison. The adapter assumes a one-channel inferred.png mask on the source grid. Inspect any previous reconstruction record to verify the mask exists. A missing file must never be treated as proof that an image is original.
+
+Per eligible subject, the adapter writes the source-space front and back, diagnostic roles and edits, default before and after pictures, and ten geometry checks. All 50 get an audit record. CSV and JSON capture the dispositions. The adapter carries forward the older quality decisions conservatively. It does not recompute the full Trial 18 detector, create a gallery or approve an image. Report geometry separately from visual grades.
 
 ## Private replay contract
 

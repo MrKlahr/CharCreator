@@ -4,7 +4,7 @@
 
 Formwright is a character creator for players and NPCs in One Piece Valor (OPV). It is also the workshop for turning a large collection of illustrated portraits into reusable parts. A player should be able to change clothes, hair, expression or form and still recognise the person underneath. The longer-term aim is to reuse the editor with original characters and worlds.
 
-**Start here.** The working editor is release 18. The main branch contains the automatic pipeline through Trial 16. The owner has the private Trial 17 and 18 archives separately. This branch contains a **partial rebuild of Trial 19** after the compute workspace failed. No full Trial 19 result has been verified. No trial output from this work has entered the creator.
+**Start here.** The working editor is release 18. The main branch contains the automatic pipeline through Trial 16. The owner has the private Trial 17 and 18 archives separately. This private recovery branch contains a **partial rebuild of Trial 19** after the compute workspace failed. No full Trial 19 result has been verified. No trial output from this work has entered the creator.
 
 [Editor guide](creator/README.md) · [Automatic pipeline](pipeline/README.md) · [Trial 16 results](pipeline/review/README.md) · [Two locked cohorts](trial19/cohorts.json) · [Trial 19 checkpoint](trial19/README.md)
 
@@ -92,7 +92,17 @@ Keep Drive originals unchanged. Never add private archive access tokens, tempora
 | Body and form | Store the underlying build independently of clothing. Preserve species-specific ears, fur, paws, tails and proportions. Choose the active form independently of the outfit. |
 | Outfit | Match the owner’s character reference. Check Conis, Baby 5’s maid outfit and Monet against the source. Never silently substitute someone else’s costume. Record what had to be imagined outside the crop. |
 
-## 6. Recovery and next decision
+## 6. What has actually been checked
+
+| Recovery check | Result | What remains unknown |
+| --- | --- | --- |
+| Repository identity check | 50 original names matched 50 source hashes and 100 stored body and parts detector records. The tracked historical data has 45 cut records and 38 fitted bodies. | A file match cannot detect a bad visual cut. |
+| New archive selection | 25 Characters and 25 NPCs matched 50 different SHA-256 values supplied by Drive. All 100 selected names are distinct. | The archive checksum is different from the extracted portrait checksum. Recheck neutrals and character variants at ingestion. |
+| Rebuilt code | 14 synthetic and roster checks passed in a JavaScript runtime. They cover face protection, garment trimming, source hair recovery, inferred tips, prop exclusion, neck colour limits and review rules. | The Node image adapter is syntax checked only. There are no verified scores for real portraits in Trial 19. |
+
+The recovered trial code is under trial19/. No new model training was done. The owner needs a functioning compute workspace with the private archive and dependencies to finish the experiment. The code can be checked out privately without copying any original art to another service.
+
+## 7. Recovery and next decision
 
 The original workspace disconnected before its Trial 19 files could be saved. A subsequent restart also failed. The private repo contains a clean recovery branch. It does not contain a verified copy of the lost run.
 
