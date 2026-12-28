@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Formwright · Inspection</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f6ec;color:#172e35;font:1rem/1.45 system-ui,sans-serif}
+main{width:min(94%,74rem);margin:1rem auto 3rem;overflow-wrap:anywhere}h1,h2,p{margin:0}h1{font:normal clamp(1.9rem,4vw,3.8rem) Georgia,serif}
+nav,header,.bar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:1rem}
+nav{margin:1rem 0}label{flex:1 1 11rem;min-width:0}select{width:100%}select,button{background:white;color:inherit;font:inherit;min-height:46px;padding:.4rem .8rem;border:1px solid #bcbfb7;border-radius:.6rem;cursor:pointer;max-width:100%}
+button[aria-pressed=true],#next{color:white;background:#19474d}button:focus-visible,select:focus-visible{outline:3px solid #c76831;outline-offset:2px}
+.bar{margin:.85rem 0}#status{background:#f1dfc1;border-radius:4px;padding:.23rem .6rem}#numbers{margin:.6rem 0}
+#images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.5rem}
+figure{margin:0;display:grid;grid-template-rows:auto 1fr;background:#2e4149;border-radius:.7rem;overflow:hidden}
+figcaption{text-align:center;background:#20323a;color:#fff4dc;padding:.5rem}
+img{max-width:100%;width:100%;height:clamp(12rem,26vw,24rem);object-fit:contain;align-self:center}
+#images.tall img{height:clamp(19rem,43vw,36rem)}
+#notes{margin:.65rem 0}footer{margin-top:1rem;border-top:1px solid #c6c6b6;padding-top:.8rem;color:#39565b}
+#images.light figure{background:#ddd8ce}.brand{letter-spacing:.14em;text-transform:uppercase;font-size:.81rem;color:#97532a;font-weight:700}
+@media(min-width:42rem) and (max-width:71rem){#images{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body><main><header><div><div class="brand">Formwright / Private study</div><h1 id="title"></h1></div><p id="legend"></p></header>
+<nav aria-label="Select draft"><label>Show<select id="filter"><option>All</option><option>Changed</option><option>Previously unflagged</option><option>Review</option><option>Cut held</option><option>Body held</option></select></label>
+<label>Character<select id="person"></select></label><button id="prev">Previous</button><button id="next">Next</button><span id="counter"></span></nav>
+<div class="bar" aria-live="polite"><h2 id="name"></h2><span id="status"></span></div>
+<div class="bar" id="modes"><button>Jaw</button><button>Whole cut</button><button>Body</button><button id="matte">Light background</button></div>
+<p id="numbers"></p><div id="images"></div><p id="notes"></p>
+<footer>Coral shows removed material. Mint shows recovered source pixels. The two cuts use the same scale. The navy outfit is for testing proportions. Every result needs visual review. Holds stay out of play.</footer></main>
+<script>
+const {rows,title,legend}=/*DATA*/null
+const by=id=>document.getElementById(id)
+const text=(id,t)=>by(id).textContent=t
+text('title',title);text('legend',legend);document.title='Formwright · '+title
+const modes=[...by('modes').querySelectorAll('button:not(#matte)')]
+let list=[],mode=0
+function show(){
+  const item=list[by('person').selectedIndex]
+  const n=list.length
+  by('prev').disabled=by('next').disabled=n<2
+  text('counter',n?(by('person').selectedIndex+1)+' / '+n:'0 / 0')
+  by('images').replaceChildren()
+  text('name',item?item.name:'No matching drafts')
+  text('status',item?.action||'')
+  text('numbers','');text('notes','')
+  modes.forEach((b,i)=>{b.disabled=!item?.after||(i===2&&!item.fit);b.setAttribute('aria-pressed',String(i===mode&&!b.disabled))})
+  if(!item)return
+  const panels=item.after?[
+    [['detail','Reference'],['before','Before'],['after','After'],['changes','Changes']],
+    [['source','Source'],['beforeHead','Before'],['afterHead','After'],['changesHead','Changes']],
+    [['source','Source'],['fit','Training fit'],['neck','Neck detail']]
+  ][mode]:[['source','Source'],['detail','Reference detail']]
+  by('images').classList.toggle('tall',mode!==0||!item.after)
+  for(const [key,label] of panels)if(item[key]){
+    const f=document.createElement('figure'),cap=document.createElement('figcaption'),img=new Image()
+    cap.textContent=label;img.alt=item.name+' · '+label;img.src='data:image/webp;base64,'+item[key]
+    f.append(cap,img);by('images').append(f)
+  }
+  text('numbers',item.after?[item.removed.toLocaleString()+' removed',item.restored.toLocaleString()+' restored',...item.effects,item.checks!=null?item.checks+'/10 fit checks':''].filter(Boolean).join(' · '):'No training fit. Reference retained.')
+  text('notes',[...new Set(item.notes)].join(' '))
+}
+function select(initial=false){
+  const which=by('filter').value
+  list=rows.filter(t=>which==='All'||t.action===which||which==='Changed'&&(t.removed||t.restored)||which==='Previously unflagged'&&t.previous==='No flag')
+  by('person').replaceChildren(...list.map(t=>new Option(t.key+' · '+t.name,t.key)))
+  if(initial)by('person').selectedIndex=Math.max(0,list.findIndex(t=>t.removed&&t.previous==='No flag'||title!=='Trial 20'&&t.after))
+  show()
+}
+function move(step){if(list.length){by('person').selectedIndex=(by('person').selectedIndex+step+list.length)%list.length;show()}}
+by('filter').onchange=()=>select();by('person').onchange=show
+by('prev').onclick=()=>move(-1);by('next').onclick=()=>move(1)
+modes.forEach((button,i)=>button.onclick=()=>{mode=i;show()})
+by('matte').onclick=()=>text('matte',by('images').classList.toggle('light')?'Dark background':'Light background')
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))move(e.key==='ArrowLeft'?-1:1)})
+select(true)
+</script></body></html>
