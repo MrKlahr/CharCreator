@@ -1,0 +1,612 @@
+{
+  "trial": 19,
+  "revision": "recovery-1",
+  "baseline": "Formwright-Trial-18-Pipeline.zip",
+  "baselineBytes": 223543555,
+  "pinnedAt": "534b9449be5f250d85e4693a90f574016bb3377f",
+  "description": "Original keys follow Trial 15–18. Fresh keys alternate NPCs and Characters in the previously chosen order. Archive byte counts disambiguate duplicate titles. Check the actual neutral image hashes again when loading. No per-character parameters.",
+  "original": [
+    {
+      "key": "01",
+      "name": "Horo",
+      "sha256": "132c7888bdfb66cc1edd4f9de244e8c37915b59c313649ea5fa9526b6023f4ce"
+    },
+    {
+      "key": "02",
+      "name": "Rosario",
+      "sha256": "12a30ce431cf66039774a31a8a60b9991d485a65ddb9aee9eb853736bf82be79"
+    },
+    {
+      "key": "03",
+      "name": "Jaki",
+      "sha256": "e68fd52f592384cc03987429994c1ea499e958379b4d806cce16b22c96829f8e"
+    },
+    {
+      "key": "04",
+      "name": "Jorge",
+      "sha256": "3c46919260aa041fa83a0c76851a8471124a6d134b03e6a803a7ffd43e1a0be8"
+    },
+    {
+      "key": "05",
+      "name": "House",
+      "sha256": "ac1c06b43746aada8a639b6f1e832a897b975b28453c26215c570eeb4a2523a8"
+    },
+    {
+      "key": "06",
+      "name": "Tomatito",
+      "sha256": "4fa88e98674e889256f79c69c464534c80c04b5998aa7217e1dd6946dde2e783"
+    },
+    {
+      "key": "07",
+      "name": "Akudai Kanzaburo",
+      "sha256": "2a2f643516f55caddb8a40cbdd309b2a96b40ec282172bd938ea8e4a9521fef2"
+    },
+    {
+      "key": "08",
+      "name": "Seki",
+      "sha256": "aa210e7d28ad39a666ff666d974c6f43c9004723bdfa2e070ad64c2b607f4c58"
+    },
+    {
+      "key": "09",
+      "name": "Bian",
+      "sha256": "76c6f0d4057a856f4eb6e5dc4fa3b8dff2c51efb5b06a1fe3a3f9b2dcb073c49"
+    },
+    {
+      "key": "10",
+      "name": "Kimel",
+      "sha256": "a4907301ac559feb3a0251b1e923fd36a393f83c0aa55c4a2df9155f366def34"
+    },
+    {
+      "key": "11",
+      "name": "Gomorrah",
+      "sha256": "9a4e095be466a758d566368c4a83623b6174d46de8a0a756daee561999cd0b7b"
+    },
+    {
+      "key": "12",
+      "name": "Wallace",
+      "sha256": "c6939384e9891e733df0d6f50a389c792a3e450acab7d12053ca91d856c1ec5a"
+    },
+    {
+      "key": "13",
+      "name": "Ganryu",
+      "sha256": "fd3e2ef1b0c6a34028842d6b3dfae5941cc3f3eacd9270469a35631b68bf8595"
+    },
+    {
+      "key": "14",
+      "name": "Saitank",
+      "sha256": "550510334b2df88947243a2c650e4838e22189555fd2ac247b1713393400bc17"
+    },
+    {
+      "key": "15",
+      "name": "Bimine",
+      "sha256": "700f2219e6061979877a967d60f6693193801707925f7c4ab41abcd941fe07e3"
+    },
+    {
+      "key": "16",
+      "name": "Yame",
+      "sha256": "622f429a4f84a9af3d0737c08bcecf4d87e4b8fa937ee447f620aa8db6123de0"
+    },
+    {
+      "key": "17",
+      "name": "Charlotte Maple",
+      "sha256": "7a4b7f50f1c73d5b76ddd1dc1e1c534f805f24f216db1d3b97ebcd57cbe2718e"
+    },
+    {
+      "key": "18",
+      "name": "Kop",
+      "sha256": "fbea7d053de22792005fb2ead31e9bdf92b575eb24f673a90a4ee2974a594bf8"
+    },
+    {
+      "key": "19",
+      "name": "Charlotte Kanten",
+      "sha256": "37a26122fcfb2f37da1c6efad1ab44b889520670bf482e50a4f71e133dbe9c92"
+    },
+    {
+      "key": "20",
+      "name": "Ochanoma Papa",
+      "sha256": "9263bb28666b38dee35a0defae67e0643e34fd291375b0c21a74432df592cf23"
+    },
+    {
+      "key": "21",
+      "name": "Ishigo Shitemanna",
+      "sha256": "2ff058b61b277546f7e81ddf2589d836104b62b3b52d9a9ac38851269c2e3c9f"
+    },
+    {
+      "key": "22",
+      "name": "Pukau",
+      "sha256": "fac0e055937e1485069f0df913c1fa2b1fbc98ac7df61f00f32b7c4e2808c726"
+    },
+    {
+      "key": "23",
+      "name": "Billy",
+      "sha256": "fa9e849350ab2d7fb701a1f6c634cec5e6656ded2c456cce697962246788847a"
+    },
+    {
+      "key": "24",
+      "name": "Kentauros",
+      "sha256": "063861f8852d7dedd54325d5f1d20015f2612ea875a54caf17695c2428c2b0b1"
+    },
+    {
+      "key": "25",
+      "name": "Hihimaru",
+      "sha256": "fc1924927cd405571b47d4490d88b945421d9031a9a34c78cc6a64d60e0d1160"
+    },
+    {
+      "key": "26",
+      "name": "Warashi",
+      "sha256": "96b66e4c58d981e13e44f76bc7e334976a90f63ef6f7a591a4c8ec867551e455"
+    },
+    {
+      "key": "27",
+      "name": "Himuro",
+      "sha256": "9b0b67e438c03dc06695055b945f6676a10a9f7e765c9c35da363a4c30535213"
+    },
+    {
+      "key": "28",
+      "name": "Zomino",
+      "sha256": "f43ca38d80a15665a7dce28289fc3df1fc00e6364fd5f9fa5be564d3a87547ac"
+    },
+    {
+      "key": "29",
+      "name": "Boo Kong",
+      "sha256": "ba0a36b09a67ef68e675d30becd1ea89fd2f1641d7773f2e0c73cf2add622d47"
+    },
+    {
+      "key": "30",
+      "name": "Kiruko",
+      "sha256": "8cc0819d4ef91a61f09210f7948d12633c42639d7be4c135c78b415f89d03367"
+    },
+    {
+      "key": "31",
+      "name": "Cotton",
+      "sha256": "9c0dda2b4ffa2e80fbfd05e2f4ffae2be56d2814695e208f356a357de62cde0a"
+    },
+    {
+      "key": "32",
+      "name": "Sig",
+      "sha256": "9f1a414cc73675f9d4c427790241271e7d6d04c28097ec83e1854876f0923b52"
+    },
+    {
+      "key": "33",
+      "name": "Hareji",
+      "sha256": "531090431083423415ea8a963840ff4bab3b50ee592a10dff3c0a677a7e2a0df"
+    },
+    {
+      "key": "34",
+      "name": "Yorki",
+      "sha256": "ca65eb3a800786cfb0724f87bc3038abffad31f04b6fd1cbb9f9d725aea7c750"
+    },
+    {
+      "key": "35",
+      "name": "Happygun",
+      "sha256": "83203754e27e3c070a277be0947384a00f9e03fa647b3261134f39288711907f"
+    },
+    {
+      "key": "36",
+      "name": "Rasa",
+      "sha256": "67d6b3eb2eb59adfce5b9e2b29b67b5107de02f2346c9d3eabbe5b5023aeb120"
+    },
+    {
+      "key": "37",
+      "name": "Double Down",
+      "sha256": "1e0fa772c5df9a3d3e6df50f803367121c718aaa6192ea76da3bc1be4a1bb7d8"
+    },
+    {
+      "key": "38",
+      "name": "Taroimo",
+      "sha256": "550a94a0ff7e54ef8434473b711cc1cefc275afcbe152f5535fae6d2b2108a9f"
+    },
+    {
+      "key": "39",
+      "name": "Fujin",
+      "sha256": "6fc869240fef0d67eb2baac3e77c64f9b0c224f8da7912fff0c5545177395630"
+    },
+    {
+      "key": "40",
+      "name": "Ramba",
+      "sha256": "1ad9ba771945b16734d17e5b9c53dd6aa86c1c63a8952a3db5135cb8fef820f6"
+    },
+    {
+      "key": "41",
+      "name": "Camus",
+      "sha256": "2190935dd95b24388434347252756ac418efe164cb6c44a1c7ac2e56baeeb85f"
+    },
+    {
+      "key": "42",
+      "name": "Sarfunkel",
+      "sha256": "5dbf89c6b21281f5d064c913f5e5c3492bc5c796da116ceae74c5f02883f4681"
+    },
+    {
+      "key": "43",
+      "name": "Chuji",
+      "sha256": "5dbac03c7cc5124ac61314bd6b80d0bae7fee876a2bf8357b29a8f2a40ad6236"
+    },
+    {
+      "key": "44",
+      "name": "Pururu",
+      "sha256": "05efb79ed2174942134cfbb4c35d3f88508190685a148efc3ef1d7c70fa98ad0"
+    },
+    {
+      "key": "45",
+      "name": "Forest Boss",
+      "sha256": "6df38eb62614623cad610f54587775c01bfeef2b8153ccf1af0748b8611efed7"
+    },
+    {
+      "key": "46",
+      "name": "Rakuda",
+      "sha256": "b44532a2c78f290709326502a2bcf382ca40c51b55098121a873fb34f9d60b00"
+    },
+    {
+      "key": "47",
+      "name": "Conney",
+      "sha256": "26305ad602d98038975e5f5d4643747902fd29777442791355c0dfa8213637f7"
+    },
+    {
+      "key": "48",
+      "name": "Rongo",
+      "sha256": "7cac0dddd33a956eed53851b701ee94ad18e8e35b779418815e1c0847be9589b"
+    },
+    {
+      "key": "49",
+      "name": "Bomba of G-5",
+      "sha256": "a4b33d03b785624d546d1229d291858a9b1d841eb525f9b21853155f33ad8c67"
+    },
+    {
+      "key": "50",
+      "name": "Sodom",
+      "sha256": "ce37ddbf8d5ca70869799ab33fa75f1f1ea7c53a5ceb153d169bfb04c011ad81"
+    }
+  ],
+  "fresh": [
+    {
+      "key": "01",
+      "name": "Couran",
+      "group": "NPCs",
+      "file": "Couran.zip",
+      "bytes": 39283897
+    },
+    {
+      "key": "02",
+      "name": "Nokotti",
+      "group": "Characters",
+      "file": "Nokotti.zip",
+      "bytes": 30389448
+    },
+    {
+      "key": "03",
+      "name": "Geronimo",
+      "group": "NPCs",
+      "file": "Geronimo.zip",
+      "bytes": 33082217
+    },
+    {
+      "key": "04",
+      "name": "Tsurue Monnosuke",
+      "group": "Characters",
+      "file": "Tsurue Monnosuke.zip",
+      "bytes": 28012662
+    },
+    {
+      "key": "05",
+      "name": "Beak Remark",
+      "group": "NPCs",
+      "file": "Beak Remark.zip",
+      "bytes": 30238333
+    },
+    {
+      "key": "06",
+      "name": "Kunyun",
+      "group": "Characters",
+      "file": "Kunyun.zip",
+      "bytes": 30976534
+    },
+    {
+      "key": "07",
+      "name": "Goo",
+      "group": "NPCs",
+      "file": "Goo.zip",
+      "bytes": 30685822
+    },
+    {
+      "key": "08",
+      "name": "Sicily",
+      "group": "Characters",
+      "file": "Sicily.zip",
+      "bytes": 33352672
+    },
+    {
+      "key": "09",
+      "name": "Sukare Karehosui",
+      "group": "NPCs",
+      "file": "Sukare Karehosui.zip",
+      "bytes": 31682336
+    },
+    {
+      "key": "10",
+      "name": "Skaldi",
+      "group": "Characters",
+      "file": "Skaldi.zip",
+      "bytes": 31593007
+    },
+    {
+      "key": "11",
+      "name": "Henzo",
+      "group": "NPCs",
+      "file": "Henzo.zip",
+      "bytes": 28000803
+    },
+    {
+      "key": "12",
+      "name": "Leo of the Baratie",
+      "group": "Characters",
+      "file": "Leo of the Baratie.zip",
+      "bytes": 31532788
+    },
+    {
+      "key": "13",
+      "name": "Hara",
+      "group": "NPCs",
+      "file": "Hara.zip",
+      "bytes": 32341759
+    },
+    {
+      "key": "14",
+      "name": "Mugren",
+      "group": "Characters",
+      "file": "Mugren.zip",
+      "bytes": 31762527
+    },
+    {
+      "key": "15",
+      "name": "Columbus",
+      "group": "NPCs",
+      "file": "Columbus.zip",
+      "bytes": 35197853
+    },
+    {
+      "key": "16",
+      "name": "Minoruba",
+      "group": "Characters",
+      "file": "Minoruba.zip",
+      "bytes": 32397184
+    },
+    {
+      "key": "17",
+      "name": "Aremo Ganmi",
+      "group": "NPCs",
+      "file": "Aremo Ganmi.zip",
+      "bytes": 26961494
+    },
+    {
+      "key": "18",
+      "name": "Yoko",
+      "group": "Characters",
+      "file": "Yoko.zip",
+      "bytes": 24988382
+    },
+    {
+      "key": "19",
+      "name": "Asashichi",
+      "group": "NPCs",
+      "file": "Asashichi.zip",
+      "bytes": 28456425
+    },
+    {
+      "key": "20",
+      "name": "Nerine",
+      "group": "Characters",
+      "file": "Nerine.zip",
+      "bytes": 29706062
+    },
+    {
+      "key": "21",
+      "name": "Belladonna",
+      "group": "NPCs",
+      "file": "Belladonna.zip",
+      "bytes": 29144945
+    },
+    {
+      "key": "22",
+      "name": "Purin",
+      "group": "Characters",
+      "file": "Purin.zip",
+      "bytes": 34530474
+    },
+    {
+      "key": "23",
+      "name": "Dachoman",
+      "group": "NPCs",
+      "file": "Dachoman.zip",
+      "bytes": 35908460
+    },
+    {
+      "key": "24",
+      "name": "Panz Fry",
+      "group": "Characters",
+      "file": "Panz Fry.zip",
+      "bytes": 37468593
+    },
+    {
+      "key": "25",
+      "name": "Buhichuck",
+      "group": "NPCs",
+      "file": "Buhichuck.zip",
+      "bytes": 28024160
+    },
+    {
+      "key": "26",
+      "name": "Rolling Logan",
+      "group": "Characters",
+      "file": "Rolling Logan.zip",
+      "bytes": 34395630
+    },
+    {
+      "key": "27",
+      "name": "Curve",
+      "group": "NPCs",
+      "file": "Curve.zip",
+      "bytes": 33158960
+    },
+    {
+      "key": "28",
+      "name": "Sarahebi",
+      "group": "Characters",
+      "file": "Sarahebi.zip",
+      "bytes": 32656544
+    },
+    {
+      "key": "29",
+      "name": "Ikkaku of Bakura Town",
+      "group": "NPCs",
+      "file": "Ikkaku of Bakura Town.zip",
+      "bytes": 27212308
+    },
+    {
+      "key": "30",
+      "name": "Moai",
+      "group": "Characters",
+      "file": "Moai.zip",
+      "bytes": 28831412
+    },
+    {
+      "key": "31",
+      "name": "Gorobe",
+      "group": "NPCs",
+      "file": "Gorobe.zip",
+      "bytes": 27311559
+    },
+    {
+      "key": "32",
+      "name": "Ricca",
+      "group": "Characters",
+      "file": "Ricca.zip",
+      "bytes": 27232764
+    },
+    {
+      "key": "33",
+      "name": "Iyan'eno Chinode",
+      "group": "NPCs",
+      "file": "Iyan'eno Chinode.zip",
+      "bytes": 22800552
+    },
+    {
+      "key": "34",
+      "name": "Marumieta",
+      "group": "Characters",
+      "file": "Marumieta.zip",
+      "bytes": 35492466
+    },
+    {
+      "key": "35",
+      "name": "Beer VI",
+      "group": "NPCs",
+      "file": "Beer VI.zip",
+      "bytes": 34920577
+    },
+    {
+      "key": "36",
+      "name": "Lines",
+      "group": "Characters",
+      "file": "Lines.zip",
+      "bytes": 27917857
+    },
+    {
+      "key": "37",
+      "name": "Daddy Dee",
+      "group": "NPCs",
+      "file": "Daddy Dee.zip",
+      "bytes": 27362825
+    },
+    {
+      "key": "38",
+      "name": "Wakasa",
+      "group": "Characters",
+      "file": "Wakasa.zip",
+      "bytes": 29722430
+    },
+    {
+      "key": "39",
+      "name": "Gambia",
+      "group": "NPCs",
+      "file": "Gambia.zip",
+      "bytes": 29375814
+    },
+    {
+      "key": "40",
+      "name": "Moore",
+      "group": "Characters",
+      "file": "Moore.zip",
+      "bytes": 32472521
+    },
+    {
+      "key": "41",
+      "name": "Holy",
+      "group": "NPCs",
+      "file": "Holy.zip",
+      "bytes": 30287737
+    },
+    {
+      "key": "42",
+      "name": "Mukkashimi Tower",
+      "group": "Characters",
+      "file": "Mukkashimi Tower.zip",
+      "bytes": 29288563
+    },
+    {
+      "key": "43",
+      "name": "Ahho Desunen IX",
+      "group": "NPCs",
+      "file": "Ahho Desunen IX.zip",
+      "bytes": 31317844
+    },
+    {
+      "key": "44",
+      "name": "Nyasha",
+      "group": "Characters",
+      "file": "Nyasha.zip",
+      "bytes": 27355017
+    },
+    {
+      "key": "45",
+      "name": "CB Gallant",
+      "group": "NPCs",
+      "file": "CB Gallant.zip",
+      "bytes": 33164077
+    },
+    {
+      "key": "46",
+      "name": "Snakeman",
+      "group": "Characters",
+      "file": "Snakeman.zip",
+      "bytes": 32103352
+    },
+    {
+      "key": "47",
+      "name": "Goki",
+      "group": "NPCs",
+      "file": "Goki.zip",
+      "bytes": 33582925
+    },
+    {
+      "key": "48",
+      "name": "Sho",
+      "group": "Characters",
+      "file": "Sho.zip",
+      "bytes": 23217016
+    },
+    {
+      "key": "49",
+      "name": "Chicken",
+      "group": "NPCs",
+      "file": "Chicken.zip",
+      "bytes": 31041216
+    },
+    {
+      "key": "50",
+      "name": "Minochihuahua",
+      "group": "Characters",
+      "file": "Minochihuahua.zip",
+      "bytes": 33446423
+    }
+  ]
+}
