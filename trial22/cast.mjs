@@ -21,7 +21,7 @@ const people=[
     {expression:'stern',eyewear:'none',top:'guard',cloak:'scarf',bottom:'ranger',dye:'marine',weapon:'sword'}],
   ['Nox Peel','Player','Rigging runner','He wins bets by tying a bowline with his feet while hanging from a yardarm.',
     {height:177,build:'muscular',skin:'ebony',face:'angular',nose:'straight',eyes:'blue',hair:'topknot',hairColor:'denim',scar:'brow',beard:'goatee',top:'guard',bottom:'ranger',wrist:'matched',footwear:'boots',cloak:'none',dye:'oxblood'},
-    {template:'feral',expression:'stern',hair:'shag',hairColor:'silver',tail:'brush',top:'scout',cloak:'mantle',weapon:'bow',dye:'forest'}],
+    {template:'feral',expression:'stern',hair:'shag',hairColor:'silver',tail:'brush',bottom:'plate',footwear:'greaves',cloak:'mantle',weapon:'bow',dye:'forest'}],
   ['Pearl Knell','NPC','Night violinist','Her encore always ends with the third toll of the lighthouse bell.',
     {template:'skeletal',frame:'female',height:188,build:'lean',skin:'porcelain',face:'long',hair:'bob',hairColor:'ink',eyewear:'shades',eyes:'violet',earrings:'ruby',top:'basic',bottom:'base',cloak:'cape',wrist:'bare',footwear:'bare',dye:'onyx'},
     {template:'humanoid',expression:'happy',eyewear:'none',skin:'lilac',hair:'long',top:'guard',bottom:'trousers',footwear:'travel',wrist:'matched',cloak:'scarf',dye:'violet'}],
@@ -30,7 +30,7 @@ const people=[
     {hair:'bob',expression:'happy',bandage:'none',top:'scout',bottom:'shorts',footwear:'deck',wrist:'bare',cloak:'compass',dye:'forest'}],
   ['Vale Skerry','NPC','Tide judge','A single shell on the courthouse steps summons him to settle a salvage claim.',
     {template:'aquatic',height:211,build:'stocky',neckWidth:'wide',skin:'slate',face:'wide',age:'mature',eyes:'amber',eyewear:'wire',hair:'swept',hairColor:'moss',beard:'imperial',top:'guard',bottom:'trousers',footwear:'travel',cloak:'mantle',wrist:'steel',tail:'finned',dye:'marine'},
-    {expression:'stern',eyewear:'none',top:'scout',bottom:'ranger',cloak:'mantle',dye:'oxblood',weapon:'staff'}]
+    {expression:'stern',eyewear:'none',top:'guard',bottom:'ranger',cloak:'cape',dye:'oxblood',weapon:'staff'}]
 ]
 export const crew=people.map(([name,role,trade,lore,base,alternate])=>{
   const c=fresh()
