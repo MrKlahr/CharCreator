@@ -1,0 +1,9 @@
+{
+  "name":"formwright-cutter",
+  "version":"0.1.0",
+  "private":true,
+  "description":"Inspect neutral portraits, cut source pixels and test an optional two-dimensional fit",
+  "engines":{"node":">=22.2"},
+  "scripts":{"test":"node --test test.cjs","demo":"node cut.cjs examples demo"},
+  "dependencies":{"@napi-rs/canvas":"0.1.100","pngjs":"7.0.0"}
+}

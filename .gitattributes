@@ -1,0 +1,3 @@
+* -text
+*.pack binary
+*.mjs linguist-language=JavaScript

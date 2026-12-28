@@ -1,0 +1,94 @@
+// Rebuild the long hair from the full-size body labels. Only the upper
+// part of these styles fits in the head detector's square crop.
+const fs=require('node:fs'),path=require('node:path')
+const {createCanvas,Path2D,loadImage}=require('@napi-rs/canvas')
+const sharp=require('sharp')
+const root=path.resolve(process.argv[2])
+const S=1.5,W=726,H=744
+function sheet(){
+ const g=createCanvas(W,H).getContext('2d')
+ g.scale(S,S)
+ return g
+}
+function region(g,d,draw){
+ g.save();g.clip(new Path2D(d));draw();g.restore()
+}
+const cfg={
+ conis:['02-Conis','Conis',191,'M159 156 H360 V402 H159Z'],
+ monet:['06-Monet','Monet',126,'M155 118 L218 120 222 203 227 241 182 231 184 170 168 147Z M251 112 L312 124 287 168 301 203 294 239 244 236Z'],
+ baby5:['01-Baby-5','Baby 5',168,'M196 151 H233 V303 H173 L169 277 190 242 202 220 205 199 192 179Z M266 133 H296 L305 194 312 202 352 256 342 296 291 274 283 242 275 216Z']
+}
+async function run(){
+ const {registered}=await import('./dist/registered.mjs')
+ const anchors={}
+ for(const [name,[dir,label,cut,front]] of Object.entries(cfg)){
+   const src=path.join(root,dir)
+   const {offset:[l,t],scale:s}=require(src+'/face/placement.json').head_to_source
+   const ref=registered[name],head=await loadImage('dist/art/neutral-'+name+'.webp')
+   const raw=await loadImage(src+'/input/'+label+'.png'),map=await loadImage(src+'/input/body/labels.png')
+   const k=483/raw.width,m=k*s/2
+   const g=createCanvas(raw.width,raw.height).getContext('2d')
+   g.drawImage(map,0,0)
+   const tags=g.getImageData(0,0,raw.width,raw.height).data
+   g.clearRect(0,0,raw.width,raw.height);g.drawImage(raw,0,0)
+   const fig=g.getImageData(0,0,raw.width,raw.height)
+   for(let j=0;j<tags.length;j+=4){
+     const x=(j/4%raw.width)*k,y=Math.floor(j/4/raw.width)*k
+     if(tags[j]!==1||y>487||(name==='monet'&&y>430&&fig.data[j+2]>fig.data[j+1]))fig.data[j+3]=0
+     if(name==='baby5'&&y>295&&x>313)fig.data[j+3]=0
+   }
+   g.putImageData(fig,0,0)
+   const fg=sheet(),rear=sheet()
+   const full=c=>c.drawImage(g.canvas,0,0,483,483*raw.height/raw.width)
+   region(fg,'M0 0 H484 V'+cut+' H0 Z',()=>fg.drawImage(head,640,0,640,800,l*k-64*m,t*k,640*m,800*m))
+   region(fg,'M0 '+cut+'H486V494H0Z',()=>region(fg,front,()=>full(fg)))
+   if(name==='monet'){
+     // Taper the ends of the side locks behind the top of each ear.
+     region(fg,'M155 117 H192 L199 145 172 154Z M269 118 H313 L290 156 275 163Z',()=>fg.drawImage(head,640,0,640,800,l*k-64*m,t*k,640*m,800*m))
+   }
+   if(name==='conis'){
+     // Use the intact tassel from the opposite braid for the part of
+     // the right tie that disappears into the shirt on the source.
+     fg.clearRect(296,318,50,80)
+     fg.save();fg.translate(537,0);fg.scale(-1,1)
+     region(fg,'M199 316H238V387H199Z',()=>full(fg));fg.restore()
+   }else{
+     const isM=name==='monet'
+     const side=sheet()
+     // Use only locks for the background. Ignore stray detections on
+     // the original clothing. Complete the sword-occluded side by reflection.
+     const band=isM?'M0 115 H176 L193 166 171 187 151 257 146 357 79 477 20 491 0 485Z M279 110 H485 V459 L449 482 377 427 336 375 328 236 300 181Z':
+        'M0 116 H193 L181 190 144 274 144 315 115 491 0 480Z'
+     region(side,band,()=>full(side))
+     const cutout=side.canvas
+     const drawSide=(c,x=0)=>c.drawImage(cutout,x,0,W/S,H/S)
+     const volume=sheet()
+     volume.fillStyle=isM?'#6c7253':'#271d24'
+     const inner=isM?'M173 137 Q239 125 302 143 Q392 233 370 320 Q355 390 270 438 Q126 419 92 317 Q106 206 173 137Z':
+       'M169 149 Q229 139 300 151 C324 188 375 186 390 271 Q400 393 277 416 Q85 393 87 300 Q109 178 169 149Z'
+     volume.fill(new Path2D(inner))
+     // Continue the source waves behind any neckline by overlapping
+     // translated copies of the inner locks. The outer contour stays free.
+     region(volume,inner,()=>{
+       for(const off of [146,109,77,43,23,9]){
+         drawSide(volume,off)
+         volume.save();volume.translate(483,0);volume.scale(-1,1);drawSide(volume,off);volume.restore()
+       }
+     })
+     rear.drawImage(volume.canvas,0,0,W/S,H/S)
+     if(!isM){
+       region(rear,'M283 135 Q318 144 353 207 L449 257 483 281 V488 H281Z',()=>{rear.save();rear.translate(486,0);rear.scale(-1,1);drawSide(rear);rear.restore()})
+     }
+     drawSide(rear)
+     // Keep the irregular natural hairline at both sides above the
+     // shoulder cut. Drop the cropped bottom itself.
+     region(rear,isM?'M0 88 H483 V159 Q330 177 236 131 L0 171Z':'M0 88 H483 V213 Q351 183 313 171 L281 158 213 172 114 206 0 240Z',()=>full(rear))
+   }
+   const out=createCanvas(W*2,H),q=out.getContext('2d')
+   q.drawImage(fg.canvas,0,0);q.drawImage(rear.canvas,W,0)
+   await sharp(out.toBuffer('image/png')).webp({quality:96,alphaQuality:100}).toFile('dist/art/length-'+name+'.webp')
+   anchors[name]={x:S*(l*k+(ref.center[0]-64)*m),y:S*(t*k+ref.center[1]*m),sep:S*ref.sep*m}
+ }
+ fs.writeFileSync('dist/lengths.mjs','// Generated by pack-lengths.cjs\nexport const lengths='+JSON.stringify(anchors,null,2)+'\n')
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

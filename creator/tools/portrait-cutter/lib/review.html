@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Formwright · Portrait review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf1f7;background:#0f1823;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1150px,94%);margin:0 auto 50px}header,.pair,nav,.tabs,.tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.pair{justify-content:space-between}header{padding:18px 0;border-bottom:1px solid #354050}
+header strong{font:600 1.65rem Georgia,serif}header strong span,.gold,a{color:#f4cd8d}
+a{text-underline-offset:4px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15;margin:0}h1{font-size:clamp(2rem,4vw,2.85rem)}h2{font-size:1.55rem}
+nav{padding:16px 0}button,select{font:inherit;background:#1a293a;color:#ecf0f3;border:1px solid #384b61;border-radius:9px;padding:10px 14px;cursor:pointer}
+select{max-width:60vw}button[aria-pressed=true],button:hover{border-color:#f0c98e;background:#40372d;color:#ffe1ad}
+button[disabled]{opacity:.4;cursor:default}#picker{flex:1}
+.wrap{display:grid;grid-template-columns:1.23fr 1fr;gap:clamp(14px,3vw,34px);align-items:start}
+#pic{display:block;width:100%;aspect-ratio:1;border-radius:16px;background:#1b2c40;object-fit:contain}
+.tabs{gap:6px;margin-bottom:12px}.tabs button{font-size:.91rem;padding:10px 8px;white-space:nowrap;flex:1}
+p{margin:9px 0 16px}.minor,small{font-size:.91rem;color:#b5c5d5}.status{border:1px solid currentColor;border-radius:100px;padding:4px 12px;font-size:.88rem;color:#8ce5ca}
+#notes{border-left:3px solid #e8ba74;padding:0 12px;color:#ffe1af;margin:10px 0 18px}
+#notes:empty,.hidden{display:none}table{width:100%;border-collapse:collapse;font-size:.96rem;margin:10px 0 14px}
+th,td{text-align:right;font-weight:400;padding:9px 3px;border-bottom:1px solid #304156;font-variant-numeric:tabular-nums}
+th{color:#c0ccda;font-size:.88rem}td:first-child,th:first-child{text-align:left}td.changed{color:#91f0ca}
+.tags{font-size:.88rem;gap:10px;margin-top:12px}.tags span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:var(--chip)}
+#parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:16px}
+#parts a{padding:8px;display:grid;justify-items:center;align-content:space-between;gap:6px;background:#223246;border:1px solid #37465b;border-radius:10px;font-size:.88rem;color:#e6edf7;text-decoration:none}
+#parts img{width:100%;object-fit:contain;height:94px;background:repeating-conic-gradient(#394b5e 0 25%,#435668 0 50%) 0/14px 14px;border-radius:6px;padding:7px}
+#parts a:hover{border-color:#f4cd8d}.rule{margin:26px 0 16px;border-top:1px solid #344458;padding-top:20px}
+@media(max-width:750px){.wrap{grid-template-columns:1fr}#parts{grid-template-columns:repeat(3,1fr)}.tabs button{min-width:28%}nav{gap:6px}nav button{padding-inline:10px}#count{font-size:.85rem}#pic{max-height:62vh}#parts a{padding:5px}}
+</style></head>
+<body><main>
+<header><strong><span>✧</span> Formwright</strong><span class="minor">Portrait review</span><a href="summary.csv" download>Export CSV</a></header>
+<nav><button id="prev" aria-label="Previous portrait">←</button><select id="picker" aria-label="Choose portrait"></select><button id="next" aria-label="Next portrait">→</button><span id="count" class="minor"></span></nav>
+<section class="wrap"><div><div class="tabs" id="tabs"></div><img id="pic" alt="Selected portrait"><div id="legend" class="tags"></div><p class="minor" id="explain"></p></div>
+<div><div class="pair"><h1 id="name"></h1><span class="status" id="status"></span></div>
+<p class="minor" id="method"></p><div id="notes"></div><div id="metrics"></div>
+<p class="minor" id="checks"></p><div class="pair" id="files"></div></div></section>
+<div class="pair rule"><h2 id="partTitle">Source pieces</h2><span class="minor">Select a piece to open its transparent PNG</span></div><div id="parts"></div>
+</main><script>
+const rows=/*ROWS*/
+const $=id=>document.getElementById(id)
+const node=(tag,text)=>{const a=document.createElement(tag);a.textContent=text;return a}
+const link=(text,url)=>{const a=node('a',text);a.href=url;return a}
+const selected=new URLSearchParams(location.search).get('name')
+let index=rows.findIndex(r=>r.name===selected),mode='cuts'
+if(index<0)index=Math.max(0,rows.findIndex(r=>r.after))
+rows.forEach((r,i)=>{const o=node('option',r.name+' · '+r.status);o.value=i;$('picker').append(o)})
+function change(i){
+ index=i;const r=rows[i],s=r.stats
+ $('picker').value=i;$('count').textContent=(i+1)+' / '+rows.length
+ $('prev').disabled=i===0;$('next').disabled=i===rows.length-1
+ $('name').textContent=r.name;$('status').textContent=r.status
+ $('status').style.color=r.status==='Review'||r.error?'#ffd18c':'#8ce5ca'
+ $('method').textContent=r.redraw?'Front-facing redraw with reviewed outlines. The body below the collar uses the existing outfit.':({Locked:'Approved reference. Corrections disabled.',Guided:'Saved outlines matched by file checksum.',Draft:'Automatic draft. Check each outline before use.'})[r.mode]||''
+ $('notes').textContent=r.flags.join('  ·  ')
+ for(const key of ['parts','metrics','files','tabs','legend','checks','explain'])$(key).replaceChildren()
+ $('pic').hidden=!!r.error;$('pic').style.display=r.error?'none':'block'
+ $('partTitle').textContent=r.parts?'Source pieces · '+r.parts.length:'No source pieces exported'
+ if(r.error)return
+ const views={original:'Source',cuts:'Cut lines',guides:'Axis'}
+ if(r.after)Object.assign(views,{proposed:'Fit',aligned:'Fit axis'})
+ if(!views[mode])mode='cuts'
+ function draw(k){
+    mode=k;$('pic').src=r.key+'/'+k+'.png';$('pic').alt=r.name+' · '+views[k]
+    for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(b.value===k))
+    $('legend').replaceChildren()
+    const colors=k==='cuts'?{Hair:'#8bb7ff',Brows:'#d5ed98',Eyes:'#82e6c6',Ears:'#a78aff',Nose:'#69daeb',Mouth:'#ff8c90',Jaw:'#fee4a8'}:
+    ['guides','aligned'].includes(k)?{'Eye line':'#65ffda',Center:'#f8cb7f',Nose:'#85d6ff',Mouth:'#fc9eae'}:{}
+    for(const [text,c] of Object.entries(colors)){const t=node('span',text);t.style.setProperty('--chip',c);$('legend').append(t)}
+    $('explain').textContent=(k==='cuts'?'Colors show which piece owns each pixel. ':k==='proposed'||k==='aligned'?'Preview of the optional correction. ':'')+'Previews are rotated to level the eyes. Source pieces keep their original coordinates.'
+ }
+ for(const [k,text] of Object.entries(views)){const b=node('button',text);b.value=k;b.onclick=()=>draw(k);$('tabs').append(b)}
+ draw(mode)
+ const table=node('table',''),head=table.insertRow()
+ for(const x of ['Measurement','Source',...(r.after?['Fit']:[])])head.append(node('th',x))
+ for(const [title,key,unit] of [['Eye spacing','eyeSpan',' px'],['Source tilt','roll','°'],['Nose offset','noseOffset','%'],['Mouth offset','mouthOffset','%'],['Chin offset','chinOffset','%'],['Eye line to chin','chinHeight','%'],['Neck width','neckWidth','%'],['Cheek brightness','cheek',''],['Under-chin brightness','underChin',''],['Shadow drop','shadowDrop','%']]){
+   const tr=table.insertRow();tr.insertCell().textContent=title
+   for(const a of [s,r.after].filter(Boolean)){
+      const td=tr.insertCell();td.textContent=a[key]==null?'—':a[key].toFixed(1)+unit
+      if(a[key]!==s[key])td.className='changed'
+   }
+ }
+ $('metrics').append(table,node('div','Offsets and lengths use eye spacing as 100%. A negative offset is left of center. Brightness runs from 0 to 255. Shadow drop compares the neck below the chin with the cheeks.'))
+ $('metrics').lastChild.className='minor'
+ $('checks').textContent=r.parts?r.visible.toLocaleString('en-US')+' visible pixels checked. '+r.mismatch+' changed on reassembly.':'Measurements only.'
+ $('files').append(link('Landmarks',r.key+'/landmarks.json'),link('Analysis',r.key+'/analysis.json'))
+ if(r.after)$('files').append(link('Fitted PNG',r.key+'/candidate.png'))
+ for(const p of r.parts||[]){
+   const a=link('',r.key+'/'+p.file),img=node('img','')
+   img.src=a.href;img.alt=p.name;img.loading='lazy'
+   a.append(img,node('span',p.name.replace(/([A-Z])/g,' $1')));$('parts').append(a)
+ }
+}
+$('picker').onchange=e=>change(+e.target.value)
+$('prev').onclick=()=>change(index-1);$('next').onclick=()=>change(index+1)
+change(index)
+</script></body></html>

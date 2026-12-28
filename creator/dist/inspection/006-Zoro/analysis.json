@@ -1,0 +1,192 @@
+{
+  "key": "006-Zoro",
+  "name": "Zoro",
+  "source": "Zoro.webp",
+  "sha256": "73ec2c2b9af0189f13bc3c13d16f4d1696ce21bc2b704b1e6d476a6e6aa7b3ba",
+  "width": 850,
+  "height": 520,
+  "mode": "Guided",
+  "flags": [],
+  "stats": {
+    "eyeSpan": 132,
+    "roll": 0,
+    "noseOffset": 0,
+    "mouthOffset": 0.76,
+    "chinOffset": -0.76,
+    "noseHeight": 64.02,
+    "mouthHeight": 86.74,
+    "chinHeight": 142.05,
+    "templeWidth": 196.97,
+    "neckWidth": 144.7,
+    "cheek": 183.35,
+    "cheekP10": 180.42,
+    "cheekP90": 185.99,
+    "leftCheek": 184.21,
+    "rightCheek": 182.28,
+    "underChin": 151.79,
+    "shadowDrop": 17.21,
+    "rows": [
+      {
+        "atPct": 25,
+        "left": 96,
+        "right": 92
+      },
+      {
+        "atPct": 40,
+        "left": 89,
+        "right": 87
+      },
+      {
+        "atPct": 55,
+        "left": 82,
+        "right": 80
+      },
+      {
+        "atPct": 72,
+        "left": 66,
+        "right": 65
+      }
+    ]
+  },
+  "auto": {
+    "eyes": [
+      [
+        346.97265625,
+        303.80859375
+      ],
+      [
+        479.78515625,
+        303.80859375
+      ]
+    ],
+    "signal": {
+      "score": 6.392338741009231,
+      "margin": 1.1274177229536635,
+      "white": 1.0704288907755504
+    },
+    "disagreement": 2.9182851024965197
+  },
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "x": 0,
+      "y": 117,
+      "width": 846,
+      "height": 403,
+      "visible": 3342
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "x": 315,
+      "y": 427,
+      "width": 191,
+      "height": 91,
+      "visible": 9533
+    },
+    {
+      "name": "face",
+      "file": "parts/face.png",
+      "x": 282,
+      "y": 160,
+      "width": 259,
+      "height": 330,
+      "visible": 53641
+    },
+    {
+      "name": "leftEar",
+      "file": "parts/leftEar.png",
+      "x": 235,
+      "y": 297,
+      "width": 66,
+      "height": 101,
+      "visible": 3334
+    },
+    {
+      "name": "rightEar",
+      "file": "parts/rightEar.png",
+      "x": 524,
+      "y": 297,
+      "width": 65,
+      "height": 97,
+      "visible": 3077
+    },
+    {
+      "name": "nose",
+      "file": "parts/nose.png",
+      "x": 387,
+      "y": 306,
+      "width": 49,
+      "height": 92,
+      "visible": 3593
+    },
+    {
+      "name": "mouth",
+      "file": "parts/mouth.png",
+      "x": 356,
+      "y": 403,
+      "width": 114,
+      "height": 40,
+      "visible": 3653
+    },
+    {
+      "name": "leftEye",
+      "file": "parts/leftEye.png",
+      "x": 295,
+      "y": 293,
+      "width": 105,
+      "height": 28,
+      "visible": 2472
+    },
+    {
+      "name": "rightEye",
+      "file": "parts/rightEye.png",
+      "x": 424,
+      "y": 293,
+      "width": 104,
+      "height": 28,
+      "visible": 2455
+    },
+    {
+      "name": "leftBrow",
+      "file": "parts/leftBrow.png",
+      "x": 290,
+      "y": 263,
+      "width": 107,
+      "height": 30,
+      "visible": 2039
+    },
+    {
+      "name": "rightBrow",
+      "file": "parts/rightBrow.png",
+      "x": 424,
+      "y": 259,
+      "width": 113,
+      "height": 34,
+      "visible": 2289
+    },
+    {
+      "name": "hair",
+      "file": "parts/hair.png",
+      "x": 181,
+      "y": 0,
+      "width": 449,
+      "height": 371,
+      "visible": 73417
+    },
+    {
+      "name": "jewelry",
+      "file": "parts/jewelry.png",
+      "x": 522,
+      "y": 371,
+      "width": 43,
+      "height": 89,
+      "visible": 2997
+    }
+  ],
+  "visible": 165842,
+  "mismatch": 0,
+  "status": "Checked",
+  "redraw": true
+}

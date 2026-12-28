@@ -1,0 +1,178 @@
+{
+  "key": "005-Sanji",
+  "name": "Sanji",
+  "source": "Sanji.png",
+  "sha256": "b8227232cbc6ea5e85417f5969b0540ed5557ec09e07ef8d8a9b693a5dcf7015",
+  "width": 1024,
+  "height": 1536,
+  "mode": "Guided",
+  "flags": [
+    "Weak or ambiguous eye pair",
+    "Detected eyes disagree with guides",
+    "Occluded right eye",
+    "Deep cheek shadows"
+  ],
+  "stats": {
+    "eyeSpan": 102.31,
+    "roll": -4.48,
+    "noseOffset": -2.92,
+    "mouthOffset": 0.94,
+    "chinOffset": -0.11,
+    "noseHeight": 49.77,
+    "mouthHeight": 75.56,
+    "chinHeight": 126.46,
+    "templeWidth": 175.93,
+    "neckWidth": 126.08,
+    "cheek": 160.81,
+    "cheekP10": 120.9,
+    "cheekP90": 166.72,
+    "leftCheek": 162.74,
+    "rightCheek": 140.52,
+    "underChin": 111.74,
+    "shadowDrop": 30.51,
+    "rows": [
+      {
+        "atPct": 25,
+        "left": 70,
+        "right": 84
+      },
+      {
+        "atPct": 40,
+        "left": 77,
+        "right": 77
+      },
+      {
+        "atPct": 55,
+        "left": 69,
+        "right": 73
+      },
+      {
+        "atPct": 72,
+        "left": 57,
+        "right": 58
+      }
+    ]
+  },
+  "auto": {
+    "eyes": [
+      [
+        458,
+        222
+      ],
+      [
+        506,
+        222
+      ]
+    ],
+    "signal": {
+      "score": 4.04,
+      "margin": 0.19,
+      "white": 0
+    },
+    "disagreement": 59.84
+  },
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "x": 0,
+      "y": 21,
+      "width": 1014,
+      "height": 1515,
+      "visible": 672616
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "x": 462,
+      "y": 294,
+      "width": 129,
+      "height": 101,
+      "visible": 8261
+    },
+    {
+      "name": "face",
+      "file": "parts/face.png",
+      "x": 420,
+      "y": 109,
+      "width": 184,
+      "height": 237,
+      "visible": 12795
+    },
+    {
+      "name": "leftEar",
+      "file": "parts/leftEar.png",
+      "x": 405,
+      "y": 247,
+      "width": 45,
+      "height": 44,
+      "visible": 845
+    },
+    {
+      "name": "rightEar",
+      "file": "parts/rightEar.png",
+      "x": 595,
+      "y": 203,
+      "width": 39,
+      "height": 73,
+      "visible": 1361
+    },
+    {
+      "name": "nose",
+      "file": "parts/nose.png",
+      "x": 491,
+      "y": 219,
+      "width": 43,
+      "height": 59,
+      "visible": 1822
+    },
+    {
+      "name": "mouth",
+      "file": "parts/mouth.png",
+      "x": 481,
+      "y": 282,
+      "width": 80,
+      "height": 35,
+      "visible": 1964
+    },
+    {
+      "name": "leftEye",
+      "file": "parts/leftEye.png",
+      "x": 430,
+      "y": 205,
+      "width": 68,
+      "height": 31,
+      "visible": 1610
+    },
+    {
+      "name": "leftBrow",
+      "file": "parts/leftBrow.png",
+      "x": 420,
+      "y": 159,
+      "width": 74,
+      "height": 51,
+      "visible": 1905
+    },
+    {
+      "name": "hair",
+      "file": "parts/hair.png",
+      "x": 303,
+      "y": 0,
+      "width": 379,
+      "height": 325,
+      "visible": 62648
+    },
+    {
+      "name": "cigarette",
+      "file": "parts/cigarette.png",
+      "x": 449,
+      "y": 292,
+      "width": 58,
+      "height": 46,
+      "visible": 720
+    }
+  ],
+  "visible": 766547,
+  "mismatch": 0,
+  "status": "Review"
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101820">
+<title>Formwright · Character Creator</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="collection.css">
+<link rel="preload" href="harbor.png" as="image">
+</head>
+<body>
+<header inert>
+ <div class="brand"><img src="mark.svg" alt="" width="42" height="44">Formwright</div>
+ <span class="subtitle">Character Creator</span>
+ <div class="tools">
+  <button data-do="roster" aria-label="Roster" title="Roster"><i data-i="people"></i><span>Roster</span></button>
+  <button class="outline" data-do="export" title="Export" aria-label="Export"><i data-i="export"></i><span>Export</span></button>
+  <button class="primary" data-do="save" aria-label="Save character"><i data-i="save"></i><span>Save<span class="wide"> character</span></span></button>
+ </div>
+</header>
+<main inert>
+ <section class="stage" aria-label="Character preview">
+   <div id="floor"></div>
+   <canvas id="hero" width="1080" height="1280" role="img"></canvas>
+   <div class="stage-tools">
+     <div class="glass undo"><button title="Undo" aria-label="Undo" data-do="undo"><i data-i="undo"></i></button><button title="Redo" aria-label="Redo" data-do="redo"><i data-i="redo"></i></button></div>
+     <button class="glass" id="dice" data-do="random" aria-label="Randomize" title="Randomize appearance"><i data-i="dice"></i><span>Randomize</span></button>
+   </div>
+   <button id="altBadge" class="glass" data-do="toggle" hidden>Return to base</button>
+   <div class="nameplate">
+     <button data-do="identity" id="name" title="Edit character details"><span></span><i data-i="pen"></i></button>
+   </div>
+   <div class="views glass" aria-label="Preview mode">
+      <button data-view="body"><i data-i="body"></i>Full body</button>
+      <button data-view="portrait"><i data-i="portrait"></i>Portrait</button>
+      <button data-view="plain"><i data-i="shirt"></i>Base layers</button>
+   </div>
+ </section>
+ <section class="side" aria-label="Appearance editor">
+   <nav id="tabs" aria-label="Character parts"></nav>
+   <div id="scroll"><div id="panel"></div></div>
+ </section>
+</main>
+<div id="loading" role="status"><img src="mark.svg" alt="" width="42" height="44"><span>Loading the studio…</span><progress value="0" max="13"></progress></div>
+<dialog id="modal" aria-labelledby="modalHeading"><div id="shell"></div></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="app.mjs"></script>
+</body></html>

@@ -1,0 +1,191 @@
+{
+  "key": "001-Carina",
+  "name": "Carina",
+  "source": "Carina.png",
+  "sha256": "ca3dbd345b02df104feecb8ccda77b4f2b9410260775bc283a0ea40462dc9e8c",
+  "width": 1024,
+  "height": 1536,
+  "mode": "Guided",
+  "flags": [],
+  "stats": {
+    "eyeSpan": 121,
+    "roll": -0.47,
+    "noseOffset": 1.63,
+    "mouthOffset": 0.64,
+    "chinOffset": -1.35,
+    "noseHeight": 53.32,
+    "mouthHeight": 73.15,
+    "chinHeight": 112.8,
+    "templeWidth": 174.37,
+    "neckWidth": 85.12,
+    "cheek": 188.37,
+    "cheekP10": 180,
+    "cheekP90": 197.51,
+    "leftCheek": 194.22,
+    "rightCheek": 185.58,
+    "underChin": 142.78,
+    "shadowDrop": 24.2,
+    "rows": [
+      {
+        "atPct": 25,
+        "left": 98,
+        "right": 79
+      },
+      {
+        "atPct": 40,
+        "left": 86,
+        "right": 72
+      },
+      {
+        "atPct": 55,
+        "left": 74,
+        "right": 69
+      },
+      {
+        "atPct": 72,
+        "left": 58,
+        "right": 50
+      }
+    ]
+  },
+  "auto": {
+    "eyes": [
+      [
+        458,
+        262
+      ],
+      [
+        578,
+        262
+      ]
+    ],
+    "signal": {
+      "score": 6.02,
+      "margin": 1.16,
+      "white": 0.9
+    },
+    "disagreement": 4.12
+  },
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "x": 0,
+      "y": 21,
+      "width": 988,
+      "height": 1515,
+      "visible": 597107
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "x": 464,
+      "y": 371,
+      "width": 103,
+      "height": 84,
+      "visible": 7082
+    },
+    {
+      "name": "face",
+      "file": "parts/face.png",
+      "x": 374,
+      "y": 141,
+      "width": 247,
+      "height": 254,
+      "visible": 23270
+    },
+    {
+      "name": "leftEar",
+      "file": "parts/leftEar.png",
+      "x": 371,
+      "y": 269,
+      "width": 58,
+      "height": 63,
+      "visible": 753
+    },
+    {
+      "name": "rightEar",
+      "file": "parts/rightEar.png",
+      "x": 608,
+      "y": 275,
+      "width": 46,
+      "height": 54,
+      "visible": 481
+    },
+    {
+      "name": "nose",
+      "file": "parts/nose.png",
+      "x": 506,
+      "y": 258,
+      "width": 33,
+      "height": 76,
+      "visible": 1948
+    },
+    {
+      "name": "mouth",
+      "file": "parts/mouth.png",
+      "x": 482,
+      "y": 332,
+      "width": 78,
+      "height": 33,
+      "visible": 1856
+    },
+    {
+      "name": "leftEye",
+      "file": "parts/leftEye.png",
+      "x": 421,
+      "y": 244,
+      "width": 80,
+      "height": 40,
+      "visible": 2727
+    },
+    {
+      "name": "rightEye",
+      "file": "parts/rightEye.png",
+      "x": 536,
+      "y": 243,
+      "width": 83,
+      "height": 39,
+      "visible": 2696
+    },
+    {
+      "name": "leftBrow",
+      "file": "parts/leftBrow.png",
+      "x": 415,
+      "y": 218,
+      "width": 83,
+      "height": 27,
+      "visible": 1402
+    },
+    {
+      "name": "rightBrow",
+      "file": "parts/rightBrow.png",
+      "x": 536,
+      "y": 212,
+      "width": 85,
+      "height": 32,
+      "visible": 1683
+    },
+    {
+      "name": "hair",
+      "file": "parts/hair.png",
+      "x": 304,
+      "y": 0,
+      "width": 398,
+      "height": 389,
+      "visible": 76715
+    },
+    {
+      "name": "jewelry",
+      "file": "parts/jewelry.png",
+      "x": 398,
+      "y": 316,
+      "width": 237,
+      "height": 62,
+      "visible": 1709
+    }
+  ],
+  "visible": 719429,
+  "mismatch": 0,
+  "status": "Checked"
+}

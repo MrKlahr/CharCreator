@@ -1,0 +1,191 @@
+{
+  "key": "003-Luffy",
+  "name": "Luffy",
+  "source": "Luffy.png",
+  "sha256": "6537131e2c356b9d2e63b9fe90cb4bd88b629e3489bbefc3ac418d43123f71d5",
+  "width": 1024,
+  "height": 1536,
+  "mode": "Locked",
+  "flags": [],
+  "stats": {
+    "eyeSpan": 105.57,
+    "roll": -5.98,
+    "noseOffset": -1.54,
+    "mouthOffset": 0.4,
+    "chinOffset": -4.28,
+    "noseHeight": 37.46,
+    "mouthHeight": 64.33,
+    "chinHeight": 118.12,
+    "templeWidth": 195.12,
+    "neckWidth": 106.09,
+    "cheek": 173.21,
+    "cheekP10": 164.43,
+    "cheekP90": 177.85,
+    "leftCheek": 176.27,
+    "rightCheek": 167.85,
+    "underChin": 121.44,
+    "shadowDrop": 29.89,
+    "rows": [
+      {
+        "atPct": 25,
+        "left": 88,
+        "right": 96
+      },
+      {
+        "atPct": 40,
+        "left": 84,
+        "right": 88
+      },
+      {
+        "atPct": 55,
+        "left": 79,
+        "right": 78
+      },
+      {
+        "atPct": 72,
+        "left": 72,
+        "right": 64
+      }
+    ]
+  },
+  "auto": {
+    "eyes": [
+      [
+        466,
+        290
+      ],
+      [
+        570,
+        282
+      ]
+    ],
+    "signal": {
+      "score": 7.77,
+      "margin": 2.35,
+      "white": 1.86
+    },
+    "disagreement": 4
+  },
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "x": 0,
+      "y": 17,
+      "width": 1010,
+      "height": 1519,
+      "visible": 566211
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "x": 470,
+      "y": 385,
+      "width": 112,
+      "height": 77,
+      "visible": 6809
+    },
+    {
+      "name": "hat",
+      "file": "parts/hat.png",
+      "x": 204,
+      "y": 0,
+      "width": 593,
+      "height": 394,
+      "visible": 90958
+    },
+    {
+      "name": "face",
+      "file": "parts/face.png",
+      "x": 390,
+      "y": 146,
+      "width": 236,
+      "height": 263,
+      "visible": 20538
+    },
+    {
+      "name": "leftEar",
+      "file": "parts/leftEar.png",
+      "x": 391,
+      "y": 307,
+      "width": 53,
+      "height": 62,
+      "visible": 1851
+    },
+    {
+      "name": "rightEar",
+      "file": "parts/rightEar.png",
+      "x": 605,
+      "y": 287,
+      "width": 46,
+      "height": 68,
+      "visible": 1461
+    },
+    {
+      "name": "nose",
+      "file": "parts/nose.png",
+      "x": 505,
+      "y": 286,
+      "width": 33,
+      "height": 48,
+      "visible": 1099
+    },
+    {
+      "name": "mouth",
+      "file": "parts/mouth.png",
+      "x": 474,
+      "y": 333,
+      "width": 102,
+      "height": 41,
+      "visible": 2875
+    },
+    {
+      "name": "leftEye",
+      "file": "parts/leftEye.png",
+      "x": 430,
+      "y": 273,
+      "width": 68,
+      "height": 50,
+      "visible": 2666
+    },
+    {
+      "name": "rightEye",
+      "file": "parts/rightEye.png",
+      "x": 537,
+      "y": 261,
+      "width": 72,
+      "height": 49,
+      "visible": 2731
+    },
+    {
+      "name": "leftBrow",
+      "file": "parts/leftBrow.png",
+      "x": 424,
+      "y": 244,
+      "width": 70,
+      "height": 36,
+      "visible": 1914
+    },
+    {
+      "name": "rightBrow",
+      "file": "parts/rightBrow.png",
+      "x": 531,
+      "y": 226,
+      "width": 77,
+      "height": 43,
+      "visible": 1954
+    },
+    {
+      "name": "hair",
+      "file": "parts/hair.png",
+      "x": 306,
+      "y": 133,
+      "width": 398,
+      "height": 263,
+      "visible": 32149
+    }
+  ],
+  "visible": 733216,
+  "mismatch": 0,
+  "status": "Reference"
+}

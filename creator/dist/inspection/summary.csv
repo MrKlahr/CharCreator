@@ -1,0 +1,7 @@
+name,mode,status,key,eyeSpan,roll,noseOffset,mouthOffset,chinOffset,chinHeight,neckWidth,cheek,underChin,shadowDrop,mismatch,flags
+"Carina","Guided","Checked","001-Carina","121","-0.47","1.63","0.64","-1.35","112.8","85.12","188.37","142.78","24.2","0",""
+"Koby","Guided","Checked","002-Koby","121.5","-5.19","-0.45","0.07","-3.2","121.61","83.13","167.54","116.03","30.74","0",""
+"Luffy","Locked","Reference","003-Luffy","105.57","-5.98","-1.54","0.4","-4.28","118.12","106.09","173.21","121.44","29.89","0",""
+"Nami","Guided","Checked","004-Nami","133","0","0.38","1.13","1.13","124.81","95.49","188.14","170.78","9.23","0",""
+"Sanji","Guided","Review","005-Sanji","102.31","-4.48","-2.92","0.94","-0.11","126.46","126.08","160.81","111.74","30.51","0","Weak or ambiguous eye pair,Detected eyes disagree with guides,Occluded right eye,Deep cheek shadows"
+"Zoro","Guided","Checked","006-Zoro","132","0","0","0.76","-0.76","142.05","144.7","183.35","151.79","17.21","0",""

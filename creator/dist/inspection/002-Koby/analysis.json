@@ -1,0 +1,191 @@
+{
+  "key": "002-Koby",
+  "name": "Koby",
+  "source": "Koby.png",
+  "sha256": "32fc8a1157097b2b050bb5896778688eef79e42f52ce4b26724d3775cfc2dc66",
+  "width": 1024,
+  "height": 1536,
+  "mode": "Guided",
+  "flags": [],
+  "stats": {
+    "eyeSpan": 121.5,
+    "roll": -5.19,
+    "noseOffset": -0.45,
+    "mouthOffset": 0.07,
+    "chinOffset": -3.2,
+    "noseHeight": 45.83,
+    "mouthHeight": 76.45,
+    "chinHeight": 121.61,
+    "templeWidth": 203.29,
+    "neckWidth": 83.13,
+    "cheek": 167.54,
+    "cheekP10": 151.04,
+    "cheekP90": 170.61,
+    "leftCheek": 166.68,
+    "rightCheek": 168.61,
+    "underChin": 116.03,
+    "shadowDrop": 30.74,
+    "rows": [
+      {
+        "atPct": 25,
+        "left": 96,
+        "right": 95
+      },
+      {
+        "atPct": 40,
+        "left": 89,
+        "right": 90
+      },
+      {
+        "atPct": 55,
+        "left": 82,
+        "right": 85
+      },
+      {
+        "atPct": 72,
+        "left": 69,
+        "right": 73
+      }
+    ]
+  },
+  "auto": {
+    "eyes": [
+      [
+        446,
+        338
+      ],
+      [
+        570,
+        326
+      ]
+    ],
+    "signal": {
+      "score": 5.44,
+      "margin": 1.43,
+      "white": 1.45
+    },
+    "disagreement": 6
+  },
+  "parts": [
+    {
+      "name": "body",
+      "file": "parts/body.png",
+      "x": 0,
+      "y": 87,
+      "width": 1000,
+      "height": 1449,
+      "visible": 458699
+    },
+    {
+      "name": "neck",
+      "file": "parts/neck.png",
+      "x": 476,
+      "y": 463,
+      "width": 101,
+      "height": 63,
+      "visible": 4742
+    },
+    {
+      "name": "face",
+      "file": "parts/face.png",
+      "x": 380,
+      "y": 177,
+      "width": 263,
+      "height": 309,
+      "visible": 32625
+    },
+    {
+      "name": "leftEar",
+      "file": "parts/leftEar.png",
+      "x": 355,
+      "y": 357,
+      "width": 65,
+      "height": 78,
+      "visible": 2573
+    },
+    {
+      "name": "rightEar",
+      "file": "parts/rightEar.png",
+      "x": 621,
+      "y": 327,
+      "width": 55,
+      "height": 87,
+      "visible": 3260
+    },
+    {
+      "name": "nose",
+      "file": "parts/nose.png",
+      "x": 491,
+      "y": 346,
+      "width": 44,
+      "height": 60,
+      "visible": 1908
+    },
+    {
+      "name": "mouth",
+      "file": "parts/mouth.png",
+      "x": 476,
+      "y": 416,
+      "width": 84,
+      "height": 38,
+      "visible": 2440
+    },
+    {
+      "name": "leftEye",
+      "file": "parts/leftEye.png",
+      "x": 402,
+      "y": 326,
+      "width": 82,
+      "height": 55,
+      "visible": 3531
+    },
+    {
+      "name": "rightEye",
+      "file": "parts/rightEye.png",
+      "x": 531,
+      "y": 314,
+      "width": 84,
+      "height": 52,
+      "visible": 3430
+    },
+    {
+      "name": "leftBrow",
+      "file": "parts/leftBrow.png",
+      "x": 394,
+      "y": 272,
+      "width": 91,
+      "height": 60,
+      "visible": 3576
+    },
+    {
+      "name": "rightBrow",
+      "file": "parts/rightBrow.png",
+      "x": 515,
+      "y": 261,
+      "width": 103,
+      "height": 60,
+      "visible": 3807
+    },
+    {
+      "name": "hair",
+      "file": "parts/hair.png",
+      "x": 271,
+      "y": 49,
+      "width": 471,
+      "height": 435,
+      "visible": 72505
+    },
+    {
+      "name": "glasses",
+      "file": "parts/glasses.png",
+      "x": 380,
+      "y": 289,
+      "width": 267,
+      "height": 108,
+      "visible": 6075
+    }
+  ],
+  "visible": 599171,
+  "mismatch": 0,
+  "status": "Checked"
+}
