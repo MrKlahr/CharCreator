@@ -80,3 +80,22 @@ Start with the unmodified Trial 18 archive. Restore older dependencies if its in
 - Save the frozen code revision, source and model digests, environment, exact body sheets, edit maps, per-character CSV and review HTML in a private checkpoint. A repeatable replay depends on the cached model outputs and generated sheets.
 
 The repo’s older [Trial 15 instructions](../pipeline/baseline/README.md) document how the training bodies were made. Cached original-group predictions cannot be reused for new identities. The fresh group still needs its own neutral images, model passes and study bodies before its results can be reported.
+
+## Recover neutral sources and review portraits
+
+The optional source pass works without the lost replay workspace. It does not replace the Trial 18 archive. It reads private ZIPs directly, takes only neutral.png and never extracts archive paths, runs archive code or changes the studio. Use Python 3.11 or newer and the repository's pinned Sharp dependency.
+
+~~~sh
+python3 trial19/test_intake.py
+node trial19/portraits.test.cjs
+python3 trial19/intake.py original /private/archives trial19/private/original/source
+node trial19/portraits.cjs trial19/private/original/source trial19/out/portrait-study
+~~~
+
+Use a new output directory each time. Original ZIP names may repeat. The neutral image digest determines the original key, even when the file is in a subfolder. A missing, ambiguous or oversized neutral stops completion. Read intake.json for all missing keys and rejected archives. The fresh pass is separate. Use `python3 trial19/intake.py fresh /private/zips trial19/private/fresh/source` with the exact NPCs and Characters subfolders. It checks each selected ZIP digest, size, group and name before accepting its separate PNG digest. Repeats of the old neutrals or within the new group block completion.
+
+Open portraits.html locally. The private page embeds resized WebP previews of the original neutrals. Nothing is uploaded. Search or filter by prior decision and compare framing with the whole source. Zoom and position sliders affect only the current preview. Reset restores the measured frame. Save adjustments exports a private JSON file with the changed source-space centres and square side lengths, keyed by identity and neutral digest. No changes are automatically promoted or used to tune the fresh group. Save PNG exports a study from the preview at 600 × 600, never a production master. Export is disabled on prior body and cut holds. The original, full-resolution PNGs stay in the private inputs directory. frames.json keeps the proposed source coordinates and original hashes.
+
+Choose **Load adjustments** to resume from that JSON file. The workshop checks the group, source hashes and slider ranges before restoring any changes. A different edit to the same portrait blocks the import. Save your work and reopen the HTML file to load the other version separately. Loading never changes a prior decision.
+
+The square crop protects the head, chin and overlapping high-confidence hats, hair and beards. If registration is missing or uncertain, show the full image and leave framing to the reviewer. No changes are made to pixels in the original, inherited masks or previous decisions. Source framing is independent of head separation, body fitting, outfit recovery and visual approval. Never apply original-group detections to fresh sources.
