@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Creator Review · Trial 25</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e31;--bg:#f4f3ed;--line:#cbd2c8;--green:#006554;--red:#913b20;--accent:#edaa75;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
+body,figure,h1,h2,p{margin:0;overflow-wrap:anywhere}
+header{background:#102e32;color:#fff9ef}
+main,header>div{max-width:1440px;margin:auto;padding:16px clamp(12px,3vw,44px)}
+header>div,nav,.line,.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header>div,nav,.line{justify-content:space-between}
+.brand{font:bold min(1.7rem,12vw) Georgia,serif;letter-spacing:-.03em}
+.brand b,.trial{color:var(--accent)}
+.trial,.tag,figcaption{font:bold .76rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.095em}
+.tag{color:var(--red)}
+h1,h2{font:normal clamp(1.8rem,3vw,2.5rem)/1.12 Georgia,serif;letter-spacing:-.036em}
+h2{font-size:1.55rem}
+button,select{min-width:0;max-width:100%;min-height:44px;cursor:pointer;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:600 .94rem/1.32 system-ui;padding:9px 13px;overflow-wrap:anywhere}
+button:hover,select:hover{border-color:var(--green)}
+[aria-pressed=true],.solid{background:var(--ink);color:white}
+button:disabled{opacity:.55;cursor:auto}
+:focus-visible{outline:3px solid #d26229;outline-offset:3px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#stats section{background:white;padding:13px 15px}
+#stats b{font:normal 1.65rem Georgia,serif;display:block;margin-bottom:4px}
+#stats span,.hint,.small{color:#425a57;font-size:.88rem}
+nav{margin:16px 0}
+#select{flex:1}
+#filter{width:min(24%,310px)}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(12px,1.5vw,24px);min-width:0}
+#stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,24%);gap:14px;align-items:start}
+#pictures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#pictures figure:first-child{grid-column:span 2}
+#pictures.full{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pictures.full figure:first-child{grid-column:auto}
+figure{min-width:0}
+.board{background-color:#e4e6df;background-image:linear-gradient(45deg,#dce1db 25%,transparent 25%,transparent 75%,#dce1db 75%),linear-gradient(45deg,#dce1db 25%,transparent 25%,transparent 75%,#dce1db 75%);background-size:22px 22px;background-position:0 0,11px 11px;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;margin:auto}
+#pictures:not(.full) #src{max-width:315px}
+figcaption{padding:7px 0 5px;color:#405754}
+#pictures:not(.full) figure:first-child .board{background:#eeefe9}
+#pictures:not(.full) figure:first-child{display:none}
+#pictures.source:not(.full) figure:first-child{display:block}
+#pictures .ref{color:var(--green)}
+#mode{margin:12px 0}
+#mode button{flex:auto}
+#legend{margin-bottom:10px}
+#legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 7px}
+#legend i:first-child{margin-left:0}
+#tally{padding:12px;background:#eff3ef;border-radius:8px}
+#bodyInfo{border-collapse:collapse;width:100%;margin:10px 0}
+#bodyInfo td,#bodyInfo th{padding:7px 0;border-bottom:1px solid #e1e6e1;text-align:left;font-weight:500;overflow-wrap:anywhere}
+#bodyInfo td{text-align:right;font-weight:650}
+#note{margin:12px 0}
+aside .tag{margin-bottom:7px}
+aside .controls button{flex:1;padding:8px}
+aside label{display:grid;gap:6px;margin-top:12px;font-weight:600;min-width:0}
+aside hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+#save{margin:13px 0 5px;width:100%}
+details.card,#index{margin-top:16px}
+summary{font-weight:bold;cursor:pointer;min-height:44px;align-content:center}
+details p{margin:12px 0}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px;margin-top:12px}
+#tiles button{display:grid;gap:5px;text-align:left;padding:8px;align-content:start}
+#tiles [aria-current=true]{outline:2px solid var(--green)}
+#tiles img{background:#eceee6;width:100%;height:145px;object-fit:contain;border-radius:5px}
+#tiles span{font-size:.77rem;font-weight:500;color:#3e5754}
+#tiles .alert,#issues{color:var(--red)}
+[hidden]{display:none!important}
+#sheet{padding:28px}
+#sheet p{margin:8px 0 14px}
+#rows{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+#rows section{background:white;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+#rows canvas{background:#e5e9e3}
+#rows span{display:block;padding:5px 8px;font-size:.85rem}
+@media(max-width:950px){#stage{grid-template-columns:1fr}#filter{width:26%}#stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:645px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#filter,#select{width:100%;grid-column:span 2}#stats section{padding:10px}#stats b{font-size:1.3rem}#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#pictures.full{grid-template-columns:repeat(2,minmax(0,1fr))}#pictures.full figure:first-child{display:none}#pictures.full.source figure:first-child{display:block;grid-column:span 2}#src{max-width:180px}#pictures{gap:6px}figcaption{font-size:.7rem;letter-spacing:.03em}#mode button,.controls button{padding:8px}#top .controls{width:100%}#top button{flex:auto}}
+
+#stage{grid-template-columns:minmax(0,1fr) minmax(355px,29%)}
+header .trial{display:block;font-size:.7rem;letter-spacing:.13em}
+header .line{gap:16px}
+#progress{width:128px;height:7px;accent-color:#e9a771;display:block;margin-top:3px}
+#done{font-size:.88rem}
+#skip{background:#ffcfac;color:#172e31;border:none}
+#inputs{border:none;margin:0;padding:0;min-width:0}
+#inputs h2{margin-bottom:5px}
+#inputs small{font-size:.78rem}
+#inputs .rating{margin:12px 0}
+#inputs label{margin:8px 0}
+#inputs textarea{font:inherit;width:100%;border:1px solid #acbbb3;border-radius:8px;resize:vertical;min-height:110px;padding:10px;background:#fcfcf8;color:var(--ink)}
+#inputs .line span{font-size:.9rem}
+#inputs .buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+.buttons button{padding:7px 3px}
+.buttons button.on{background:#b4e2d3;border-color:#94cbb9;color:#103a33}
+.buttons button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#status{margin-top:5px;color:var(--green);font-weight:550}
+#status.alert{color:#923500}
+#privacy{font-size:.8rem;margin-top:4px}
+#length{color:#51665e;font-weight:400}
+#tiles small{font-weight:500;color:#68756f}
+#tiles .rated small{color:var(--green);font-weight:bold}
+#rationale{padding:12px 0 0;margin-top:15px;border-top:1px solid var(--line)}
+#note{line-height:1.55}
+#tools button{width:auto;margin:7px 0 0}
+#frameBox{margin-top:5px}
+#rationale .tag{font-size:.8rem}
+#stats section{padding:10px 15px}
+#stats b{font-size:1.44rem}
+#pictures.full:not(.source) figure:first-child{display:none}
+#pictures.full:not(.source){grid-template-columns:repeat(2,minmax(0,1fr))}
+.full:not(.source) canvas{max-width:305px}
+@media(max-width:980px){#stage{grid-template-columns:1fr}}
+@media(max-width:645px){
+ header .line{width:100%;gap:6px}#progress{width:114px}
+ #stats section{padding:7px 10px}#stats b{font-size:1.15rem}
+ #stats span{font-size:.78rem}
+ #inputs textarea{font-size:max(16px,1rem)}
+ #stage aside{padding:12px}
+ #mode button{min-width:40%}
+ .brand{font-size:min(1.7rem,11vw)}
+}
+</style>
+<body>
+<header><div><div><span class="brand"><b>✳</b> Creator Review</span><span class="trial">Formwright &nbsp; / &nbsp; Trial 25</span></div>
+<div class="line"><div><span id="done">0 of 50 rated</span><progress id="progress" value="0" max="50" aria-label="Rated portraits"></progress></div><button id="skip">Next unrated →</button></div></div></header>
+<main>
+<div id="switcher" class="controls" hidden><button id="openParts">Full portrait &amp; assets</button><button id="openHair">Hair comparison</button></div>
+<div id="stats"></div>
+<nav aria-label="Portrait selection">
+<select id="filter" aria-label="Filter results"></select><select id="select" aria-label="Select portrait"></select>
+<button id="previous">← Previous</button><button id="next">Next →</button></nav>
+<section id="stage">
+<div class="card">
+<div class="line" id="top"><div><p id="label" class="tag"></p><h1 id="name"></h1></div>
+<div id="hairTools" class="controls"><button id="original">Source</button><button id="size">Full body</button></div></div>
+<!--PARTS-->
+<div id="comparison">
+<div id="pictures">
+<figure><div class="board"><canvas id="src" aria-label="Source image"></canvas></div><figcaption>Original</figcaption></figure>
+<figure><div class="board"><canvas id="before" aria-label="Earlier mask"></canvas></div><figcaption id="old"></figcaption></figure>
+<figure><div class="board"><canvas id="after" aria-label="New mask"></canvas></div><figcaption class="ref" id="new"></figcaption></figure>
+</div>
+<div id="mode" class="controls"><button data-mode="mask">Highlight</button><button data-mode="errors">Compare to trace</button><button data-mode="hair">Hair only</button><button data-mode="base">Remainder</button></div>
+<p class="hint" id="legend"></p>
+<div id="tally"></div></div>
+<div id="rationale"><p class="tag">Codex review &nbsp; / &nbsp; Trial 25</p><p id="note"></p></div>
+<p class="tag">Body selection</p>
+<table id="bodyInfo"><tbody><tr><th>Reference</th><td id="truth"></td></tr><tr><th>Trial 24</th><td id="choiceA"></td></tr><tr><th>Trial 25</th><td id="choiceB"></td></tr></tbody></table>
+<p id="issues" class="small"></p>
+</div>
+<aside class="card">
+<fieldset id="inputs" disabled>
+<p class="tag">Your review &nbsp; / &nbsp; Trial 25</p>
+<h2>How does it look?</h2>
+<p class="hint" id="rateGuide">Rate both from 1 to 5. Tap the same score to clear it.</p>
+<div id="partRatings" hidden></div>
+<div class="rating">
+<div class="line"><b>Hair mask</b><span>Codex &nbsp;<b id="hairScore"></b></span></div>
+<div class="buttons" role="group" aria-label="Your hair rating" id="hairButtons"></div></div>
+<div class="rating">
+<div class="line"><b>Body decision</b><span>Codex &nbsp;<b id="bodyScore"></b></span></div>
+<div class="buttons" role="group" aria-label="Your body rating" id="bodyButtons"></div></div>
+<p class="hint">1 · Redo &nbsp; 3 · Needs work &nbsp; 5 · Looks right</p>
+<label for="noteText"><span class="line"><b>Description or notes</b><small id="length"></small></span></label>
+<textarea id="noteText" maxlength="4000" rows="4" placeholder="What should change or stay? Describe the character or point out a detail."></textarea>
+<details id="frameBox"><summary>Change frame or mask</summary>
+<label>Preferred frame<select id="frame"><option value="">No change</option><option value="hold">Hold</option><option value="standard">Standard</option><option value="broad">Broad</option><option value="compact">Compact</option></select></label>
+<label>Hair mask<select id="pick"><option value="">No change</option><option value="before">Use Trial 24</option><option value="after">Use Trial 25</option><option value="clear">Clear mask</option><option value="hold">Needs repair</option></select></label>
+</details>
+<div class="controls" id="tools"><button id="save" class="solid">Export reviews ↓</button><button id="load" hidden>Open file</button><input id="file" type="file" accept=".json" hidden></div></fieldset>
+<p class="hint" id="status" role="status"></p><button id="retry" hidden>Retry</button><p class="hint" id="privacy"></p>
+</aside>
+</section>
+<details class="card"><summary>Reading the comparison</summary>
+<p>Trial 25 and the frozen Trial 24 cutter both saw the same 25 characters and 25 NPCs. Neither saw the reference outlines. The head crop shows the top of each picture. Use Full body to see everything, including long hair, tails and any clothing the mask picked up. Source shows the unmarked portrait.</p>
+<p>The reference is a visual judgment from one reviewer. Scalp hair excludes hats, accessories, facial hair, feathers and fur. The area score combines correct inclusions, missed hair and unwanted pixels on a 256 × 384 grid. Pixels near the rough outline are left out. A score of 100% still needs an edge check. The non-hair count includes any nonempty mask on a reference with no visible scalp hair.</p>
+<p>Body matches count only suggested frames. A hold sends a portrait for manual review. Special covers animals and unusual bodies. Each group filter reflects a visual label, and groups may overlap. The summary describes the full sample.</p>
+<p>The Codex ratings are visual assessments, separate from the area score. A correctly empty hair layer or a justified hold for unusual anatomy can earn 5. For body decisions, rate the suggested frame family or the choice to hold it. No fitted model is shown. Both ratings count toward progress. Notes are optional and can be saved on their own.</p>
+<p>The private app saves your feedback on this Codespace. A downloaded copy uses local export and import. The scores and notes do not change game data or train a model automatically.</p>
+</details>
+<div class="card" id="index"><div class="line"><h2>Portrait index</h2><span id="count" class="hint"></span></div><div id="tiles"></div></div>
+</main>
+<section hidden id="sheet"><p class="tag">Formwright &nbsp; / &nbsp; Trial 25 &nbsp; / &nbsp; Private study</p><h1>Hair masks and body choices</h1><p id="caption"></p><div id="rows"></div></section>
+<script>
+'use strict'
+const {rows,summary,expressions}=/*DATA*/null
+const $=id=>document.getElementById(id)
+const labels={standard:'Standard',broad:'Broad',compact:'Compact',special:'Special',hold:'Held'}
+const pct=n=>Math.round(n*100)+'%'
+const fmt=r=>r.matched+' / '+r.picked
+const score=({hit,miss,leak})=>2*hit/(2*hit+miss+leak||1)
+const rating=t=>t.score.hit+t.score.miss?pct(score(t.score)):t.pixels?'Extra cut':'Empty'
+const {before:a,after:b}=summary.all
+for(const [v,k] of [[pct(a.f1)+' → '+pct(b.f1),'Hair area F1'],[a.falseCuts+' → '+b.falseCuts,'False cuts on '+b.empty+' hairless references'],[fmt(b),'New frame picks matched'],[b.n-b.picked+' / '+b.n,'Frames held for review']]){
+ const s=document.createElement('section'),n=document.createElement('b'),t=document.createElement('span')
+ n.textContent=v;t.textContent=k;s.append(n,t);$('stats').append(s)
+}
+const edits=rows.map(({id,sha256})=>({trial:25,id,sha256,frame:'',pick:'',hair:0,body:0,surface:0,clothes:0,face:0,note:'',version:0}))
+/*PARTS*/
+/*FEEDBACK*/
+const filters=[
+ ['All portraits',()=>true],['Headwear',r=>r.tags.includes('hat')],['Fur or feathers',r=>r.tags.includes('fur')],
+ ['Shoulder trim',r=>r.tags.includes('trim')],['Unusual anatomy',r=>r.tags.includes('tail')],
+ ['Held frames',r=>!r.after.body||r.after.body==='hold'],['Frame conflicts',r=>r.after.body!=='hold'&&r.reference!==r.after.body],
+ ['False hair cuts',r=>!r.visible&&r.after.pixels],['No cut despite hair',r=>r.visible&&!r.after.pixels],
+ ['Characters',r=>r.kind==='Characters'],['NPCs',r=>r.kind==='NPCs'],
+ ['Unrated',(r,i)=>!reviewed(edits[i])],['Fully rated',(r,i)=>reviewed(edits[i])],
+ ['Different ratings',(r,i)=>differs(r,edits[i])],['My notes',(r,i)=>!!edits[i].note.trim()]]
+for(const [i,[name,select]] of filters.entries()){
+ const n=rows.filter(select).length
+ if(n||i>=11)$('filter').add(new Option(name+' ('+n+')',i))
+}
+
+const canvas=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
+const image=async src=>{const pic=new Image();pic.src=src;await pic.decode();return pic}
+const temp=canvas(1024,1536),c=temp.getContext('2d',{willReadFrequently:true})
+async function load(r){
+ const [pic,map,proof]=await Promise.all([image(r.src),image(r.map),loadParts(r)])
+ c.clearRect(0,0,1024,1536);c.drawImage(map,0,0)
+ const masks=c.getImageData(0,0,1024,1536).data
+ c.clearRect(0,0,1024,1536);c.drawImage(pic,0,0,1024,1536)
+ const rgba=c.getImageData(0,0,1024,1536).data
+ return {pic,masks,rgba,proof}
+}
+function paint(img,channel,mode){
+ const data=new ImageData(new Uint8ClampedArray(img.rgba),1024,1536)
+ const p=data.data,m=img.masks
+ const green=[4,221,176],pink=[208,64,143],orange=[255,129,20]
+ for(let i=0;i<p.length;i+=4){
+  const on=m[i+channel]>127,truth=m[i+2]
+  if(mode==='hair'||mode==='base'){
+    if(on!==(mode==='hair'))p[i+3]=0
+    continue
+  }
+  let color=on?green:null
+  if(mode==='errors')color=truth===128?null:truth>128?on?green:pink:on?orange:null
+  if(color)for(let k=0;k<3;k++)p[i+k]=.27*p[i+k]+.73*color[k]
+ }
+ c.putImageData(data,0,0)
+ return temp
+}
+let pos=0,mode='mask',full=false,original=false,current=null,version=0,items=[]
+function draw(){
+ if(!current)return
+ const h=full?1536:770
+ $('pictures').classList.toggle('full',full)
+ $('pictures').classList.toggle('source',original)
+ for(const [i,id] of ['before','after','src'].entries()){
+  const a=$(id);a.width=1024;a.height=h
+  a.getContext('2d').drawImage(i===2?current.pic:paint(current,i,mode),0,0,1024,1536)
+ }
+ for(const button of document.querySelectorAll('[data-mode]'))button.setAttribute('aria-pressed',mode===button.dataset.mode)
+ $('size').setAttribute('aria-pressed',full);$('original').setAttribute('aria-pressed',original)
+ $('legend').innerHTML=({mask:'<i style="background:#04ddb0"></i>Selected hair in both trials',errors:'<i style="background:#04ddb0"></i>Match <i style="background:#d0408f"></i>Missed hair <i style="background:#ff8114"></i>Unwanted · Uncertain edges omitted',hair:'The checkerboard shows transparency.',base:'Removing hair leaves holes in the source artwork.'})[mode]
+}
+async function show(i){
+ const ticket=++version
+ pos=i;current=null;$('parts').style.visibility='hidden'
+ const r=rows[i]
+ $('pictures').style.visibility='hidden'
+ $('pictures').dataset.id=''
+ $('label').textContent=r.kind+' / '+r.id+' of '+rows.length
+ $('name').textContent=r.name
+ $('select').value=i
+ $('old').textContent='Trial 24 · '+rating(r.before)
+ $('new').textContent='Trial 25 · '+rating(r.after)
+ $('truth').textContent=labels[r.reference];$('choiceA').textContent=labels[r.before.body];$('choiceB').textContent=labels[r.after.body]
+ $('issues').textContent=[...r.after.notes,r.after.reason].filter(Boolean).join(' · ')||'Starting frame only. Check the fit before use.'
+ $('note').textContent=r.note||''
+ showScores()
+ const x=r.after.score
+ $('tally').textContent=r.visible?'Trial 25 · '+x.hit.toLocaleString('en')+' matched, '+x.miss.toLocaleString('en')+' missed and '+x.leak.toLocaleString('en')+' unwanted grid pixels.':r.after.pixels?'Unexpected hair cut. The reference has no visible scalp hair.':'Empty cut matches the reference.'
+ for(const el of $('tiles').children)el.setAttribute('aria-current',Number(el.value)===i)
+ const data=await load(r)
+ if(ticket!==version)return
+ current=data;draw();drawParts()
+ $('pictures').style.visibility='';$('pictures').dataset.id=r.id
+}
+function refresh(){
+ const select=filters[+$('filter').value][1]
+ items=rows.map((r,i)=>i).filter(i=>select(rows[i],i))
+ $('select').replaceChildren();$('tiles').replaceChildren()
+ $('count').textContent=items.length+' of '+rows.length
+ for(const i of items){
+  const r=rows[i],button=document.createElement('button'),pic=new Image(),note=document.createElement('span')
+  $('select').add(new Option(r.id+' · '+r.name,i))
+  pic.alt='';pic.loading='lazy';pic.src=r.src
+  note.textContent=labels[r.after.body]+' · '+rating(r.after)
+  if(r.after.body!==r.reference||!r.visible&&r.after.pixels)note.className='alert'
+  button.append(pic,r.id+' '+r.name,note,document.createElement('small'));button.value=i
+  button.onclick=()=>{show(i);$('select').focus();scrollTo(0,0)}
+  $('tiles').append(button)
+ }
+ if(!items.length){$('filter').value='0';return refresh()}
+ $('next').disabled=$('previous').disabled=items.length<2
+ show(items.includes(pos)?pos:items[0])
+}
+$('filter').onchange=refresh
+$('select').onchange=()=>show(+$('select').value)
+for(const [id,n] of [['previous',-1],['next',1]])$(id).onclick=()=>show(items[(items.indexOf(pos)+n+items.length)%items.length])
+$('original').onclick=()=>{original=!original;draw()}
+$('size').onclick=()=>{full=!full;draw()}
+for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>{mode=el.dataset.mode;draw()}
+async function sheet(){
+ document.querySelector('main').hidden=document.querySelector('header').hidden=true
+ $('sheet').hidden=false
+ $('caption').textContent='Trial 24 on the left, Trial 25 on the right. Mint shows each hair mask. Labels show the new frame pick followed by the visual reference.'
+ for(const r of rows){
+  const box=document.createElement('section'),a=canvas(540,250),ctx=a.getContext('2d'),text=document.createElement('span')
+  const data=await load(r)
+  for(let k=0;k<2;k++)ctx.drawImage(paint(data,k,'mask'),270*k,0,270,405)
+  text.textContent=r.id+' · '+labels[r.after.body]+' / '+labels[r.reference]
+  box.append(a,text);$('rows').append(box)
+ }
+ $('sheet').dataset.done='yes'
+}
+if(location.hash==='#sheet')sheet();else{initParts();refresh();installFeedback()}
+</script>
+</body></html>
