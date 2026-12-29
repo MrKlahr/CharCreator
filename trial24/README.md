@@ -40,3 +40,33 @@ For retraining use a fresh directory, copy in **dev**, **dev.json** and **guides
 - The comparator combines the released cutter's hair and two side-lock regions using the same grid and source-pixel projection. Point F1 is twice the correctly selected hair count divided by twice that count plus misses and false inclusions. These targeted probes do not measure boundary quality, complete hair coverage or how much manual repair is required. The reviewer is a single observer. Neither vote shares nor point scores establish readiness for unsupervised roster creation.
 
 Read **results/report.json** for individual decisions, hashes and point outcomes. Keep source material, fitted data, browser downloads and reports private.
+
+## Trial 24 findings
+
+The final sample contains 25 NPCs and 25 characters. The first draw contained a character from a separate legacy wardrobe list missed by the catalog filter. This was discovered after the first scoring run. Slot 38 was replaced with the first preselected character reserve, schedule position 52. Its visual reference was recorded before running the frozen model on it. The original 50 yielded 21 matches in 26 frame proposals, 24 holds and a hair point F1 of 78.7%. The kit preserves that original receipt, manifests, marks, source 38 and reports in **initial**. The other 49 reports and layer hashes agreed exactly on replay. The rules, model and training data did not change.
+
+| Visual reference | Standard pick | Broad pick | Compact pick | Held |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | 14 | 2 | 0 | 5 |
+| Broad | 0 | 4 | 0 | 7 |
+| Compact | 1 | 0 | 2 | 2 |
+| Special | 2 | 0 | 0 | 11 |
+
+Of 25 proposed frames, 20 matched the visual assessment. Agreement was 13 of 14 proposals for characters and 7 of 11 for NPCs. Both special bodies that received a standard proposal have tails. Inspect the lower body before fitting.
+
+| Cutter | Hair points selected out of 74 | Other points included out of 100 | Point F1 |
+| --- | ---: | ---: | ---: |
+| Existing | 40 | 30 | 55.6% |
+| Trial 24 | 48 | 1 | 78.0% |
+
+These scores miss visible mistakes away from the marked points. For example, portrait 18 passes the four probes but includes gold shoulder trim. The new cutter created 42 nonempty masks, including 9 of 13 portraits without visible scalp hair. Four subjects with visible hair had an empty cut. All 50 pairs rejoined exactly. No result is approved for the full roster.
+
+**visual.json** contains the post-run review notes bound to each source checksum. The page starts with the first matching frame whose nonempty hair cut passes all marked points. Every result remains in the index. Use **Unexpected hair cuts** to inspect false masks and **Clear mask** to remove them.
+
+A separate, optional first round of corrections in **reviewed.json** applies the visual body choices to 19 rows, holds special bodies and clears nine unexpected masks. It affects 27 distinct portraits. The file does not repaint incomplete hair. To inspect those choices separately from your own edits, use a fresh destination.
+
+```sh
+node trial24/correct.cjs . results reviewed.json first-review
+```
+
+All three outputs remain separate. The automatic report is the measurement. The visual notes describe where to check the artwork. The corrections are a starting point for manual work. For a future trial, check headgear, feather and fur exclusion across the full mask and test unusual lower bodies before scaling up.

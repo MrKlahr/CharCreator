@@ -7,8 +7,8 @@
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172e2c;--paper:#f9f8f2;--line:#cbd2c8;--rust:#994220;--focus:#bc4f29;color:var(--ink);font:16px/1.45 system-ui,sans-serif;background:#eaece5}
-body,h1,h2,p,figure{margin:0}button,select,input{font:inherit;color:inherit;min-width:0}
-button,select{background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 13px;min-height:44px;font-weight:600}
+body,h1,h2,p,figure{margin:0;overflow-wrap:anywhere}button,select,input{font:inherit;color:inherit;min-width:0}
+button,select{overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 13px;min-height:44px;font-weight:600}
 button:hover,select:hover{border-color:var(--ink)}
 button[aria-pressed=true],button.dark{color:white;background:var(--ink);border-color:var(--ink)}
 button[disabled]{opacity:.5;cursor:default}
@@ -17,8 +17,8 @@ header{background:var(--ink);color:#faf8ea}
 header>div,main{max-width:1480px;margin:auto;padding:16px clamp(12px,3vw,44px)}
 header>div,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header>div,nav{justify-content:space-between}
-.brand{font: bold 1.65rem Georgia,serif;letter-spacing:-.035em}
-.brand b{color:#f5ad79;font-size:1.55rem;margin-right:8px}
+.brand{overflow-wrap:anywhere;font: bold min(1.65rem,12vw) Georgia,serif;letter-spacing:-.035em}
+.brand b{color:#f5ad79;font-size:.95em;margin-right:8px}
 .tag,figcaption,.eyebrow{font:bold .73rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.115em}
 header .tag{color:#f5c69c}
 h1,h2{font:normal clamp(1.7rem,3vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
@@ -76,7 +76,7 @@ input[type=range]{accent-color:var(--ink);min-height:44px;min-width:80px;flex:1}
 <main>
 <div class="stats" id="stats"></div>
 <nav aria-label="Review selection">
-<select id="filter" aria-label="Filter results"><option value="all">All portraits</option><option value="hold">Body held</option><option value="conflict">Frame disagreements</option><option value="leak">Hair on other features</option><option value="miss">Missed strands</option><option value="npc">NPCs</option><option value="char">Characters</option></select>
+<select id="filter" aria-label="Filter results"><option value="all">All portraits</option><option value="hold">Body held</option><option value="conflict">Frame disagreements</option><option value="extra">Unexpected hair cuts</option><option value="leak">Other points included</option><option value="miss">Missed strands</option><option value="npc">NPCs</option><option value="char">Characters</option></select>
 <select id="pick" aria-label="Choose a portrait"></select>
 <button id="prev" aria-label="Previous portrait">← Previous</button><button id="next" aria-label="Next portrait">Next →</button>
 </nav>
@@ -93,7 +93,7 @@ input[type=range]{accent-color:var(--ink);min-height:44px;min-width:80px;flex:1}
 <details id="brush">
 <summary>Correct the hair mask</summary>
 <p class="hint">Paint on the right picture. Use the arrow keys to position the brush and Space to stamp. Your changes stay in this tab. The measured scores stay fixed.</p>
-<div class="tools row"><button data-tool="off">View</button><button data-tool="add">Add</button><button data-tool="erase">Erase</button><button id="undo">Undo</button></div>
+<div class="tools row"><button data-tool="off">View</button><button data-tool="add">Add</button><button data-tool="erase">Erase</button><button id="clear">Clear mask</button><button id="undo">Undo</button></div>
 <div class="row"><label for="width">Brush size</label><input id="width" type="range" min="4" max="120" value="34"><output id="diameter">34 px</output></div>
 </details>
 </section>
@@ -106,6 +106,7 @@ input[type=range]{accent-color:var(--ink);min-height:44px;min-width:80px;flex:1}
 <h2 id="cut"></h2>
 <p id="check"></p>
 <p class="hint" id="old"></p>
+<p id="note"></p>
 <hr>
 <label>My frame choice<select id="choice"><option value="">No correction</option><option value="standard">Standard</option><option value="broad">Broad</option><option value="compact">Compact</option><option value="hold">Hold for review</option></select></label>
 <button class="dark" id="save">Save corrections ↓</button><p class="hint" id="status" role="status"></p>
@@ -113,8 +114,8 @@ input[type=range]{accent-color:var(--ink);min-height:44px;min-width:80px;flex:1}
 </aside>
 </div>
 <details class="panel"><summary>How to read these results</summary>
-<p>Trial 24 uses 25 characters and 25 NPCs. Frame picks propose an average, stocky or short starting body. Special shapes need a separate fit. A match means agreement with one visual review. Every portrait still needs inspection.</p><br>
-<p>Before seeing the cuts, a reviewer marked specific hair and non-hair pixels. F1 combines precision and recall at those points. It does not measure the whole outline. The old cutter combines its hair and side locks. Hair excludes hats, facial hair, fur and accessories. The remainder contains holes where hair was removed.</p><br>
+<p>Trial 24 uses 25 characters and 25 NPCs. Frame picks propose an average, stocky or short starting body. Special shapes need a separate fit. A match means agreement with one visual review. Every portrait still needs inspection. The individual notes come from a visual review after scoring. The opening example is the first matching frame with all its marked points correct. The index includes all 50.</p><br>
+<p>Before seeing the cuts, a reviewer marked specific hair and non-hair pixels. F1 combines precision and recall at those points. It does not measure the whole outline. Use the Unexpected hair cuts filter to find masks on portraits without visible scalp hair. The old cutter combines its hair and side locks. Hair excludes hats, facial hair, fur and accessories. The remainder contains holes where hair was removed.</p><br>
 <p>The review uses scaled pictures. The replay kit contains original portraits and produces full-resolution layers. Recombining each source pixel restores the original RGBA values. Brush corrections are saved separately, with source checksums and coordinates at 1024 × 1536.</p></details>
 <section id="ledger" class="panel"><div class="head"><h2>Portrait index</h2><span class="hint" id="count"></span></div><div id="cards"></div></section>
 </main><section id="sheet" hidden><div class="eyebrow">Formwright &nbsp; / &nbsp; Trial 24 &nbsp; / &nbsp; Private study</div><h1>Body picks &amp; hair masks</h1><p id="subtitle"></p><div id="tiles"></div></section>
@@ -131,7 +132,7 @@ for(const [value,title] of stats){
  b.textContent=value;label.textContent=title;box.append(b,label);$('stats').append(box)
 }
 const edits=rows.map(({id,sha256})=>({id,sha256,choice:'',strokes:[]}))
-const filters={all:()=>true,hold:r=>!r.look,conflict:r=>r.look&&r.body!==r.reference,leak:r=>r.points.some(p=>!p.expected&&p.hair),miss:r=>r.points.some(p=>p.expected&&!p.hair),npc:r=>r.kind==='NPCs',char:r=>r.kind==='Characters'}
+const filters={all:()=>true,hold:r=>!r.look,conflict:r=>r.look&&r.body!==r.reference,extra:r=>!r.points.some(p=>p.expected)&&r.pixels>0,leak:r=>r.points.some(p=>!p.expected&&p.hair),miss:r=>r.points.some(p=>p.expected&&!p.hair),npc:r=>r.kind==='NPCs',char:r=>r.kind==='Characters'}
 let index=0,mode='ink',tool='off',zoom=true,marks=false,list=[],token=0,art,masks,stroke,cursor
 const image=async url=>{const img=new Image();img.src=url;await img.decode();return img}
 const panel=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
@@ -147,6 +148,7 @@ function unpack(img){
 }
 const work=panel(1024,1536),paint=panel(1024,1536)
 function drawStroke(c,t){
+ if(t.tool==='clear'){c.clearRect(0,0,1024,1536);return}
  c.save();c.globalCompositeOperation=t.tool==='add'?'source-over':'destination-out'
  c.strokeStyle='black';c.lineJoin='round';c.lineCap='round';c.lineWidth=t.width
  const [x,y]=t.points[0]
@@ -196,7 +198,7 @@ function draw(){
 }
 function describe(r,key){
  const n=r.points.filter(p=>p.expected),m=r.points.filter(p=>!p.expected)
- return n.filter(p=>p[key]).length+'/'+n.length+' hair points found · '+m.filter(p=>p[key]).length+'/'+m.length+' other points included'
+ return (n.length?n.filter(p=>p[key]).length+'/'+n.length+' hair points found':'No visible scalp hair')+' · '+m.filter(p=>p[key]).length+'/'+m.length+' other points included'
 }
 async function show(i){
  const ticket=++token
@@ -208,9 +210,10 @@ async function show(i){
  $('decision').textContent=r.reason||labels[r.body]+' suggested'
  $('compareBody').textContent='Reference · '+labels[r.reference]+(r.look?'  /  '+(r.body===r.reference?'Match':'Disagreement'):'  /  No pick')
  $('votes').textContent=(r.geometry?'Compact by proportions. ':'')+'Vote shares · '+Object.entries(r.votes).map(([k,v])=>labels[k]+' '+pct(v)).join(' · ')
- $('cut').textContent=r.pixels?r.pixels.toLocaleString('en')+' pixels':'No hair cut'
+ $('cut').textContent=filters.extra(r)?'Unexpected hair cut':r.pixels?r.pixels.toLocaleString('en')+' pixels':'No hair cut'
  $('check').textContent=describe(r,'hair')
  $('old').textContent='Old cutter · '+describe(r,'baseline')
+ $('note').textContent=r.note||''
  for(const b of $('cards').children)b.setAttribute('aria-current',Number(b.value)===i)
  const [a,m]=await Promise.all([image(r.src),image(r.map)])
  if(ticket!==token)return
@@ -240,6 +243,7 @@ $('zoom').onclick=()=>{zoom=!zoom;cursor=null;draw()}
 $('points').onclick=()=>{marks=!marks;draw()}
 for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;if(mode==='old')tool='off';draw()}
 for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>{tool=b.dataset.tool;if(tool!=='off')mode='ink';draw()}
+$('clear').onclick=()=>{mode='ink';edits[index].strokes.push({tool:'clear'});draw()}
 $('undo').onclick=()=>{edits[index].strokes.pop();draw()}
 $('brush').ontoggle=()=>{if(!$('brush').open){tool='off';draw()}}
 $('width').oninput=()=>{$('diameter').textContent=$('width').value+' px';draw()}
@@ -279,6 +283,11 @@ async function sheet(){
  }
  $('sheet').dataset.done='yes'
 }
-if(location.hash==='#sheet')sheet();else filter()
+if(location.hash==='#sheet')sheet()
+else{
+ const first=rows.findIndex(r=>r.pixels&&r.points.some(p=>p.expected)&&r.points.every(p=>p.expected===p.hair)&&r.body===r.reference)
+ if(first>=0)index=first
+ filter()
+}
 </script>
 </body></html>

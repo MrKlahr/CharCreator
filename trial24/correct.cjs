@@ -9,6 +9,7 @@ const raw={width:1024,height:1536,channels:4}
 // Brush coordinates are integers on the source, independent of browser zoom.
 // Fill a round-ended stroke by testing distance to each line segment.
 function strokeMask(mask,{tool,width,points}){
+  if(tool==='clear'){mask.fill(0);return}
   if(!['add','erase'].includes(tool)||!Number.isInteger(width)||width<4||width>120||
      !Array.isArray(points)||!points.length)throw Error('Invalid stroke')
   for(const p of points)if(!Array.isArray(p)||p.length!==2||

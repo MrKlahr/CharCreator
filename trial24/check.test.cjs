@@ -97,3 +97,10 @@ test('compact proportion override respects strong special evidence',()=>{
  assert.equal(select([{p:[.58,.1,.1,.22]}],row).body,'compact')
  assert.equal(select([{p:[.1,.1,.1,.7]}],row).body,'hold')
 })
+test('clear a false cut and allow painting again',()=>{
+ const mask=new Uint8Array(1024*1536).fill(255)
+ strokeMask(mask,{tool:'clear'})
+ assert.ok(mask.every(x=>x===0))
+ strokeMask(mask,{tool:'add',width:8,points:[[3,3]]})
+ assert.ok(mask[3*1024+3])
+})

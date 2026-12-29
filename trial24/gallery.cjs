@@ -6,7 +6,14 @@ const {sha,read}=require('./train.cjs')
 
 async function render(root,out) {
   const report=read(join(out,'report.json'))
-  for(const row of report.rows){
+  const notesPath=join(root,'visual.json')
+  const notes=fs.existsSync(notesPath)?read(notesPath):null
+  if(notes&&notes.length!==report.rows.length)throw Error('Missing visual notes')
+  for(const [i,row] of report.rows.entries()){
+    if(notes){
+      if(notes[i].sha256!==row.sha256||typeof notes[i].note!=='string')throw Error('Mismatched visual note')
+      row.note=notes[i].note
+    }
     const src=fs.readFileSync(join(root,'src',row.id+'.png'))
     if(sha(src)!==row.sha256)throw Error('Source changed')
     const alpha=async key=>{

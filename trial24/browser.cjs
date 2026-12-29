@@ -21,6 +21,8 @@ async function browserCheck(root,out,dest){
     page.on('request',req=>{if(/^https?:/.test(req.url()))failures.push(req.url())})
     await page.goto(review)
     const ready=id=>page.waitForFunction(id=>document.getElementById('views').dataset.id===id,id)
+    await page.waitForSelector('#views[data-id]')
+    await page.locator('#pick').selectOption('0')
     await ready('01')
     async function layout(){
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'overflow')
@@ -32,6 +34,8 @@ async function browserCheck(root,out,dest){
     await ready('02')
     await page.locator('#prev').tap()
     await ready('01')
+    await page.locator('#filter').selectOption('extra')
+    assert.equal(await page.locator('#pick option').count(),report.rows.filter(t=>!t.points.some(p=>p.expected)&&t.pixels).length)
     await page.locator('#filter').selectOption('npc')
     assert.equal(await page.locator('#pick option').count(),25)
     await page.locator('#filter').selectOption('char')
@@ -46,6 +50,8 @@ async function browserCheck(root,out,dest){
     await page.setViewportSize({width:740,height:360})
     await layout()
     await page.locator('#brush summary').tap()
+    await page.locator('#clear').tap()
+    await page.locator('#undo').tap()
     await page.locator('[data-tool=add]').tap()
     await page.locator('#layer').tap()
     await page.locator('#undo').tap()
@@ -70,13 +76,16 @@ async function browserCheck(root,out,dest){
     assert.equal(read(join(corrected,'choices.json'))[0].approved,false)
     await page.setViewportSize({width:1360,height:940})
     await page.reload()
-    await ready('01')
+    await page.waitForSelector('#views[data-id]')
     await layout()
+    await page.evaluate(()=>window.scrollTo(0,0))
     await page.screenshot({path:join(dest,'preview.png')})
+    const notes=fs.existsSync(join(root,'visual.json'))?read(join(root,'visual.json')):null
     for(const [i,t] of report.rows.entries()){
       await page.locator('#pick').selectOption(String(i))
       await ready(t.id)
       assert.equal(await page.locator('#name').textContent(),t.name)
+      if(notes)assert.equal(await page.locator('#note').textContent(),notes[i].note)
       const counts=await page.evaluate(()=>masks.map(m=>{
         const a=m.getContext('2d').getImageData(0,0,1024,1536).data
         let n=0
