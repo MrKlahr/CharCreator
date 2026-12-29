@@ -8,7 +8,7 @@
 :root{--ink:#1d3535;--dim:#516363;--line:#c9d2c9;--cream:#f6f5ee;--green:#096054;--red:#914228}
 body{margin:0;color:var(--ink);background:var(--cream);font:1rem/1.45 system-ui,sans-serif}
 header{background:#163734;color:white;padding:.9rem max(4vw,12px);display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
-header b{font: bold 1.55rem Georgia,serif;letter-spacing:-.03em}
+header b{font:bold 1.45rem Georgia,serif;letter-spacing:-.045em;overflow-wrap:anywhere}
 header span,.label,figcaption,.tiny{font-weight:650;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
 header span{color:#d5e7d2}header small{margin-left:auto;color:#f5d485}
 main{width:min(94%,1320px);margin:1rem auto 3rem}
@@ -114,8 +114,11 @@ function paint(){
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
   ctx.scale(dpr,dpr)
   const {w:W,h:H,points,proposal}=active
-  const crop=full||!proposal?H:Math.min(H,Math.max(420,proposal.chin*1.35,...points.map(p=>p[1]+70)))
-  const scale=Math.min(w/W,h/crop),left=(w-scale*W)/2,top=(h-scale*crop)/2
+  const focus=full||!proposal?null:proposal.eyes
+  const centre=focus?(focus[0][0]+focus[1][0])/2:W/2
+  const crop=focus?Math.min(H,Math.max(365,proposal.chin*1.28,...points.slice(0,4).map(p=>p[1]+72))):H
+  const span=focus?Math.min(W,Math.max(W*.46,5.3*(focus[1][0]-focus[0][0]))):W
+  const scale=Math.min(w/span,h/crop),left=w/2-scale*centre,top=full?(h-scale*crop)/2:4
   geometry={left,top,scale}
   ctx.drawImage(photo,left,top,W*scale,H*scale)
   if(!show)return
