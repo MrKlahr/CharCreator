@@ -2,8 +2,8 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
-<title>Formwright · Portrait review 25</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Creator Review · Trial 25</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172e31;--bg:#f4f3ed;--line:#cbd2c8;--green:#006554;--red:#913b20;--accent:#edaa75;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif}
@@ -78,9 +78,54 @@ details p{margin:12px 0}
 #rows span{display:block;padding:5px 8px;font-size:.85rem}
 @media(max-width:950px){#stage{grid-template-columns:1fr}#filter{width:26%}#stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:645px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#filter,#select{width:100%;grid-column:span 2}#stats section{padding:10px}#stats b{font-size:1.3rem}#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#pictures.full{grid-template-columns:repeat(2,minmax(0,1fr))}#pictures.full figure:first-child{display:none}#pictures.full.source figure:first-child{display:block;grid-column:span 2}#src{max-width:180px}#pictures{gap:6px}figcaption{font-size:.7rem;letter-spacing:.03em}#mode button,.controls button{padding:8px}#top .controls{width:100%}#top button{flex:auto}}
+
+#stage{grid-template-columns:minmax(0,1fr) minmax(355px,29%)}
+header .trial{display:block;font-size:.7rem;letter-spacing:.13em}
+header .line{gap:16px}
+#progress{width:128px;height:7px;accent-color:#e9a771;display:block;margin-top:3px}
+#done{font-size:.88rem}
+#skip{background:#ffcfac;color:#172e31;border:none}
+#inputs{border:none;margin:0;padding:0;min-width:0}
+#inputs h2{margin-bottom:5px}
+#inputs small{font-size:.78rem}
+#inputs .rating{margin:12px 0}
+#inputs label{margin:8px 0}
+#inputs textarea{font:inherit;width:100%;border:1px solid #acbbb3;border-radius:8px;resize:vertical;min-height:110px;padding:10px;background:#fcfcf8;color:var(--ink)}
+#inputs .line span{font-size:.9rem}
+#inputs .buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+.buttons button{padding:7px 3px}
+.buttons button.on{background:#b4e2d3;border-color:#94cbb9;color:#103a33}
+.buttons button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#status{margin-top:5px;color:var(--green);font-weight:550}
+#status.alert{color:#923500}
+#privacy{font-size:.8rem;margin-top:4px}
+#length{color:#51665e;font-weight:400}
+#tiles small{font-weight:500;color:#68756f}
+#tiles .rated small{color:var(--green);font-weight:bold}
+#rationale{padding:12px 0 0;margin-top:15px;border-top:1px solid var(--line)}
+#note{line-height:1.55}
+#tools button{width:auto;margin:7px 0 0}
+#frameBox{margin-top:5px}
+#rationale .tag{font-size:.8rem}
+#stats section{padding:10px 15px}
+#stats b{font-size:1.44rem}
+#pictures.full:not(.source) figure:first-child{display:none}
+#pictures.full:not(.source){grid-template-columns:repeat(2,minmax(0,1fr))}
+.full:not(.source) canvas{max-width:305px}
+@media(max-width:980px){#stage{grid-template-columns:1fr}}
+@media(max-width:645px){
+ header .line{width:100%;gap:6px}#progress{width:114px}
+ #stats section{padding:7px 10px}#stats b{font-size:1.15rem}
+ #stats span{font-size:.78rem}
+ #inputs textarea{font-size:max(16px,1rem)}
+ #stage aside{padding:12px}
+ #mode button{min-width:40%}
+ .brand{font-size:min(1.7rem,11vw)}
+}
 </style>
 <body>
-<header><div><span class="brand"><b>✳</b> Formwright</span><span class="trial">Private study &nbsp; / &nbsp; Trial 25</span></div></header>
+<header><div><div><span class="brand"><b>✳</b> Creator Review</span><span class="trial">Formwright &nbsp; / &nbsp; Trial 25</span></div>
+<div class="line"><div><span id="done">0 of 50 rated</span><progress id="progress" value="0" max="50" aria-label="Rated portraits"></progress></div><button id="skip">Next unrated →</button></div></div></header>
 <main>
 <div id="stats"></div>
 <nav aria-label="Portrait selection">
@@ -98,24 +143,39 @@ details p{margin:12px 0}
 <div id="mode" class="controls"><button data-mode="mask">Highlight</button><button data-mode="errors">Compare to trace</button><button data-mode="hair">Hair only</button><button data-mode="base">Remainder</button></div>
 <p class="hint" id="legend"></p>
 <div id="tally"></div>
-<p id="note"></p>
-</div>
-<aside class="card">
-<p class="tag">01 / Body selection</p>
+<div id="rationale"><p class="tag">Codex review &nbsp; / &nbsp; Trial 25</p><p id="note"></p></div>
+<p class="tag">Body selection</p>
 <table id="bodyInfo"><tbody><tr><th>Reference</th><td id="truth"></td></tr><tr><th>Trial 24</th><td id="choiceA"></td></tr><tr><th>Trial 25</th><td id="choiceB"></td></tr></tbody></table>
 <p id="issues" class="small"></p>
-<hr>
-<p class="tag">02 / Review decision</p>
+</div>
+<aside class="card">
+<fieldset id="inputs" disabled>
+<p class="tag">Your review &nbsp; / &nbsp; Trial 25</p>
+<h2>How does it look?</h2>
+<p class="hint">Rate both from 1 to 5. Tap the same score to clear it.</p>
+<div class="rating">
+<div class="line"><b>Hair mask</b><span>Codex &nbsp;<b id="hairScore"></b></span></div>
+<div class="buttons" role="group" aria-label="Your hair rating" id="hairButtons"></div></div>
+<div class="rating">
+<div class="line"><b>Body decision</b><span>Codex &nbsp;<b id="bodyScore"></b></span></div>
+<div class="buttons" role="group" aria-label="Your body rating" id="bodyButtons"></div></div>
+<p class="hint">1 · Redo &nbsp; 3 · Needs work &nbsp; 5 · Looks right</p>
+<label for="noteText"><span class="line"><b>Description or notes</b><small id="length"></small></span></label>
+<textarea id="noteText" maxlength="4000" rows="4" placeholder="What should change or stay? Describe the character or point out a detail."></textarea>
+<details id="frameBox"><summary>Change frame or mask</summary>
 <label>Preferred frame<select id="frame"><option value="">No change</option><option value="hold">Hold</option><option value="standard">Standard</option><option value="broad">Broad</option><option value="compact">Compact</option></select></label>
 <label>Hair mask<select id="pick"><option value="">No change</option><option value="before">Use Trial 24</option><option value="after">Use Trial 25</option><option value="clear">Clear mask</option><option value="hold">Needs repair</option></select></label>
-<button id="save" class="solid">Save decisions ↓</button><p class="hint" id="status" role="status"></p>
+</details>
+<div class="controls" id="tools"><button id="save" class="solid">Export reviews ↓</button><button id="load" hidden>Open file</button><input id="file" type="file" accept=".json" hidden></div></fieldset>
+<p class="hint" id="status" role="status"></p><button id="retry" hidden>Retry</button><p class="hint" id="privacy"></p>
 </aside>
 </section>
 <details class="card"><summary>Reading the comparison</summary>
 <p>Trial 25 and the frozen Trial 24 cutter both saw the same 25 characters and 25 NPCs. Neither saw the reference outlines. The head crop shows the top of each picture. Use Full body to see everything, including long hair, tails and any clothing the mask picked up. Source shows the unmarked portrait.</p>
 <p>The reference is a visual judgment from one reviewer. Scalp hair excludes hats, accessories, facial hair, feathers and fur. The area score combines correct inclusions, missed hair and unwanted pixels on a 256 × 384 grid. Pixels near the rough outline are left out. A score of 100% still needs an edge check. The non-hair count includes any nonempty mask on a reference with no visible scalp hair.</p>
 <p>Body matches count only suggested frames. A hold sends a portrait for manual review. Special covers animals and unusual bodies. Each group filter reflects a visual label, and groups may overlap. The summary describes the full sample.</p>
-<p>Decisions stay in this tab. Save a private JSON file before leaving. You can apply it to the full-size source files with the replay script. There is no upload, game admission or change to a saved character.</p>
+<p>The Codex ratings are visual assessments, separate from the area score. A correctly empty hair layer or a justified hold for unusual anatomy can earn 5. For body decisions, rate the suggested frame family or the choice to hold it. No fitted model is shown. Both ratings count toward progress. Notes are optional and can be saved on their own.</p>
+<p>The private app saves your feedback on this Codespace. A downloaded copy uses local export and import. The scores and notes do not change game data or train a model automatically.</p>
 </details>
 <div class="card" id="index"><div class="line"><h2>Portrait index</h2><span id="count" class="hint"></span></div><div id="tiles"></div></div>
 </main>
@@ -134,17 +194,21 @@ for(const [v,k] of [[pct(a.f1)+' → '+pct(b.f1),'Hair area F1'],[a.falseCuts+' 
  const s=document.createElement('section'),n=document.createElement('b'),t=document.createElement('span')
  n.textContent=v;t.textContent=k;s.append(n,t);$('stats').append(s)
 }
+const edits=rows.map(({id,sha256})=>({trial:25,id,sha256,frame:'',pick:'',hair:0,body:0,note:'',version:0}))
+/*FEEDBACK*/
 const filters=[
  ['All portraits',()=>true],['Headwear',r=>r.tags.includes('hat')],['Fur or feathers',r=>r.tags.includes('fur')],
  ['Shoulder trim',r=>r.tags.includes('trim')],['Unusual anatomy',r=>r.tags.includes('tail')],
  ['Held frames',r=>!r.after.body||r.after.body==='hold'],['Frame conflicts',r=>r.after.body!=='hold'&&r.reference!==r.after.body],
  ['False hair cuts',r=>!r.visible&&r.after.pixels],['No cut despite hair',r=>r.visible&&!r.after.pixels],
- ['Characters',r=>r.kind==='Characters'],['NPCs',r=>r.kind==='NPCs']]
+ ['Characters',r=>r.kind==='Characters'],['NPCs',r=>r.kind==='NPCs'],
+ ['Unrated',(r,i)=>!reviewed(edits[i])],['Fully rated',(r,i)=>reviewed(edits[i])],
+ ['Different ratings',(r,i)=>differs(r,edits[i])],['My notes',(r,i)=>!!edits[i].note.trim()]]
 for(const [i,[name,select]] of filters.entries()){
  const n=rows.filter(select).length
- if(n)$('filter').add(new Option(name+' ('+n+')',i))
+ if(n||i>=11)$('filter').add(new Option(name+' ('+n+')',i))
 }
-const edits=rows.map(({id,sha256})=>({id,sha256,frame:'',pick:''}))
+
 const canvas=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
 const image=async src=>{const pic=new Image();pic.src=src;await pic.decode();return pic}
 const temp=canvas(1024,1536),c=temp.getContext('2d',{willReadFrequently:true})
@@ -201,7 +265,7 @@ async function show(i){
  $('truth').textContent=labels[r.reference];$('choiceA').textContent=labels[r.before.body];$('choiceB').textContent=labels[r.after.body]
  $('issues').textContent=[...r.after.notes,r.after.reason].filter(Boolean).join(' · ')||'Starting frame only. Check the fit before use.'
  $('note').textContent=r.note||''
- $('frame').value=edits[i].frame;$('pick').value=edits[i].pick
+ showScores()
  const x=r.after.score
  $('tally').textContent=r.visible?'Trial 25 · '+x.hit.toLocaleString('en')+' matched, '+x.miss.toLocaleString('en')+' missed and '+x.leak.toLocaleString('en')+' unwanted grid pixels.':r.after.pixels?'Unexpected hair cut. The reference has no visible scalp hair.':'Empty cut matches the reference.'
  for(const el of $('tiles').children)el.setAttribute('aria-current',Number(el.value)===i)
@@ -212,7 +276,7 @@ async function show(i){
 }
 function refresh(){
  const select=filters[+$('filter').value][1]
- items=rows.map((r,i)=>i).filter(i=>select(rows[i]))
+ items=rows.map((r,i)=>i).filter(i=>select(rows[i],i))
  $('select').replaceChildren();$('tiles').replaceChildren()
  $('count').textContent=items.length+' of '+rows.length
  for(const i of items){
@@ -221,10 +285,11 @@ function refresh(){
   pic.alt='';pic.loading='lazy';pic.src=r.src
   note.textContent=labels[r.after.body]+' · '+rating(r.after)
   if(r.after.body!==r.reference||!r.visible&&r.after.pixels)note.className='alert'
-  button.append(pic,r.id+' '+r.name,note);button.value=i
+  button.append(pic,r.id+' '+r.name,note,document.createElement('small'));button.value=i
   button.onclick=()=>{show(i);$('select').focus();scrollTo(0,0)}
   $('tiles').append(button)
  }
+ if(!items.length){$('filter').value='0';return refresh()}
  $('next').disabled=$('previous').disabled=items.length<2
  show(items.includes(pos)?pos:items[0])
 }
@@ -234,17 +299,6 @@ for(const [id,n] of [['previous',-1],['next',1]])$(id).onclick=()=>show(items[(i
 $('original').onclick=()=>{original=!original;draw()}
 $('size').onclick=()=>{full=!full;draw()}
 for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>{mode=el.dataset.mode;draw()}
-const changed=()=>edits.filter(t=>t.frame||t.pick)
-for(const k of ['frame','pick'])$(k).onchange=()=>{
- edits[pos][k]=$(k).value
- $('status').textContent=changed().length+' portraits edited in this tab'
-}
-$('status').textContent='Local JSON · no game changes'
-$('save').onclick=()=>{
- const link=document.createElement('a')
- link.href=URL.createObjectURL(new Blob([JSON.stringify({trial:25,edits:changed()},null,2)],{type:'application/json'}))
- link.download='Trial-25-decisions.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
-}
 async function sheet(){
  document.querySelector('main').hidden=document.querySelector('header').hidden=true
  $('sheet').hidden=false
@@ -258,6 +312,6 @@ async function sheet(){
  }
  $('sheet').dataset.done='yes'
 }
-if(location.hash==='#sheet')sheet();else refresh()
+if(location.hash==='#sheet')sheet();else{refresh();installFeedback()}
 </script>
 </body></html>

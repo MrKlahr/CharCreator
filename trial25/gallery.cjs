@@ -15,7 +15,11 @@ async function render(root,previous,out){
   for(const rows of [report.rows,marks,...trials,...(notes?[notes]:[])])validate(rows,50)
   for(const [index,row] of report.rows.entries()){
     if([marks,...trials,...(notes?[notes]:[])].some(a=>a[index].sha256!==row.sha256))throw Error('Mismatched review')
-    if(notes)row.note=notes[index].note
+    if(!notes)throw Error('Missing visual ratings')
+    const {hair,body,note}=notes[index]
+    if(![hair,body].every(v=>Number.isInteger(v)&&v>=1&&v<=5)||typeof note!=='string')throw Error('Bad ratings')
+    row.note=note
+    row.ratings={hair,body}
     const bytes=source(join(root,'src'),row)
     row.src=uri(await sharp(bytes).resize(432).webp({quality:86}).toBuffer(),'webp')
     const packed=Buffer.alloc(1024*1536*3)
@@ -35,7 +39,8 @@ async function render(root,previous,out){
       .png({palette:true,colours:16,dither:0}).toBuffer())
   }
   const template=fs.readFileSync(join(__dirname,'review.html'),'utf8')
-  const html=template.replace('/*DATA*/null',()=>JSON.stringify(report).replaceAll('<','\\u003c'))
+  const feedback=fs.readFileSync(join(__dirname,'feedback.js'),'utf8')
+  const html=template.replace('/*FEEDBACK*/',()=>feedback).replace('/*DATA*/null',()=>JSON.stringify(report).replaceAll('<','\\u003c'))
   fs.writeFileSync(join(out,'Trial-25.html'),html,{mode:0o600})
 }
 if(require.main===module)render(...process.argv.slice(2))
