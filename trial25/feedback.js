@@ -3,8 +3,8 @@
 const online=['http:','https:'].includes(location.protocol)
 const pending=new Set(),busy=new Set(),faults=new Map(),timers=new Map()
 let hydrated=false,dirtyFile=false,notice=''
-const reviewed=e=>!!(e.hair&&e.body)
-const hasEdit=e=>!!(e.note||e.hair||e.body||e.frame||e.pick)
+const reviewed=e=>!!(e.hair&&(inParts?e.surface&&e.clothes&&e.face:e.body))
+const hasEdit=e=>!!(e.note||e.hair||e.body||e.surface||e.clothes||e.face||e.frame||e.pick)
 const differs=(r,e)=>!!((e.hair&&e.hair!==r.ratings.hair)||(e.body&&e.body!==r.ratings.body))
 function indicators(){
  const n=edits.filter(reviewed).length
@@ -14,7 +14,8 @@ function indicators(){
  for(const el of $('tiles').children){
   const i=+el.value,a=edits[i]
   const detail=el.querySelector('small')
-  detail.textContent=(a.hair||a.body?'You · '+(a.hair||'–')+' / '+(a.body||'–'):'Unrated')+(a.note?' · Note':'')
+  const ratings=inParts?[a.surface,a.clothes,a.face,a.hair]:[a.hair,a.body]
+  detail.textContent=(ratings.some(Boolean)?'You · '+ratings.map(n=>n||'–').join(' / '):'Unrated')+(a.note?' · Note':'')
   el.classList.toggle('rated',reviewed(a))
  }
  $('length').textContent=edits[pos].note.length+' / 4000'
@@ -32,8 +33,10 @@ function indicators(){
 }
 function showScores(){
  const entry=edits[pos],r=rows[pos]
- for(const key of ['hair','body']){
-   $(key+'Score').textContent=r.ratings[key]+' / 5'
+ for(const key of ['hair','body','surface','clothes','face']){
+   if(!$(key+'Buttons'))continue
+   if(key==='hair'||key==='body')$(key+'Score').textContent=r.ratings[key]+' / 5'
+   else $(key+'Score').textContent=areaLabel(r.parts.scores[['surface','clothes','face'].indexOf(key)])
    for(const btn of $(key+'Buttons').children){
      const n=+btn.value
      btn.setAttribute('aria-pressed',String(n===entry[key]))
@@ -49,13 +52,13 @@ function restore(list){
  const taken=new Set()
  const all=list.map(t=>{
    const i=rows.findIndex(r=>r.id===t.id&&r.sha256===t.sha256)
-   if(i<0||taken.has(i)||![t.hair,t.body].every(v=>Number.isInteger(v)&&v>=0&&v<=5)||
+   if(i<0||taken.has(i)||![t.hair,t.body,...['surface','clothes','face'].map(k=>t[k]===undefined?0:t[k])].every(v=>Number.isInteger(v)&&v>=0&&v<=5)||
      typeof t.note!=='string'||t.note.length>4000||!['','hold','standard','broad','compact'].includes(t.frame)||
      !['','before','after','clear','hold'].includes(t.pick))throw Error('Different trial')
    if(online&&(!Number.isSafeInteger(t.version)||t.version<0))throw Error('Invalid version')
    taken.add(i)
    const {hair,body,note,frame,pick}=t
-   return [i,{hair,body,note,frame,pick,version:online?t.version:0}]
+   return [i,{hair,body,note,frame,pick,surface:t.surface||0,clothes:t.clothes||0,face:t.face||0,version:online?t.version:0}]
  })
  for(const [i,t] of all)Object.assign(edits[i],t)
 }
@@ -115,7 +118,8 @@ function changedEntry(key,value){
  indicators()
 }
 function installFeedback(){
- for(const [key,label] of [['hair','hair mask'],['body','body decision']]){
+ for(const [key,label] of [['hair','hair mask'],['body','body decision'],['surface','visible body'],['clothes','clothes'],['face','face']]){
+   if(!$(key+'Buttons'))continue
    for(let n=1;n<=5;n++){
     const b=document.createElement('button')
     b.value=n;b.textContent=n

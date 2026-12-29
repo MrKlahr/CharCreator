@@ -24,7 +24,13 @@ function sanitize(item,expected){
     typeof note!=='string'||note.length>4000||note.includes('\0')||
     !['','hold','standard','broad','compact'].includes(frame)||
     !['','before','after','clear','hold'].includes(pick))fail(400,'Invalid feedback')
-  return {trial:25,id:expected.id,sha256:expected.sha256,hair,body,note,frame,pick,version}
+  const extras={}
+  for(const key of ['surface','clothes','face']){
+    if(item[key]===undefined)continue
+    if(!rating(item[key]))fail(400,'Invalid part score')
+    extras[key]=item[key]
+  }
+  return {trial:25,id:expected.id,sha256:expected.sha256,hair,body,note,frame,pick,version,...extras}
 }
 function persist(dir,entries){
   const temp=join(dir,randomUUID()+'.tmp')
@@ -83,7 +89,8 @@ function reviewServer(root,origins){
       // No awaits between checking and replacing. A stale tab cannot
       // overwrite a score saved by another tab or device.
       if(item.version!==(entries[row.sha256]?.version||0))fail(409,'Newer feedback exists')
-      const saved={...item,version:item.version+1,updated:new Date().toISOString()}
+      const previous=entries[row.sha256]
+      const saved={...(previous?sanitize(previous,row):{}),...item,version:item.version+1,updated:new Date().toISOString()}
       const next={...entries,[row.sha256]:saved}
       persist(store,next);entries=next
       return send(200,saved)

@@ -127,6 +127,7 @@ header .line{gap:16px}
 <header><div><div><span class="brand"><b>✳</b> Creator Review</span><span class="trial">Formwright &nbsp; / &nbsp; Trial 25</span></div>
 <div class="line"><div><span id="done">0 of 50 rated</span><progress id="progress" value="0" max="50" aria-label="Rated portraits"></progress></div><button id="skip">Next unrated →</button></div></div></header>
 <main>
+<div id="switcher" class="controls" hidden><button id="openParts">Full portrait &amp; assets</button><button id="openHair">Hair comparison</button></div>
 <div id="stats"></div>
 <nav aria-label="Portrait selection">
 <select id="filter" aria-label="Filter results"></select><select id="select" aria-label="Select portrait"></select>
@@ -134,7 +135,9 @@ header .line{gap:16px}
 <section id="stage">
 <div class="card">
 <div class="line" id="top"><div><p id="label" class="tag"></p><h1 id="name"></h1></div>
-<div class="controls"><button id="original">Source</button><button id="size">Full body</button></div></div>
+<div id="hairTools" class="controls"><button id="original">Source</button><button id="size">Full body</button></div></div>
+<!--PARTS-->
+<div id="comparison">
 <div id="pictures">
 <figure><div class="board"><canvas id="src" aria-label="Source image"></canvas></div><figcaption>Original</figcaption></figure>
 <figure><div class="board"><canvas id="before" aria-label="Earlier mask"></canvas></div><figcaption id="old"></figcaption></figure>
@@ -142,7 +145,7 @@ header .line{gap:16px}
 </div>
 <div id="mode" class="controls"><button data-mode="mask">Highlight</button><button data-mode="errors">Compare to trace</button><button data-mode="hair">Hair only</button><button data-mode="base">Remainder</button></div>
 <p class="hint" id="legend"></p>
-<div id="tally"></div>
+<div id="tally"></div></div>
 <div id="rationale"><p class="tag">Codex review &nbsp; / &nbsp; Trial 25</p><p id="note"></p></div>
 <p class="tag">Body selection</p>
 <table id="bodyInfo"><tbody><tr><th>Reference</th><td id="truth"></td></tr><tr><th>Trial 24</th><td id="choiceA"></td></tr><tr><th>Trial 25</th><td id="choiceB"></td></tr></tbody></table>
@@ -152,7 +155,8 @@ header .line{gap:16px}
 <fieldset id="inputs" disabled>
 <p class="tag">Your review &nbsp; / &nbsp; Trial 25</p>
 <h2>How does it look?</h2>
-<p class="hint">Rate both from 1 to 5. Tap the same score to clear it.</p>
+<p class="hint" id="rateGuide">Rate both from 1 to 5. Tap the same score to clear it.</p>
+<div id="partRatings" hidden></div>
 <div class="rating">
 <div class="line"><b>Hair mask</b><span>Codex &nbsp;<b id="hairScore"></b></span></div>
 <div class="buttons" role="group" aria-label="Your hair rating" id="hairButtons"></div></div>
@@ -182,7 +186,7 @@ header .line{gap:16px}
 <section hidden id="sheet"><p class="tag">Formwright &nbsp; / &nbsp; Trial 25 &nbsp; / &nbsp; Private study</p><h1>Hair masks and body choices</h1><p id="caption"></p><div id="rows"></div></section>
 <script>
 'use strict'
-const {rows,summary}=/*DATA*/null
+const {rows,summary,expressions}=/*DATA*/null
 const $=id=>document.getElementById(id)
 const labels={standard:'Standard',broad:'Broad',compact:'Compact',special:'Special',hold:'Held'}
 const pct=n=>Math.round(n*100)+'%'
@@ -194,7 +198,8 @@ for(const [v,k] of [[pct(a.f1)+' → '+pct(b.f1),'Hair area F1'],[a.falseCuts+' 
  const s=document.createElement('section'),n=document.createElement('b'),t=document.createElement('span')
  n.textContent=v;t.textContent=k;s.append(n,t);$('stats').append(s)
 }
-const edits=rows.map(({id,sha256})=>({trial:25,id,sha256,frame:'',pick:'',hair:0,body:0,note:'',version:0}))
+const edits=rows.map(({id,sha256})=>({trial:25,id,sha256,frame:'',pick:'',hair:0,body:0,surface:0,clothes:0,face:0,note:'',version:0}))
+/*PARTS*/
 /*FEEDBACK*/
 const filters=[
  ['All portraits',()=>true],['Headwear',r=>r.tags.includes('hat')],['Fur or feathers',r=>r.tags.includes('fur')],
@@ -213,12 +218,12 @@ const canvas=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height
 const image=async src=>{const pic=new Image();pic.src=src;await pic.decode();return pic}
 const temp=canvas(1024,1536),c=temp.getContext('2d',{willReadFrequently:true})
 async function load(r){
- const [pic,map]=await Promise.all([image(r.src),image(r.map)])
+ const [pic,map,proof]=await Promise.all([image(r.src),image(r.map),loadParts(r)])
  c.clearRect(0,0,1024,1536);c.drawImage(map,0,0)
  const masks=c.getImageData(0,0,1024,1536).data
  c.clearRect(0,0,1024,1536);c.drawImage(pic,0,0,1024,1536)
  const rgba=c.getImageData(0,0,1024,1536).data
- return {pic,masks,rgba}
+ return {pic,masks,rgba,proof}
 }
 function paint(img,channel,mode){
  const data=new ImageData(new Uint8ClampedArray(img.rgba),1024,1536)
@@ -253,7 +258,7 @@ function draw(){
 }
 async function show(i){
  const ticket=++version
- pos=i;current=null
+ pos=i;current=null;$('parts').style.visibility='hidden'
  const r=rows[i]
  $('pictures').style.visibility='hidden'
  $('pictures').dataset.id=''
@@ -271,7 +276,7 @@ async function show(i){
  for(const el of $('tiles').children)el.setAttribute('aria-current',Number(el.value)===i)
  const data=await load(r)
  if(ticket!==version)return
- current=data;draw()
+ current=data;draw();drawParts()
  $('pictures').style.visibility='';$('pictures').dataset.id=r.id
 }
 function refresh(){
@@ -312,6 +317,6 @@ async function sheet(){
  }
  $('sheet').dataset.done='yes'
 }
-if(location.hash==='#sheet')sheet();else{refresh();installFeedback()}
+if(location.hash==='#sheet')sheet();else{initParts();refresh();installFeedback()}
 </script>
 </body></html>

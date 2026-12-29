@@ -7,7 +7,7 @@ const {reference}=require('./score.cjs')
 const {W,H}=require('./vision.cjs')
 const uri=(b,type='png')=>'data:image/'+type+';base64,'+b.toString('base64')
 
-async function render(root,previous,out){
+async function render(root,previous,out,parts,drafts,sheets){
   const report=read(join(out,'report.json')),marks=read(join(root,'marks.json'))
   const notesPath=join(root,'notes.json')
   const notes=fs.existsSync(notesPath)?read(notesPath):null
@@ -38,9 +38,27 @@ async function render(root,previous,out){
     row.map=uri(await sharp(packed,{raw:{width:W*4,height:H*4,channels:3}})
       .png({palette:true,colours:16,dither:0}).toBuffer())
   }
+  if(parts||drafts||sheets){
+    const cuts=read(join(parts,'parts.json')),assets=read(join(drafts,'drafts.json'))
+    const refs=read(join(sheets,'sheets.json'))
+    for(const entries of [cuts.results,assets,refs.results])validate(entries,50)
+    report.expressions=refs.expressions
+    for(const [i,row] of report.rows.entries()){
+      const cut=cuts.results[i],asset=assets[i],ref=refs.results[i]
+      if([cut,asset,ref].some(r=>r.id!==row.id||r.sha256!==row.sha256))throw Error('Different portrait')
+      const grid=fs.readFileSync(join(parts,row.id+'-map.png'))
+      const sheet=fs.readFileSync(join(sheets,row.id+'.webp'))
+      if(hash(grid)!==cut.grid||hash(sheet)!==ref.sheet||cut.hashes.hair!==trials[1][i].hashes.hair)
+        throw Error('Different evidence')
+      row.parts={...asset,grid:uri(grid),scores:cut.scores,counts:cut.counts,refs:uri(sheet,'webp')}
+    }
+  }
   const template=fs.readFileSync(join(__dirname,'review.html'),'utf8')
   const feedback=fs.readFileSync(join(__dirname,'feedback.js'),'utf8')
-  const html=template.replace('/*FEEDBACK*/',()=>feedback).replace('/*DATA*/null',()=>JSON.stringify(report).replaceAll('<','\\u003c'))
+  const pane=fs.readFileSync(join(__dirname,'parts.html'),'utf8')
+  const js=fs.readFileSync(join(__dirname,'parts.js'),'utf8')
+  const html=template.replace('<!--PARTS-->',()=>pane).replace('/*PARTS*/',()=>js)
+    .replace('/*FEEDBACK*/',()=>feedback).replace('/*DATA*/null',()=>JSON.stringify(report).replaceAll('<','\\u003c'))
   fs.writeFileSync(join(out,'Trial-25.html'),html,{mode:0o600})
 }
 if(require.main===module)render(...process.argv.slice(2))

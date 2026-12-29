@@ -26,7 +26,7 @@ async function check(root,previous,out,dest){
       assert.deepEqual(await page.locator('button:visible,select:visible').evaluateAll(nodes=>
         nodes.filter(n=>n.offsetWidth<44||n.offsetHeight<44).map(n=>n.id||n.textContent)),[])
     }
-    await page.goto(url)
+    await page.goto(url+'#hair')
     await ready('01')
     await layout()
     await control('next').tap();await ready('02')
@@ -98,6 +98,54 @@ async function check(root,previous,out,dest){
       })
       assert.deepEqual(counts,[t.before.pixels,t.after.pixels],t.id)
     }
+    if(await control('openParts').isVisible()){
+      await control('openParts').click()
+      await page.waitForSelector('#parts[data-id="50"]')
+      const partReady=id=>page.waitForFunction(id=>document.getElementById('parts').dataset.id===id&&
+        document.getElementById('parts').style.visibility==='',id)
+      await control('select').selectOption('13');await partReady('14')
+      await page.evaluate(()=>scrollTo(0,0))
+      await page.screenshot({path:join(dest,'parts.png')})
+      for(const i of [0,1,2,3]){
+        await page.locator('[data-part="'+i+'"]').click()
+        for(const view of ['pick','only','errors','all']){
+          await page.locator('[data-view="'+view+'"]').click()
+          assert.equal(await page.locator('[data-view="'+view+'"]').getAttribute('aria-pressed'),'true')
+        }
+        assert.ok((await control('assetLabel').innerText()).toLowerCase().includes(['body','clothes','bald','hair'][i]))
+      }
+      await control('bald').click()
+      await page.locator('[data-view="errors"]').click()
+      await control('sizes').locator('summary').click()
+      await page.waitForSelector('#variants figure:nth-child(8)')
+      assert.equal(await page.evaluate(()=>new Set([...document.querySelectorAll('#variants canvas')].map(c=>c.toDataURL())).size),8)
+      await control('parts').screenshot({path:join(dest,'fit.png')})
+      const head=await page.evaluate(()=>$('asset').toDataURL())
+      await control('stack').click()
+      assert.equal(await page.evaluate(old=>$('asset').toDataURL()!==old,head),true)
+      await control('bald').click()
+      assert.equal(await page.evaluate(old=>$('asset').toDataURL()===old,head),true)
+      const png=page.waitForEvent('download')
+      await control('png').click()
+      await (await png).saveAs(join(dest,'draft.png'))
+      await page.setViewportSize({width:320,height:680});await layout()
+      await control('prediction').tap()
+      await page.waitForSelector('dialog[open]')
+      await page.keyboard.press('Escape')
+      await page.evaluate(()=>document.documentElement.style.fontSize='200%')
+      await layout()
+      await page.setViewportSize({width:740,height:360});await layout()
+      await page.evaluate(()=>document.documentElement.style.fontSize='')
+      await control('sizes').locator('summary').click()
+      for(const [i,t] of report.rows.entries()){
+        await control('select').selectOption(String(i));await partReady(t.id)
+        assert.equal(await page.locator('#refs canvas').count(),12)
+        assert.equal(await page.locator('#partBar button').count(),4)
+        assert.equal(await control('sizes').isVisible(),t.reference!=='special')
+        assert.equal(await page.evaluate(()=>current.proof.assets.every(img=>img.naturalWidth===432)),true)
+      }
+      console.log('Four-layer review, 600 references, 32 size controls, 18 holds and PNG export passed.')
+    }
     await page.goto(url+'?print#sheet')
     await page.waitForSelector('#sheet[data-done=yes]',{timeout:120000})
     await control('sheet').screenshot({path:join(dest,'overview.png')})
@@ -123,17 +171,27 @@ async function hosted(browser,root,out,dest){
     await page.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort())
     await page.goto(origin)
     const ready=async()=>{
-      await page.waitForSelector('#pictures[data-id="01"]')
+      await page.waitForSelector('#pictures[data-id="01"]',{state:'attached'})
       await page.waitForSelector('#inputs:enabled')
     }
     await ready()
     await page.screenshot({path:join(dest,'hosted.png')})
+    if(await page.locator('#openParts').isVisible()){
+      await page.waitForSelector('#parts[data-id="01"]')
+      for(const k of ['surface','clothes','face'])await page.locator('#'+k+'Buttons button[value="4"]').click()
+      await page.locator('#openHair').click()
+      await page.waitForSelector('#pictures[data-id="01"]')
+    }
     await page.locator('#hairButtons button[value="1"]').click()
     await page.locator('#bodyButtons button[value="2"]').click()
     await page.locator('#noteText').fill('<test> Note with accents · åäö')
     await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Saved in'))
     await page.reload();await ready()
     assert.equal(await page.locator('#noteText').inputValue(),'<test> Note with accents · åäö')
+    if(await page.locator('#openParts').isVisible()){
+      for(const k of ['surface','clothes','face'])assert.equal(await page.locator('#'+k+'Buttons button[aria-pressed=true]').textContent(),'4')
+      await page.locator('#openHair').click()
+    }
     assert.equal(await page.locator('#bodyButtons button[aria-pressed=true]').textContent(),'2')
     await page.locator('#skip').click()
     await page.waitForSelector('#pictures[data-id="02"]')

@@ -1,0 +1,68 @@
+<style>
+#switcher{margin:0 0 12px}
+#switcher button{flex:1}
+#parts{margin-top:14px}
+#partBar,#triptych,#refs,#variants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#partBar button{text-align:left;padding:9px}
+#partBar small{display:block;font-weight:450;margin-top:3px}
+#partBar i,#partLegend i{display:inline-block;width:11px;height:11px;border-radius:4px;margin-right:6px;border:1px solid #0002}
+#triptych{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0 0}
+#triptych .board{border:1px solid #cbd2c8}
+#triptych figcaption{font-size:.73rem}
+#parts .controls{margin:10px 0}
+#parts .controls button{flex:auto}
+#partLegend{line-height:1.75}
+#partLegend span{display:inline-block;margin-right:12px}
+#partTotals{margin:10px 0;background:#f0f4ee;padding:10px 12px;border-radius:8px}
+#parts h2{margin:14px 0 5px}
+#refs{grid-template-columns:repeat(6,minmax(0,1fr));margin:8px 0}
+#refs figcaption,#variants figcaption{text-align:center;letter-spacing:0;font:500 .84rem system-ui;text-transform:capitalize}
+#refs canvas,#variants canvas{border-radius:8px;background:#edf0eb}
+#sizes{margin-top:12px}
+#variants{margin:12px 0}
+#partRatings .line span{font-size:.83rem;color:#425a57}
+#partRatings .rating{margin:10px 0}
+#zoom{max-width:min(100%,760px);max-height:92dvh;border:0;border-radius:14px;padding:12px;color:var(--ink)}
+#zoom::backdrop{background:#071d20bd}
+#zoom canvas{max-height:74dvh;width:auto;max-width:100%;object-fit:contain}
+#zoom .line{margin-bottom:8px}
+#triptych button{padding:0;display:block;width:100%;border-radius:10px;overflow:hidden}
+#triptych button:hover{outline:2px solid #006554}
+@media(max-width:670px){
+ #partBar,#triptych,#variants{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #triptych figure:nth-child(2){grid-column:span 2;grid-row:1}
+ #triptych figure:nth-child(2) button{max-width:290px;margin:auto}
+ #triptych figcaption{font-size:.68rem}
+ #refs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #parts .controls button{min-width:40%}
+}
+</style>
+<section hidden id="parts" aria-label="Full portrait and assets">
+<div id="partBar" role="group" aria-label="Choose a part to inspect"></div>
+<div class="controls" id="views">
+<button data-view="all">All parts</button><button data-view="pick">Highlight</button>
+<button data-view="errors">Compare to trace</button><button data-view="only">Isolate</button>
+</div>
+<div id="triptych">
+<figure><button class="board" aria-label="Enlarge neutral reference"><canvas id="neutral"></canvas></button><figcaption>Neutral reference</figcaption></figure>
+<figure><button class="board" aria-label="Enlarge script result"><canvas id="prediction"></canvas></button><figcaption id="predictionLabel">Script · all parts</figcaption></figure>
+<figure><button class="board" aria-label="Enlarge draft asset"><canvas id="asset"></canvas></button><figcaption id="assetLabel">Draft asset</figcaption></figure>
+</div>
+<div id="partLegend" class="hint"></div>
+<div id="partTotals" aria-live="polite"></div>
+<div class="controls" id="draftControls">
+<button id="solo">Single asset</button><button id="bald">Bald head</button><button id="stack">Assemble</button>
+<button id="png">Save draft PNG ↓</button></div>
+<p class="hint" id="partNote"></p>
+<details id="sizes"><summary>Four builds · two heights</summary><div id="variants"></div>
+<p class="hint">The fitting preview uses the same body and clothing anchors. The head moves with the neck. Cropped references keep their original crop. These are size studies.</p></details>
+<h2>Expression references</h2>
+<p class="hint">Use these to check identity and expression. Only the neutral portrait supplies pixels to the script and draft layers.</p>
+<div id="refs"></div>
+<details><summary>How the script is scored</summary>
+<p>Each colour shows the part selected on the full portrait. Body means visible skin and anatomy. Clothes includes headwear, accessories, props and unassigned material. Face includes facial hair. Hair means scalp hair.</p>
+<p>The script keeps the Trial 25 hair cut. It learns the other regions from 40 different portraits for each group of 10. Hand traces are approximate. Area F1 combines correct, missed and extra areas on a 256 × 384 grid. The three-cell band around label changes and faint transparency are excluded. Empty results show no percentage when neither side has scored pixels.</p>
+<p>The draft uses the hand guides. Its reconstructed scalp and covered fitting form are estimates behind the visible pieces. They do not contribute to any score. Select a picture to enlarge it.</p>
+</details>
+</section>
+<dialog id="zoom"><div class="line"><b id="zoomTitle"></b><button id="closeZoom">Close</button></div><div class="board"><canvas id="large"></canvas></div></dialog>
