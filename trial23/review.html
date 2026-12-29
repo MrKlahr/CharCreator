@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Formwright · Portrait review</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1d3535;--dim:#516363;--line:#c9d2c9;--cream:#f6f5ee;--green:#096054;--red:#914228}
+body{margin:0;color:var(--ink);background:var(--cream);font:1rem/1.45 system-ui,sans-serif}
+header{background:#163734;color:white;padding:.9rem max(4vw,12px);display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap}
+header b{font: bold 1.55rem Georgia,serif;letter-spacing:-.03em}
+header span,.label,figcaption,.tiny{font-weight:650;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase}
+header span{color:#d5e7d2}header small{margin-left:auto;color:#f5d485}
+main{width:min(94%,1320px);margin:1rem auto 3rem}
+button,input,select{min-height:44px;background:white;color:var(--ink);font:inherit;border:1px solid var(--line);border-radius:.5rem;padding:.45rem .8rem;max-width:100%;min-width:0}
+button,select{cursor:pointer}button{font-weight:620;overflow-wrap:anywhere}
+button:hover,select:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid #ca5c13;outline-offset:3px}
+button.primary{background:var(--green);color:white;border-color:transparent}
+nav,.row,.pair,.sub{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+nav{padding-bottom:.9rem;border-bottom:1px solid var(--line)}
+nav select{flex:1 1 11rem}#subject{flex:3 1 13rem}
+h1,h2,p,figure{margin:0}h1{font:normal clamp(1.7rem,3vw,2.7rem)/1.1 Georgia,serif;overflow-wrap:anywhere}
+h2{font-size:1.04rem}p,small,summary{overflow-wrap:anywhere}
+hgroup{margin:1rem 0}.label{color:var(--green);margin-bottom:.28rem}
+.row{justify-content:space-between}
+#step{min-width:4rem;text-align:center;font-size:.92rem;font-variant-numeric:tabular-nums}
+.scene{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+figure{min-width:0;border:1px solid var(--line);background:#fff;border-radius:.85rem;overflow:hidden}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:.3rem;flex-wrap:wrap;padding:.65rem .85rem}
+#afterBox figcaption{color:white;background:var(--green)}
+.stage{display:grid;place-items:center;position:relative;height:clamp(290px,49vh,540px);background:#e5e9e3;overflow:hidden}
+#beforeBox .stage,#afterBox .stage{background:radial-gradient(ellipse at 50% 35%,#fdfcf8,#e0e8df)}
+.stage img,.stage canvas{width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+.stage img{padding:1rem}
+#source{position:absolute;height:100%;width:100%;touch-action:pan-y}
+.stage p{max-width:22em;text-align:center;padding:1rem;color:var(--dim)}
+figcaption small{font-size:.76rem;letter-spacing:0;text-transform:none;font-weight:550}
+#beforeBox figcaption{color:var(--red)}
+#sourceBox figcaption{background:#284645;color:white}
+.strip{margin:.8rem 0;background:#e4ece4;border-radius:.6rem;padding:.8rem 1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.strip p{font-size:.925rem;margin:.18rem 0;color:#36524e}
+summary{cursor:pointer;min-height:44px;padding:.6rem 0;color:var(--green);font-weight:650}
+details{border-block:1px solid var(--line);padding-bottom:.25rem}
+details p,footer{max-width:84ch;color:var(--dim);font-size:.91rem;margin:.3rem 0 .7rem}
+#mark{flex:1 1 9rem}
+.legend{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.89rem}
+.key{display:inline-block;width:.78rem;height:.78rem;border:2px solid #224743;vertical-align:middle;border-radius:100%;margin-right:.22rem}
+.retry{background:#ffdf62}.coral{background:#ff895b}.mint{background:#30ebe0}
+#edits{color:var(--red);font-weight:600}
+#point{font-variant-numeric:tabular-nums;line-height:1.7}
+footer{padding-top:.6rem}
+[hidden]{display:none!important}
+@media(min-width:820px){.scene.double{grid-template-columns:1fr 1fr}.scene.single{grid-template-columns:1fr}}
+@media(max-width:819px){
+  .scene{gap:.5rem;grid-template-columns:1fr 1fr}
+  #sourceBox,.double figure,.single figure{grid-column:1/-1}
+  #sourceBox .stage{height:clamp(220px,39vh,395px)}
+  .stage{height:clamp(165px,30vh,330px)}
+  figure img{padding:.35rem!important}
+  figcaption{padding:.56rem;font-size:.68rem}
+  .strip{grid-template-columns:1fr;gap:.35rem}
+  hgroup{margin:.7rem 0}.legend{margin-bottom:.65rem}
+  .row{gap:.3rem}
+  header small{margin-left:0}nav{gap:.35rem}
+  .pair{justify-content:space-between;flex:1 1 auto}
+}
+@media(max-width:420px){nav select{flex-basis:100%}.stage{height:13rem}.pair button{padding-inline:.65rem}}
+@media(max-height:460px) and (min-width:600px){.scene{grid-template-columns:repeat(3,minmax(0,1fr))}#sourceBox,.double figure{grid-column:auto}.scene.double{grid-template-columns:1fr 1fr}.stage,#sourceBox .stage{height:230px}}
+</style>
+<header><b>Formwright</b><span>Portrait review &nbsp; / &nbsp; 23</span><small>Private study · Offline</small></header>
+<main>
+<nav aria-label="Select a portrait">
+<select id="filter" aria-label="Review group"></select>
+<select id="subject" aria-label="Portrait"></select>
+<div class="pair"><button id="prev">← Back</button><span id="step"></span><button id="next">Next →</button></div>
+</nav>
+<div class="row"><hgroup aria-live="polite"><p class="label" id="group"></p><h1 id="name"></h1></hgroup>
+<div class="legend"><span><i class="key coral"></i>Detector</span><span><i class="key mint"></i>Review marks</span><span id="retryKey"><i class="key retry"></i>New search</span><button id="toggle" aria-pressed="true">Hide marks</button><button id="zoom">Full figure</button></div></div>
+<div class="scene" id="scene">
+<figure id="sourceBox"><figcaption>Source <small id="type"></small></figcaption><div class="stage"><canvas id="source" aria-label="Source and facial landmarks"></canvas></div></figure>
+<figure id="beforeBox"><figcaption>Trial 21 <small>Automatic cut</small></figcaption><div class="stage"><img id="before" alt="Earlier cut"></div></figure>
+<figure id="afterBox"><figcaption>Trial 23 <small>Guided cut</small></figcaption><div class="stage"><img id="after" alt="New source trace"></div></figure>
+</div>
+<section class="strip" aria-live="polite"><div><h2 id="old"></h2><p id="why"></p></div><div><h2 id="new"></h2><p id="advice"></p></div></section>
+<details id="panel"><summary>Adjust review marks</summary>
+<p>Choose a feature and tap its position on the source, or use the arrow buttons to move one source pixel at a time. Left and right are the viewer’s sides. Positions are approximate in this scaled preview. The cut pictures and check results stay fixed.</p>
+<div class="sub"><select id="mark" aria-label="Feature"></select><button data-x="-1" aria-label="Move left">←</button><button data-y="-1" aria-label="Move up">↑</button><button data-y="1" aria-label="Move down">↓</button><button data-x="1" aria-label="Move right">→</button><button id="reset">Reset marks</button></div>
+<p id="point" aria-live="polite"></p>
+<div class="sub"><button class="primary" id="save">Save review JSON</button><span id="edits" role="status"></span></div>
+<p>Save before closing. The JSON includes all 100 records, edits and original outlines for a local replay. No changes are sent to the game.</p></details>
+<footer id="foot"></footer>
+</main>
+<script>
+'use strict'
+const {summary,cards,marks}=/*STUDY*/
+const $=id=>document.getElementById(id)
+const drafts=structuredClone(marks)
+const family={standard:'Standard',compact:'Compact',broad:'Broad',animal:'Animal',custom:'Special anatomy',multiple:'Multiple figures',unknown:'Unconfirmed'}
+const groups=[
+ ['Guided cuts',c=>c.guided],['All portraits',()=>true],['Needs another body',c=>c.original.route==='Body hold'],
+ ['Needs a new cut',c=>c.original.route==='Cut hold'],['Inspect by eye',c=>c.original.route==='Inspect'],
+ ['Earlier holds',c=>c.priorHold],['Weak eye evidence',c=>c.original.reasons.includes('Weak support around eyes')],
+ ['Animal references',c=>c.body==='animal']]
+const groupName=c=>c.group==='fresh'?'Second group':'Control'
+const labels=['Left eye','Right eye','Mouth','Lower jaw']
+let shown=[],index=0,active,show=true,full=false,photo,geometry
+const canvas=$('source'),ctx=canvas.getContext('2d')
+const record=()=>drafts[active.sha256]
+function paint(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!w||!h||!active||!photo?.naturalWidth)return
+  const dpr=Math.min(devicePixelRatio||1,2)
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+  ctx.scale(dpr,dpr)
+  const {w:W,h:H,points,proposal}=active
+  const crop=full||!proposal?H:Math.min(H,Math.max(420,proposal.chin*1.35,...points.map(p=>p[1]+70)))
+  const scale=Math.min(w/W,h/crop),left=(w-scale*W)/2,top=(h-scale*crop)/2
+  geometry={left,top,scale}
+  ctx.drawImage(photo,left,top,W*scale,H*scale)
+  if(!show)return
+  function dot([x,y],fill,r){
+    ctx.beginPath();ctx.arc(left+x*scale,top+y*scale,r,0,Math.PI*2)
+    ctx.lineWidth=1.6;ctx.strokeStyle='#193331';ctx.stroke()
+    ctx.fillStyle=fill;ctx.fill()
+  }
+  if(proposal){
+    for(const eye of proposal.eyes)dot(eye,'#ff895b',5.5)
+    dot([(proposal.eyes[0][0]+proposal.eyes[1][0])/2,proposal.chin],'#ff895b',5.5)
+  }
+  if(active.retry)for(const p of active.retry.eyes)dot(p,'#ffdf62',8)
+  record().points?.forEach((p,i)=>dot(p,'#30ebe0',$('panel').open&&i===+$('mark').value?6.5:3.5))
+}
+function refresh(){
+  const p=record().points?.[+$('mark').value]
+  $('point').textContent=p?'Source position  '+p.join(' × '):''
+  const n=cards.filter(c=>JSON.stringify(drafts[c.sha256])!==JSON.stringify(marks[c.sha256])).length
+  $('edits').textContent=n?n+' changed · Save to keep your work':''
+  paint()
+}
+function draw(){
+  const c=active=shown[index]
+  $('subject').value=String(index)
+  $('step').textContent=(index+1)+' / '+shown.length
+  $('name').textContent=c.name
+  $('group').textContent=groupName(c)+' · '+c.key
+  $('type').textContent=family[c.body]
+  $('retryKey').hidden=!c.retry
+  $('beforeBox').hidden=!c.before
+  $('afterBox').hidden=!c.after
+  $('scene').className='scene'+(!c.before?' single':!c.after?' double':'')
+  for(const id of ['before','after'])if(c[id])$(id).src=c[id]
+  $('old').textContent='Trial 21 · '+c.original.route
+  $('why').textContent=(c.priorHold?c.notes:c.original.reasons).join(' · ')||'The marked features survived. Check size, hair and clothing.'
+  $('new').textContent=c.guided?'Guided cut · '+c.guided.route:'Next step'
+  $('advice').textContent=c.guided?(c.guided.reasons.join(' · ')||'Inspect the outline against the source before fitting.') :
+    c.body!=='standard'?'Review '+family[c.body].toLowerCase()+' separately. The standard body stays disabled.':
+    c.priorHold?'Keep the earlier hold. Confirm the face and body manually.':
+    c.original.route==='Inspect'?'Check the silhouette, neck and scale by eye.':'Trace the missing features from the original.'
+  if(c.retry)$('advice').textContent+=' A second automatic search '+(c.retry.agrees?'found the marked eyes.':'suggested a different pair. Check both marks.')
+  $('panel').hidden=!c.points.length
+  $('mark').replaceChildren(...c.points.map((_,i)=>new Option(labels[i]||'Detail '+(i-3),i)))
+  $('zoom').hidden=!c.proposal
+  $('toggle').hidden=!c.proposal
+  full=!c.proposal
+  $('zoom').textContent='Full figure'
+  geometry=null;canvas.width=1
+  const current=photo=new Image()
+  current.onload=()=>{if(current===photo)paint()}
+  current.src=c.source
+  refresh()
+}
+function select(){
+  shown=cards.filter(groups[+$('filter').value][1])
+  shown.sort((a,b)=>Number(!!b.retry)-Number(!!a.retry)||(a.proposal?.signal??1)-(b.proposal?.signal??1)||a.name.localeCompare(b.name))
+  $('subject').replaceChildren(...shown.map((c,i)=>new Option(c.name+' · '+groupName(c)+' '+c.key,i)))
+  index=0;draw()
+}
+groups.forEach(([label,test],i)=>{
+  const n=cards.filter(test).length
+  if(n)$('filter').add(new Option(label+' ('+n+')',i))
+})
+$('filter').onchange=select
+$('subject').onchange=()=>{index=+$('subject').value;draw()}
+$('prev').onclick=()=>{index=(index+shown.length-1)%shown.length;draw()}
+$('next').onclick=()=>{index=(index+1)%shown.length;draw()}
+$('toggle').onclick=()=>{show=!show;$('toggle').setAttribute('aria-pressed',String(show));$('toggle').textContent=show?'Hide marks':'Show marks';paint()}
+$('zoom').onclick=()=>{full=!full;$('zoom').textContent=full?'Face view':'Full figure';paint()}
+$('panel').ontoggle=paint
+$('mark').onchange=refresh
+function move(x,y){
+  const copy=structuredClone(record().points)
+  copy[+$('mark').value]=[Math.min(active.w-1,Math.max(0,Math.round(x))),Math.min(active.h-1,Math.max(0,Math.round(y)))]
+  const [l,r,m,c]=copy
+  if(r[0]-l[0]<5||m[1]<=Math.max(l[1],r[1])||c[1]<=m[1]){
+    $('point').textContent='Keep the eyes in order, the mouth below the eyes and the jaw below the mouth.'
+    return
+  }
+  record().points=copy
+  if(!show)$('toggle').click()
+  refresh()
+}
+canvas.onclick=e=>{
+  if(!geometry||!$('panel').open||$('panel').hidden)return
+  const {left,top,scale}=geometry
+  const x=(e.offsetX-left)/scale,y=(e.offsetY-top)/scale
+  if(x>=0&&y>=0&&x<active.w&&y<active.h)move(x,y)
+}
+document.querySelectorAll('[data-x],[data-y]').forEach(btn=>btn.onclick=()=>{
+  const [x,y]=record().points[+$('mark').value]
+  move(x+Number(btn.dataset.x||0),y+Number(btn.dataset.y||0))
+})
+$('reset').onclick=()=>{drafts[active.sha256]=structuredClone(marks[active.sha256]);refresh()}
+$('save').onclick=()=>{
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(drafts,null,2)],{type:'application/json'}))
+  a.download='review-marks.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('foot').textContent=summary.sources+' references · No approvals. The body choices, facial marks and guided outlines are manual review data. Both groups were already seen in Trial 21. A passing check still needs visual review.'
+new ResizeObserver(paint).observe(canvas)
+select()
+</script></html>
