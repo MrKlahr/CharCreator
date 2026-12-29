@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>Formwright · Trial 24</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e2c;--paper:#f9f8f2;--line:#cbd2c8;--rust:#994220;--focus:#bc4f29;color:var(--ink);font:16px/1.45 system-ui,sans-serif;background:#eaece5}
+body,h1,h2,p,figure{margin:0;overflow-wrap:anywhere}button,select,input{font:inherit;color:inherit;min-width:0}
+button,select{overflow-wrap:anywhere;background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:9px 13px;min-height:44px;font-weight:600}
+button:hover,select:hover{border-color:var(--ink)}
+button[aria-pressed=true],button.dark{color:white;background:var(--ink);border-color:var(--ink)}
+button[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+header{background:var(--ink);color:#faf8ea}
+header>div,main{max-width:1480px;margin:auto;padding:16px clamp(12px,3vw,44px)}
+header>div,.row,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header>div,nav{justify-content:space-between}
+.brand{overflow-wrap:anywhere;font: bold min(1.65rem,12vw) Georgia,serif;letter-spacing:-.035em}
+.brand b{color:#f5ad79;font-size:.95em;margin-right:8px}
+.tag,figcaption,.eyebrow{font:bold .73rem/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.115em}
+header .tag{color:#f5c69c}
+h1,h2{font:normal clamp(1.7rem,3vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+h2{font-size:1.45rem}
+nav{margin:3px 0 16px;gap:12px}
+#pick{flex:1;max-width:27em}
+.swatch{width:12px;height:12px;border-radius:20px;display:inline-block;background:#17b19e}
+.caption,.hint{color:#48635e;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:6px 0 18px}
+.stats div{background:var(--paper);padding:11px 16px}
+.stats strong{font:normal 1.7rem Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+.stats span{font-size:.84rem}
+.eyebrow{color:var(--rust);margin:0 0 6px}
+#stage{display:grid;grid-template-columns:1fr minmax(288px,26%);gap:14px;align-items:start}
+.panel,aside{border-radius:14px;background:var(--paper);padding:clamp(12px,1.4vw,20px);min-width:0;border:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.views{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+figure{min-width:0}
+.board{background-color:#e4e6dc;background-image:linear-gradient(45deg,#dae0d6 25%,transparent 25%,transparent 75%,#dae0d6 75%),linear-gradient(45deg,#dae0d6 25%,transparent 25%,transparent 75%,#dae0d6 75%);background-size:22px 22px;background-position:0 0,11px 11px;border-radius:10px;text-align:center;overflow:hidden}
+canvas{display:block;width:100%;height:auto;margin:auto}
+.full canvas{max-width:340px}
+figcaption{padding:7px 0;color:#3c5852}
+hr{border:none;border-top:1px solid var(--line);margin:16px 0}
+aside .row{justify-content:space-between}
+aside label{display:grid;gap:5px;font-weight:600;margin:12px 0}
+aside p{margin:7px 0}
+aside button{width:100%}
+#decision{font-size:1.05rem;font-weight:bold}
+#status{color:var(--rust)}
+#compare,.tools{margin-top:10px}
+#compare button,.tools button{flex:auto;font-size:.92rem;padding:8px 11px}
+details{margin-top:14px}summary{cursor:pointer;min-height:44px;font-weight:bold;align-content:center}
+input[type=range]{accent-color:var(--ink);min-height:44px;min-width:80px;flex:1}
+#ledger{margin-top:16px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:12px}
+#cards button{display:grid;text-align:left;background:#f9faf3;align-content:start;overflow-wrap:anywhere;padding:8px;gap:4px}
+#cards button[aria-current=true]{border:2px solid var(--ink);padding:7px}
+#cards img{width:100%;height:145px;object-fit:contain;background:#e1e6db;border-radius:6px}
+#cards small{font-weight:500;color:#3f5b52}
+#cards .flag{color:var(--rust)}
+[hidden]{display:none!important}
+#sheet{padding:36px;background:#f6f5eb}
+#sheet h1{font-size:2.35rem}
+#tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#tiles section{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#tiles canvas{background:#e2e8de}
+#tiles span{padding:6px 10px;display:block;font-size:.91rem;overflow-wrap:anywhere}
+#sheet p{margin:8px 0 18px}
+@media(max-width:940px){#stage{grid-template-columns:1fr}.full canvas{max-width:300px}}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{padding:8px 11px}.stats strong{font-size:1.45rem}nav{gap:7px;display:grid;grid-template-columns:1fr 1fr}#pick,#filter{width:100%;grid-column:span 2;max-width:none}.views{gap:6px}.row button{flex:auto}figcaption{font-size:.68rem;letter-spacing:.04em}.tools{gap:5px}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){#compare button,.tools button{font-size:.88rem;padding:8px}}
+</style>
+<body>
+<header><div><div class="brand"><b>✳</b>Formwright</div><span class="tag">Trial 24 &nbsp; / &nbsp; Private study</span></div></header>
+<main>
+<div class="stats" id="stats"></div>
+<nav aria-label="Review selection">
+<select id="filter" aria-label="Filter results"><option value="all">All portraits</option><option value="hold">Body held</option><option value="conflict">Frame disagreements</option><option value="extra">Unexpected hair cuts</option><option value="leak">Other points included</option><option value="miss">Missed strands</option><option value="npc">NPCs</option><option value="char">Characters</option></select>
+<select id="pick" aria-label="Choose a portrait"></select>
+<button id="prev" aria-label="Previous portrait">← Previous</button><button id="next" aria-label="Next portrait">Next →</button>
+</nav>
+<div id="stage">
+<section class="panel">
+<div class="head"><div><p class="eyebrow" id="number"></p><h1 id="name"></h1></div>
+<div class="row"><button id="zoom" aria-pressed="true">Head crop</button><button id="points" aria-pressed="false">Review points</button></div></div>
+<div class="views" id="views">
+<figure><div class="board"><canvas id="source" aria-label="Original portrait"></canvas></div><figcaption>01 · Source</figcaption></figure>
+<figure><div class="board"><canvas id="layer" tabindex="0" aria-label="Selected layer and brush area"></canvas></div><figcaption id="caption"></figcaption></figure>
+</div>
+<div class="row" id="compare"><button data-mode="ink">Highlight</button><button data-mode="hair">Hair only</button><button data-mode="rest">Remainder</button><button data-mode="old">Old cutter</button></div>
+<p class="hint" id="legend"></p>
+<details id="brush">
+<summary>Correct the hair mask</summary>
+<p class="hint">Paint on the right picture. Use the arrow keys to position the brush and Space to stamp. Your changes stay in this tab. The measured scores stay fixed.</p>
+<div class="tools row"><button data-tool="off">View</button><button data-tool="add">Add</button><button data-tool="erase">Erase</button><button id="clear">Clear mask</button><button id="undo">Undo</button></div>
+<div class="row"><label for="width">Brush size</label><input id="width" type="range" min="4" max="120" value="34"><output id="diameter">34 px</output></div>
+</details>
+</section>
+<aside>
+<p class="eyebrow">01 &nbsp; / &nbsp; Body</p>
+<h2 id="decision"></h2>
+<p id="compareBody"></p><p class="hint" id="votes"></p>
+<hr>
+<p class="eyebrow">02 &nbsp; / &nbsp; Hair</p>
+<h2 id="cut"></h2>
+<p id="check"></p>
+<p class="hint" id="old"></p>
+<p id="note"></p>
+<hr>
+<label>My frame choice<select id="choice"><option value="">No correction</option><option value="standard">Standard</option><option value="broad">Broad</option><option value="compact">Compact</option><option value="hold">Hold for review</option></select></label>
+<button class="dark" id="save">Save corrections ↓</button><p class="hint" id="status" role="status"></p>
+<p class="hint">Private JSON for local replay. No changes are made to your game or saved characters.</p>
+</aside>
+</div>
+<details class="panel"><summary>How to read these results</summary>
+<p>Trial 24 uses 25 characters and 25 NPCs. Frame picks propose an average, stocky or short starting body. Special shapes need a separate fit. A match means agreement with one visual review. Every portrait still needs inspection. The individual notes come from a visual review after scoring. The opening example is the first matching frame with all its marked points correct. The index includes all 50.</p><br>
+<p>Before seeing the cuts, a reviewer marked specific hair and non-hair pixels. F1 combines precision and recall at those points. It does not measure the whole outline. Use the Unexpected hair cuts filter to find masks on portraits without visible scalp hair. The old cutter combines its hair and side locks. Hair excludes hats, facial hair, fur and accessories. The remainder contains holes where hair was removed.</p><br>
+<p>The review uses scaled pictures. The replay kit contains original portraits and produces full-resolution layers. Recombining each source pixel restores the original RGBA values. Brush corrections are saved separately, with source checksums and coordinates at 1024 × 1536.</p></details>
+<section id="ledger" class="panel"><div class="head"><h2>Portrait index</h2><span class="hint" id="count"></span></div><div id="cards"></div></section>
+</main><section id="sheet" hidden><div class="eyebrow">Formwright &nbsp; / &nbsp; Trial 24 &nbsp; / &nbsp; Private study</div><h1>Body picks &amp; hair masks</h1><p id="subtitle"></p><div id="tiles"></div></section>
+<script>
+'use strict'
+const report=/*REPORT*/null
+const {summary:s,rows}=report
+const $=id=>document.getElementById(id)
+const labels={standard:'Standard',broad:'Broad',compact:'Compact',hold:'Held',special:'Special'}
+const pct=n=>Math.round(n*100)+'%'
+const stats=[[s.matched+' / '+s.assigned,'Frame picks matched'],[s.total-s.assigned+' / '+s.total,'Frames held'],[pct(s.baselinePoints.f1)+' → '+pct(s.hairPoints.f1),'Hair F1 at marked points'],[s.total+' / '+s.total,'Layers rejoined exactly']]
+for(const [value,title] of stats){
+ const box=document.createElement('div'),b=document.createElement('strong'),label=document.createElement('span')
+ b.textContent=value;label.textContent=title;box.append(b,label);$('stats').append(box)
+}
+const edits=rows.map(({id,sha256})=>({id,sha256,choice:'',strokes:[]}))
+const filters={all:()=>true,hold:r=>!r.look,conflict:r=>r.look&&r.body!==r.reference,extra:r=>!r.points.some(p=>p.expected)&&r.pixels>0,leak:r=>r.points.some(p=>!p.expected&&p.hair),miss:r=>r.points.some(p=>p.expected&&!p.hair),npc:r=>r.kind==='NPCs',char:r=>r.kind==='Characters'}
+let index=0,mode='ink',tool='off',zoom=true,marks=false,list=[],token=0,art,masks,stroke,cursor
+const image=async url=>{const img=new Image();img.src=url;await img.decode();return img}
+const panel=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a}
+function unpack(img){
+ const buffer=panel(1024,1536),c=buffer.getContext('2d')
+ c.drawImage(img,0,0)
+ const pixels=c.getImageData(0,0,1024,1536)
+ return [0,1].map(k=>{
+  const result=panel(1024,1536),ctx=result.getContext('2d'),layer=ctx.createImageData(1024,1536)
+  for(let i=0;i<layer.data.length;i+=4)layer.data[i+3]=pixels.data[i+k]
+  ctx.putImageData(layer,0,0);return result
+ })
+}
+const work=panel(1024,1536),paint=panel(1024,1536)
+function drawStroke(c,t){
+ if(t.tool==='clear'){c.clearRect(0,0,1024,1536);return}
+ c.save();c.globalCompositeOperation=t.tool==='add'?'source-over':'destination-out'
+ c.strokeStyle='black';c.lineJoin='round';c.lineCap='round';c.lineWidth=t.width
+ const [x,y]=t.points[0]
+ c.beginPath();c.moveTo(x,y);c.lineTo(x+.01,y)
+ for(const p of t.points)c.lineTo(...p)
+ c.stroke();c.restore()
+}
+function compose(art,masks,mode,strokes){
+ const c=work.getContext('2d'),p=paint.getContext('2d')
+ p.clearRect(0,0,1024,1536);p.drawImage(masks[mode==='old'?0:1],0,0)
+ if(mode!=='old')for(const t of strokes)drawStroke(p,t)
+ c.clearRect(0,0,1024,1536);c.drawImage(art,0,0,1024,1536)
+ c.save()
+ if(mode==='ink'||mode==='old'){
+  p.save();p.globalCompositeOperation='source-in';p.fillStyle=mode==='old'?'#ff8b31':'#00e9bc';p.fillRect(0,0,1024,1536);p.restore()
+  c.globalCompositeOperation='source-atop';c.globalAlpha=.72
+ }else c.globalCompositeOperation=mode==='hair'?'destination-in':'destination-out'
+ c.drawImage(paint,0,0);c.restore()
+ return work
+}
+function draw(){
+ if(!art)return
+ const h=zoom?776:1536
+ $('views').classList.toggle('full',!zoom)
+ for(const [id,pic] of [['source',art],['layer',compose(art,masks,mode,edits[index].strokes)]]){
+  const a=$(id);a.width=1024;a.height=h
+  const c=a.getContext('2d')
+  c.drawImage(pic,0,0,1024,1536)
+  if(marks)for(const p of rows[index].points){
+   c.beginPath();c.arc(p.x,p.y,11,0,2*Math.PI);c.fillStyle=p.expected?'#ffe564':'#ed5785';c.fill()
+   c.lineWidth=4;c.strokeStyle='#111f28';c.stroke()
+  }
+  if(id==='layer'&&tool!=='off'&&cursor){
+   c.beginPath();c.arc(...cursor,+$('width').value/2,0,2*Math.PI)
+   for(const [color,w] of [['#fff',8],['#12352c',4]]){c.strokeStyle=color;c.lineWidth=w;c.stroke()}
+  }
+ }
+ $('caption').textContent='02 · '+({ink:'Trial 24',old:'Old cutter',hair:'Hair layer',rest:'Remainder'})[mode]+(edits[index].strokes.length&&mode!=='old'?' · Edited':'')
+ $('legend').textContent=marks?'Yellow marks hair. Pink marks other features.':({ink:'Mint highlights the extracted hair.',old:'Orange shows the existing cutter’s hair and side locks.',hair:'Only pixels assigned to the hair layer.',rest:'The checkerboard shows transparency.'})[mode]
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',mode===b.dataset.mode)
+ for(const b of document.querySelectorAll('[data-tool]'))b.setAttribute('aria-pressed',tool===b.dataset.tool)
+ $('zoom').setAttribute('aria-pressed',zoom);$('points').setAttribute('aria-pressed',marks)
+ $('undo').disabled=!edits[index].strokes.length
+ $('layer').style.touchAction=tool==='off'?'auto':'none'
+ $('layer').style.cursor=tool==='off'?'default':'crosshair'
+ $('status').textContent=edits.filter(t=>t.choice||t.strokes.length).length+' portraits edited in this tab'
+}
+function describe(r,key){
+ const n=r.points.filter(p=>p.expected),m=r.points.filter(p=>!p.expected)
+ return (n.length?n.filter(p=>p[key]).length+'/'+n.length+' hair points found':'No visible scalp hair')+' · '+m.filter(p=>p[key]).length+'/'+m.length+' other points included'
+}
+async function show(i){
+ const ticket=++token
+ art=null;stroke=cursor=null;tool='off';index=i
+ $('views').style.visibility='hidden'
+ const r=rows[i]
+ $('name').textContent=r.name;$('number').textContent=r.kind+' / '+r.id+' of '+rows.length
+ $('pick').value=i;$('choice').value=edits[i].choice
+ $('decision').textContent=r.reason||labels[r.body]+' suggested'
+ $('compareBody').textContent='Reference · '+labels[r.reference]+(r.look?'  /  '+(r.body===r.reference?'Match':'Disagreement'):'  /  No pick')
+ $('votes').textContent=(r.geometry?'Compact by proportions. ':'')+'Vote shares · '+Object.entries(r.votes).map(([k,v])=>labels[k]+' '+pct(v)).join(' · ')
+ $('cut').textContent=filters.extra(r)?'Unexpected hair cut':r.pixels?r.pixels.toLocaleString('en')+' pixels':'No hair cut'
+ $('check').textContent=describe(r,'hair')
+ $('old').textContent='Old cutter · '+describe(r,'baseline')
+ $('note').textContent=r.note||''
+ for(const b of $('cards').children)b.setAttribute('aria-current',Number(b.value)===i)
+ const [a,m]=await Promise.all([image(r.src),image(r.map)])
+ if(ticket!==token)return
+ art=a;masks=unpack(m);draw();$('views').style.visibility='';$('views').dataset.id=r.id
+}
+function filter(){
+ list=rows.map((r,i)=>i).filter(i=>filters[$('filter').value](rows[i]))
+ $('cards').replaceChildren();$('pick').replaceChildren()
+ $('count').textContent=list.length+' of '+rows.length+' portraits'
+ $('stage').hidden=!list.length
+ $('prev').disabled=$('next').disabled=list.length<2
+ for(const i of list){
+  const r=rows[i],b=document.createElement('button'),img=new Image(),note=document.createElement('small')
+  $('pick').add(new Option(r.id+' · '+r.name,i))
+  img.src=r.src;img.alt='';img.loading='lazy'
+  note.textContent=labels[r.body]+' · '+(!r.look?'review':r.body===r.reference?'match':'disagrees')
+  if(!r.look||r.body!==r.reference)note.className='flag'
+  b.append(img,r.id+' '+r.name,note);b.value=i;b.onclick=()=>{show(i);$('pick').focus();window.scrollTo(0,0)}
+  $('cards').append(b)
+ }
+ if(list.length)show(list.includes(index)?index:list[0])
+}
+$('filter').onchange=filter;$('pick').onchange=()=>show(+$('pick').value)
+for(const [id,n] of [['prev',-1],['next',1]])$(id).onclick=()=>show(list[(list.indexOf(index)+n+list.length)%list.length])
+$('choice').onchange=()=>{edits[index].choice=$('choice').value;draw()}
+$('zoom').onclick=()=>{zoom=!zoom;cursor=null;draw()}
+$('points').onclick=()=>{marks=!marks;draw()}
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{mode=b.dataset.mode;if(mode==='old')tool='off';draw()}
+for(const b of document.querySelectorAll('[data-tool]'))b.onclick=()=>{tool=b.dataset.tool;if(tool!=='off')mode='ink';draw()}
+$('clear').onclick=()=>{mode='ink';edits[index].strokes.push({tool:'clear'});draw()}
+$('undo').onclick=()=>{edits[index].strokes.pop();draw()}
+$('brush').ontoggle=()=>{if(!$('brush').open){tool='off';draw()}}
+$('width').oninput=()=>{$('diameter').textContent=$('width').value+' px';draw()}
+const clamp=(v,n)=>Math.min(n-1,Math.max(0,Math.round(v)))
+const coords=e=>{const b=$('layer').getBoundingClientRect();return [clamp((e.clientX-b.left)*1024/b.width,1024),clamp((e.clientY-b.top)*$('layer').height/b.height,$('layer').height)]}
+function begin(p){
+ stroke={tool,width:+$('width').value,points:[p]};edits[index].strokes.push(stroke);draw()
+}
+$('layer').onpointerdown=e=>{
+ if(tool==='off'||!art||!e.isPrimary)return
+ $('layer').setPointerCapture(e.pointerId);cursor=coords(e);begin(cursor)
+}
+$('layer').onpointermove=e=>{if(stroke&&e.isPrimary){cursor=coords(e);stroke.points.push(cursor);draw()}}
+$('layer').onlostpointercapture=()=>{stroke=null}
+$('layer').onkeydown=e=>{
+ if(tool==='off'||!art)return
+ const offset={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key]
+ if(!offset&&e.key!==' ')return
+ e.preventDefault();cursor??=[512,240]
+ if(offset){cursor=cursor.map((n,k)=>clamp(n+offset[k]*(e.shiftKey?30:5),k?$('layer').height:1024));draw()}
+ else{begin(cursor);stroke=null}
+}
+$('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({trial:24,edits:edits.filter(t=>t.choice||t.strokes.length)},null,2)],{type:'application/json'}))
+ link.download='Trial-24-corrections.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+}
+async function sheet(){
+ document.querySelector('main').hidden=document.querySelector('header').hidden=true
+ $('sheet').hidden=false
+ $('subtitle').textContent=s.matched+' of '+s.assigned+' proposed frames matched the review. '+(s.total-s.assigned)+' held. Mint shows extracted hair. Each label shows the proposal followed by the visual reference.'
+ for(const r of rows){
+  const box=document.createElement('section'),a=panel(540,230),c=a.getContext('2d'),label=document.createElement('span')
+  const pic=await image(r.src),map=unpack(await image(r.map))
+  c.drawImage(pic,0,0,270,405);c.drawImage(compose(pic,map,'ink',[]),270,0,270,405)
+  label.textContent=r.id+'   '+labels[r.body]+'  /  '+labels[r.reference];box.append(a,label);$('tiles').append(box)
+ }
+ $('sheet').dataset.done='yes'
+}
+if(location.hash==='#sheet')sheet()
+else{
+ const first=rows.findIndex(r=>r.pixels&&r.points.some(p=>p.expected)&&r.points.every(p=>p.expected===p.hair)&&r.body===r.reference)
+ if(first>=0)index=first
+ filter()
+}
+</script>
+</body></html>
